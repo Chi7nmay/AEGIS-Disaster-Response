@@ -6,3 +6,4 @@ __pycache__/
 data/osm*.json
 *.log
 *.ino.cpp
+mesh/src/room.h

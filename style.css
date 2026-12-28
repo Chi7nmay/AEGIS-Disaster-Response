@@ -946,3 +946,5 @@ textarea {
 .lablink {color:#76edcb;text-decoration:none;font-weight:600;padding:6px 3px;white-space:nowrap}
 @media(max-width: 560px){nav{gap:2px}nav button{padding:0 5px}.lablink{font-size:12px}}
 @media(max-width: 380px){nav button svg.ic{display:none}}
+#labFrame{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0d131c;z-index:1000}
+body:has(#labFrame:not([hidden])){overflow:hidden}

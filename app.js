@@ -1,3 +1,4 @@
+import * as mesh from "./mesh-ui.js";
 import { receipt, acceptReceipt } from "./core.mjs";
 import {
   Map as map,
@@ -521,9 +522,11 @@ function outgoing(t, ack = false) {
  <canvas id="code" aria-label="Report QR code"></canvas>
  <div class="row"><strong>${safe(t.name)}</strong><span class="mono">HOPS ${ack ? (t.unit ? 0 : t.ack.hops) : t.hops}/8</span></div>
  <div class="pair">${btn("download", "Save QR", "download")}${btn("copy", "Copy code", "copy")}</div>
+ <button class="outline" id="meshSend" hidden>Broadcast over mesh</button>
  <details><summary>Text fallback</summary><textarea readonly id="raw">${safe(code)}</textarea></details>
  ${btn("view", "View incident", "map", "orange")}`,
   );
+  mesh.offer(code, say);
   QRCode.toCanvas($("code"), code, {
     width: 800,
     margin: 4,
@@ -609,11 +612,13 @@ function relay() {
  <div class="pair">${btn("scan", "Scan QR", "scan", "orange")}${btn("image", "Import QR", "upload")}</div>
  <input type="file" id="file" accept="image/*" hidden>
  <video playsinline muted id="camera" hidden></video>
+ ${mesh.controls}
  <details><summary>Paste a report code</summary><div class="stack"><textarea id="payload" maxlength="1800" placeholder="AEGIS1:…"></textarea>${btn("import", "Receive report")}</div></details>
  <div class="row"><h3>Outbox · ${reports.length}</h3>${btn("new", "New SOS", "plus")}</div>
  ${reports.map((t) => `<button data-send="${t.id}" class="outline row">${safe(t.name)} · ${t.unit || t.ack ? "Receipt" : t.hops + " hops"} ${icon("qr")}</button>`).join("") || "<small>Create or receive a drill report to forward it.</small>"}
  <small>Anyone with the code can read it. Reports stay on this device. Each device tracks assignments separately.</small>`,
   );
+  mesh.bind(receive, say);
   $("new").onclick = () => compose();
   $("body")
     .querySelectorAll("[data-send]")
@@ -678,13 +683,13 @@ function relay() {
 }
 $("relay").onclick = relay;
 $("allocation").onclick = () => {
-  const result = allocate(items, available(), stage);
+  const result = allocate(items, available(), stage, false);
   if (!result)
     return modal(
       "Unit allocation",
       "<p>No reachable waiting reports with ready units. Review assigned units and bridge closures.</p>",
     );
-  const { greedy, exact, result: q, N, n } = result;
+  const { greedy, exact } = result;
   const distance = (set) => set.reduce((s, c) => s + c.r.length, 0) / 1000;
   const score = (set) => set.reduce((s, c) => s + c.reward, 0).toFixed(1);
   const summary = (title, set) =>
@@ -692,11 +697,11 @@ $("allocation").onclick = () => {
   modal(
     "Unit allocation",
     `<p>Compare assignments for up to three waiting incidents, ordered by urgency and drill age. Higher scores favor urgent reports and shorter routes.</p>
- <div class="box">${summary("Nearest unit first", greedy)}${summary("Exact search", exact.set)}${summary("Quantum simulator · likely valid set", q.mode.set)}</div>
+ <div class="box">${summary("Nearest unit first", greedy)}${summary("Exact search", exact.set)}</div>
  <h3>Exact dispatch proposal</h3>
  <div>${exact.set.map(({ u, r, t }) => `<div class="row record"><strong>${u.id} → ${safe(t.name)}<small>${levels[t.priority]} · ${via(r)}</small></strong><span>${km(r)}</span></div>`).join("")}</div>
- <details><summary>Inspect the quantum experiment</summary><p>${n} qubits · ${N} possible assignments · 192 angle pairs. One-layer QAOA uses simulated complex amplitudes in this browser. Probability of any exact optimum is ${(q.optimal * 100).toFixed(2)}%. Valid outcomes total ${(q.valid * 100).toFixed(1)}%. The most likely valid outcome can be empty.</p>
- <p>Critical, high and moderate reports earn 140, 90 and 55 points. Subtract one point per 100 m up to 45, then 300 per conflicting pair. Each unit and report can appear only once. Exact enumeration determines the proposal. No quantum advantage assumed.</p></details>
+ <details><summary>Scoring</summary>
+ <p>Critical, high and moderate reports earn 140, 90 and 55 points. Subtract one point per 100 m up to 45, then 300 per conflicting pair. Each unit and report can appear only once. Exact enumeration determines the proposal.</p></details>
  ${btn("accept", "Assign " + exact.set.length + " simulated units", "truck", "orange")}`,
   );
   $("accept").onclick = () => {
@@ -783,3 +788,46 @@ if (location.protocol !== "file:" && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(status);
 }
 render();
+
+const frame = $("labFrame");
+const labButton = document.querySelector(".lablink");
+function hideLab() {
+  frame.hidden = true;
+  document.querySelector("main").inert = false;
+  document.querySelector("header").inert = false;
+  labButton.focus();
+}
+window.drill = {
+  close: hideLab,
+  compose(data) {
+    const node = current().node;
+    hideLab();
+    compose({ ...data, node, priority: 2 });
+    document.querySelector("#body .warn").textContent =
+      "Drill only. Pin starts at the selected incident. Verify location, note and priority before creating a QR.";
+  },
+  map() {
+    const t = current(),
+      u = pick(t)?.u || fleet[0];
+    return {
+      stage,
+      data: structuredClone({
+        ...city,
+        edges: city.edges.filter((e) => !stages[stage].includes(e[2])),
+        sites: [
+          { name: u.id, node: u.node },
+          { name: t.name, node: t.node },
+        ],
+      }),
+    };
+  },
+};
+labButton.onclick = (e) => {
+  if (location.protocol === "file:") return;
+  e.preventDefault();
+  frame.hidden = false;
+  if (!frame.src) frame.src = "./research/";
+  document.querySelector("main").inert = true;
+  document.querySelector("header").inert = true;
+  frame.focus();
+};

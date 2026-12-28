@@ -1,6 +1,6 @@
 import { options } from "./core.mjs";
 // Maximization QUBO. Each bit selects one unit-to-report assignment.
-export function allocate(incidents, units, stage) {
+export function allocate(incidents, units, stage, experiment = true) {
   const tasks = incidents
     .filter(
       (t) =>
@@ -34,6 +34,7 @@ export function allocate(incidents, units, stage) {
     return { set, score, valid: !conflicts };
   });
   const exact = states.reduce((a, b) => (a.score > b.score ? a : b));
+  if (!experiment) return { exact, greedy, n, N, tasks };
   // p=1 QAOA. Cost phase then a tensor product of X rotations, simulated with complex amplitudes.
   let best = -Infinity,
     result;

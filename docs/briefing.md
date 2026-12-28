@@ -1,6 +1,6 @@
 ## The last crossing
 
-**HackOut! · Sustainability · Community resilience**
+**Sustainability · Community resilience**
 
 AEGIS is a flood-response training exercise for student volunteers. It asks two questions. When should a team move before the roads close? How can a shelter pass a report when the internet is down?
 
@@ -12,7 +12,7 @@ A student at a shelter can see who is waiting. A dispatcher across the river can
 
 The [interactive research companion](../public/research/index.html) runs two dispatch policies on the same synthetic district. A judge can change the warning, the actual closure time and the distribution of calls. The experiment shows how a forecast can help and how it can leave teams on the wrong bank.
 
-A separate Portland prototype uses 5,745 road nodes derived from OpenStreetMap. A volunteer can show another device an SOS QR code, carry it to a dispatch desk, and relay a matching receipt back. The software rejects a repeated report ID at a single desk. A person must physically carry the message. There is no automatic mesh network.
+The Operations view uses 5,745 road nodes derived from OpenStreetMap. A volunteer can show another device an SOS QR code, carry it to a dispatch desk, and relay a matching receipt back. The software rejects a repeated report ID at a single desk. QR handoff needs a courier. Optional Wi-Fi mesh firmware awaits physical testing.
 
 ### What we tested
 
@@ -35,7 +35,7 @@ The benchmark holds two things fixed. The dispatcher expects six of nine calls w
 
 2. The warning rule sends two of three units west in the default exercise. The other policy keeps all units at their initial eastern positions until calls arrive.
 
-3. Dijkstra’s algorithm chooses the shortest currently open route in the synthetic district. The Portland prototype separately uses A* and compares its assignment options through exact enumeration, a greedy baseline and an educational QAOA statevector simulation.
+3. Dijkstra’s algorithm chooses the shortest currently open route in the synthetic district. The Portland prototype separately uses A* and compares its assignment options through exact enumeration and a greedy baseline.
 
 4. The experiment records waiting calls, team travel, time utilization, isolation, and people reached. A responder arriving at a node counts as reaching that group. This does not represent evacuation, treatment or lives saved.
 
@@ -61,10 +61,8 @@ Ask a school safety lead to review a fictional scenario. Compare handwritten tra
 
 **78–90 seconds**  “Our goal is to give a school safety team a place to practice before a warning becomes a real decision.”
 
-## Before submission
+## Credits
 
-Confirm the current competition rules, eligibility, team size, dates, external libraries and AI disclosure requirements. The overview screenshot lists high-school students aged 13–18 in teams of two to four. The full scoring rubric and AI terms have not been independently verified.
-
-**Contribution disclosure draft**  OpenAI Codex generated the prototype implementation, simulation tests and initial written material. Describe the team’s actual design decisions, changes, independent checks and field trials before submitting. Do not claim work that the team has not performed.
+OpenAI Codex generated this independent prototype, tests and written materials in December 2026.
 
 Map attribution for the Portland prototype belongs to [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The synthetic exercise uses a constructed graph with no real place names. Both are for training only.

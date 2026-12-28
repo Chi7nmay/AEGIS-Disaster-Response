@@ -1,6 +1,6 @@
 # AEGIS | Two minutes without internet
 
-**HackOut! category — Sustainability, community flood resilience**
+**Sustainability, community flood resilience**
 
 A school shelter and a rescue desk have lost connectivity. A volunteer moves between them. Can a report get through, and can the shelter find out that somebody received it?
 
@@ -26,8 +26,7 @@ Select Drill guide → Reset this device's drill on each browser. Disconnect Wi-
 
 - On one device, use three separate browser profiles, Save QR, and Import QR. This tests the data path without testing an optical scan.
 - Only one laptop and one browser? Show the Old Town reroute, test the all-closed condition, then reopen and compare simultaneous assignments under Allocation.
-- No radio mesh is running. People physically carry stored messages. An eight-hop limit bounds forwarding. Receipts are plaintext, unverified, and never automatically move a local unit.
-- No quantum computer is required. The exact solver makes the proposal. The quantum simulator is an experiment, and its most likely valid result may be worse.
+- This QR demonstration uses no radios. People physically carry stored messages. An eight-hop limit bounds forwarding. Receipts are plaintext, unverified, and never automatically move a local unit.
 - Avoid real names, medical information, and genuine emergencies. Do not claim physical testing that your team has not conducted.
 
 ## Evidence to collect

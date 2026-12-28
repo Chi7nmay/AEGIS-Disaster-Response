@@ -79,3 +79,25 @@ assert.throws(() => acceptReceipt([t], receipt(first)));
 console.log(
   "90 unit / report / flood combinations, allocation checks and relay checks passed",
 );
+
+import { roomKey, openRoom, seal, unseal } from "./transport.mjs";
+const key = await openRoom(roomKey()),
+  seen = new Map(),
+  body = "AEGIS1:example";
+const packet = await seal(key, body);
+assert.equal(await unseal(key, packet, seen), body);
+await assert.rejects(unseal(key, packet, seen));
+await assert.rejects(unseal(await openRoom(roomKey()), packet, new Map()));
+await assert.rejects(
+  unseal(key, packet.slice(0, 32) + "AAAA" + packet.slice(36), new Map()),
+);
+const now = Date.now;
+try {
+  Date.now = () => now() + 360000;
+  await assert.rejects(unseal(key, packet, new Map()));
+} finally {
+  Date.now = now;
+}
+console.log(
+  "Encrypted room, duplicate, authentication and expiration checks passed",
+);

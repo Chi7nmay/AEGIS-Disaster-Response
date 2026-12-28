@@ -44,8 +44,9 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as td:
         return filepath
 
     a.click(".lablink")
-    a.wait_for_selector("#play")
-    a.click('a[href="../index.html"]')
+    lab = a.frame_locator("#labFrame")
+    lab.locator("#play").wait_for()
+    lab.locator('header a').click()
     a.wait_for_selector("#route h3")
     print("Offline lab navigation passed")
     a.click("#create")

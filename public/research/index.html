@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>AEGIS · The last crossing</title><style>
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/uW6/MbCzj/rUznKcJt9p8s8SBCgcb1M5eZVPs+kru8='; style-src 'unsafe-inline'; font-src data:; img-src blob: data: 'self'; media-src blob:; frame-src 'self'; worker-src 'self'; connect-src 'self' https://api.weather.gov; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>AEGIS · The last crossing</title><style>
 *{box-sizing:border-box}body{margin:0;color:#ecf4fa;background:#0d131c;font:14px system-ui,sans-serif;--mint:#62efc6;--orange:#ff8055;--line:#2b394a;--sub:#abbacf;color-scheme:dark}
 main{max-width:1290px;margin:auto;padding:clamp(12px,2.6vw,32px)}
 header,nav,.row,.actions,.inline,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -44,8 +44,22 @@ footer{padding-top:18px;border-top:1px solid var(--line);margin-top:20px}
 @media(max-width:600px){nav{gap:0}nav button{font-size:12px;padding:10px 8px}.screen .row{padding:9px;gap:5px}.grid{gap:7px}.screen h2{font-size:13px}.screen small{font-size:10px}.screen b{font-size:17px}.controls{gap:5px}.controls button,.controls select{padding:8px}.banner{font-size:10px}.card{padding:10px}.cards{gap:7px}.legend{gap:8px}.panel{padding:11px}.screen{padding:0}}
 @media print{header,nav,.controls,.actions,button,footer,#setup{display:none}body{print-color-adjust:exact}main{padding:0}.hero{break-after:page}}
 </style></head><body><main>
-<header><div class="logo"><svg viewBox="0 0 40 40"><path fill="#ff8055" d="M20 1L39 36L20 26L1 36ZM20 12L12 27L20 23L28 27Z" fill-rule="evenodd"/><path fill="#ff8055" d="M20 30L29 35L20 39L11 35Z"/></svg>AEGIS</div><a href="../index.html" style="color:#62efc6;text-decoration:none">← Operations</a><div class="banner">FLOOD DRILL &nbsp; / &nbsp; SYNTHETIC DISTRICT</div></header>
-<nav id="nav"><button data-id="sim" class="active">Compare</button><button data-id="research">Research</button><button data-id="terrain">Terrain</button><button data-id="citizen">Citizen</button><button data-id="radio">Radio lab</button><button data-id="pitch">Present</button></nav>
+<header><div class="logo"><svg viewBox="0 0 40 40"><path fill="#ff8055" d="M20 1L39 36L20 26L1 36ZM20 12L12 27L20 23L28 27Z" fill-rule="evenodd"/><path fill="#ff8055" d="M20 30L29 35L20 39L11 35Z"/></svg>AEGIS</div><a href="../index.html" style="color:#62efc6;text-decoration:none">← Operations</a><div class="banner">FLOOD DRILL &nbsp; / &nbsp; FIELD LAB</div></header>
+<nav id="nav"><button data-id="sim" class="active">Compare</button><button data-id="research">Research</button><button data-id="river">River watch</button><button data-id="terrain">Terrain</button><button data-id="citizen">Citizen</button><button data-id="radio">Radio lab</button><button data-id="pitch">Present</button></nav>
+<section id="river" hidden>
+<h1>Will the Willamette run high tomorrow?</h1>
+<p>Replay four historical days at Portland’s USGS gauge 14211720. A ridge regression uses the last four daily mean flows to estimate the next day. All figures are in cubic feet per second.</p>
+<div class="panel"><label>Replay date <select id="past"></select></label>
+<div class="cards" id="prediction"></div>
+<svg viewBox="0 0 600 155" style="width:100%;max-height:245px" id="chart" aria-label="Four prior days and next-day estimated and measured flow"></svg>
+<p id="verdict" class="notice"></p></div>
+<h2>How well did it work?</h2>
+<div id="metrics" class="grid"></div>
+<p>Trained on 7,670 days in 1997–2017. Tested on 2,922 days in 2018–2025. The February 1996 flood replay is a retrospective stress test outside both periods. Some observations are estimated or revised.</p>
+<p>High flow means at least 102,000 ft³/s, the training period’s 95th percentile. It does not establish flood stage, road safety or bridge closures. No live prediction or emergency dispatch.</p>
+<div class="actions"><a id="usgs" target="_blank" rel="noopener" class="mint">USGS data ↗</a><button id="alerts">Check county bulletins</button><a href="https://www.weather.gov/pqr/" target="_blank" rel="noopener" class="mint">NWS Portland ↗</a></div>
+<p id="bulletin" role="status">Optional online request to weather.gov for Multnomah County. No report or device location is sent.</p>
+</section>
 <section id="sim">
 <h1>The last crossing</h1><p>Should two teams cross before anyone calls? Try the same flood with two dispatch policies.</p>
 <div class="cards" id="summary"></div>
@@ -64,7 +78,7 @@ footer{padding-top:18px;border-top:1px solid var(--line);margin-top:20px}
 <div class="panel gap"><h2>Where does early staging help?</h2><p>Change the actual number of western calls, keeping the same warning, staging policy and closure time. Each row uses 250 paired trials.</p><div id="sensitivity"></div></div>
 <div class="panel gap stack"><h2>Can a search algorithm improve staging?</h2><p>Choose one of four positions per team. A genetic algorithm searches the 64 combinations using seven generations of crossover and mutation. Compare it to exhaustive search. Training uses 24 separate seeds, the forecast and expected western demand. Each kilometer costs 0.1 point against people reached.</p><button id="gen">Compare search methods</button><div id="genResult"></div></div><details open><summary>Reproducible protocol</summary><p>Seeds 1–250 drive a 32-bit linear congruential generator. Each seed randomizes call order, unique locations, timing and group sizes from 1–8. The interval is the paired mean ± 1.96 sample standard errors. This describes variation across modeled calls at fixed settings. It excludes uncertainty in the road network, weather and human behavior.</p></details></section>
 <section id="terrain" hidden><h1>Where does access break?</h1><p>Raise the water level in a synthetic valley or import local roads. Covered road nodes close once the water reaches their elevation.</p>
-<div class="actions gap"><button id="example">Example valley</button><button id="importMap">Open district file</button><input id="localMap" hidden type="file" accept=".json,.geojson"><button id="pack">Save offline district</button></div>
+<div class="actions gap"><button id="deskMap" hidden class="go">Load active response route</button><button id="example">Example valley</button><button id="importMap">Open district file</button><input id="localMap" hidden type="file" accept=".json,.geojson"><button id="pack">Save offline district</button></div>
 <div class="grid"><label>Origin<select id="origin" style="width:100%"></select></label><label>Destination<select id="destination" style="width:100%"></select></label></div>
 <div class="cards" id="terrainStats"></div>
 <canvas id="landscape" width="1100" height="660" style="width:100%;border-radius:14px"></canvas>
@@ -78,7 +92,7 @@ footer{padding-top:18px;border-top:1px solid var(--line);margin-top:20px}
 <div class="actions"><button id="listen">Voice input</button><button id="parse" class="go">Extract fields</button></div><small id="voiceNote">Voice depends on browser support and may send audio to a speech provider. Text analysis works locally.</small>
 <div class="grid"><label><span id="placeLabel">Place</span><input type="text" maxlength="40" id="place"></label><label><span id="sizeLabel">People</span><input id="people" type="number" min="1" max="99"></label></div>
 <select id="need"><option>Medical</option><option>Evacuation</option><option>Stranded</option><option>Supplies</option><option>Family check-in</option></select>
-<div id="hint" class="notice"></div><div class="actions"><button id="confirm" class="go">Add to device outbox</button><button id="family">Family check-in</button></div></div><div id="outbox" class="stack"></div><small>Session memory only. Transfer reviewed text manually. No location permission is requested. This outbox is separate from the original Portland QR relay.</small></section>
+<div id="hint" class="notice"></div><div class="actions"><button id="toDesk" hidden>Review in Operations</button><button id="confirm" class="go">Add to device outbox</button><button id="family">Family check-in</button></div></div><div id="outbox" class="stack"></div><small>Session memory only. Transfer reviewed text manually. No location permission is requested. This outbox is separate from the original Portland QR relay.</small></section>
 <section id="radio" hidden><h1>Offline radio bench</h1><p>Simulate a button press from a shelter through a volunteer relay to dispatch. Measure packet loss, retries and acknowledgments.</p>
 <div class="panel gap stack"><div class="row"><strong>Shelter A</strong><span>⇄</span><strong>Relay B</strong><span>⇄</span><strong>Desk C</strong></div>
 <label>Independent packet loss per hop <output id="lossValue">20%</output><input type="range" id="loss" min="0" max="100" value="20"></label><div class="actions"><button id="send" class="go">Send test alert</button><button id="cut">Disable relay</button></div><div id="log"></div></div>
@@ -86,7 +100,7 @@ footer{padding-top:18px;border-top:1px solid var(--line);margin-top:20px}
 <details><summary>Prototype wiring and firmware</summary><p>For three ESP32 DevKit boards with a matching SX1276 LoRa breakout. Use 3.3 V logic, common ground, a suitable supply and a matched antenna before enabling transmission. SCK 18, MISO 19, MOSI 23, NSS 5, RST 14, DIO0 26. Button from GPIO 27 to ground. Optional SSD1306 128×64 I²C display on SDA 21 and SCL 22. Install LoRa by Sandeep Mistry, Adafruit GFX and Adafruit SSD1306. Each board needs a distinct role. Radio stays disabled until the region and power settings are reviewed. This firmware is for supervised bench testing only. No physical radio test has been performed.</p><button id="ino">Save sketch</button><pre id="firmware"></pre></details></section>
 <section id="pitch" hidden><div id="slide" class="hero"></div><div class="row gap"><button id="prev">← Previous</button><span class="mono" id="index"></span><button class="go" id="next">Next →</button></div>
 <div class="actions"><button id="replay">Play narrated-text demo</button><button id="record">Export silent WebM</button><button id="print">Print slides</button></div><canvas id="movie" style="width:100%;margin-top:14px;border-radius:12px" width="1280" height="720" hidden></canvas><p id="recordInfo"></p></section>
-<footer><div class="row"><small>AEGIS research companion · Training use only</small><button id="save">Save standalone HTML</button></div><small id="feedback"></small></footer></main><script>const sketch="// AEGIS drill. One device per role. Never send private information.\n// Choose a compliant frequency and power for YOUR region and radio.\n// Keep this disabled until a qualified adult verifies antenna, duty cycle and limits.\n#include <Arduino.h>\n#include <SPI.h>\n#include <Wire.h>\n#include <LoRa.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\nconstexpr char ROLE='A'; // A shelter, B relay, C desk\nconstexpr long BAND_HZ=0;\nconstexpr int POWER_DBM=2;\nconstexpr bool AUTHORIZED=false;\nconstexpr int BUTTON=27;\nAdafruit_SSD1306 screen(128,64,&Wire,-1);\nbool oled=false;\nuint32_t current=0, seen[16]={}, waiting=0;\nint nextSlot=0;\nunsigned long lastSent=0;\nbool buttonWasDown=false;\nvoid show(String s){\n Serial.println(s);\n if(oled){\n  screen.clearDisplay();\n  screen.setCursor(0,0);\n  screen.setTextColor(SSD1306_WHITE);\n  screen.println(\"AEGIS DRILL\");\n  screen.println(ROLE);\n  screen.println(s);\n  screen.display();\n }\n}\nvoid transmit(char src, char dst, uint32_t id){\n char packet[32];\n snprintf(packet,sizeof(packet),\"DRILL1,%c,%c,%08lX\",src,dst,(unsigned long)id);\n LoRa.beginPacket();\n LoRa.print(packet);\n LoRa.endPacket();\n LoRa.receive();\n}\nvoid setup(){\n Serial.begin(115200);\n Wire.begin(21,22);\n oled=screen.begin(SSD1306_SWITCHCAPVCC,0x3C);\n pinMode(BUTTON,INPUT_PULLUP);\n if(!AUTHORIZED||BAND_HZ<=0){show(\"Radio disabled\");while(true)delay(500);}\n SPI.begin(18,19,23,5);\n LoRa.setPins(5,14,26);\n if(!LoRa.begin(BAND_HZ)){show(\"Check radio\");while(true)delay(500);}\n LoRa.setTxPower(POWER_DBM);\n LoRa.setSyncWord(0x37);\n LoRa.enableCrc();\n LoRa.receive();\n show(\"Ready\");\n}\nvoid loop(){\n unsigned long now=millis();\n bool down=digitalRead(BUTTON)==LOW;\n if(ROLE=='A'&&down&&!buttonWasDown&&(!lastSent||now-lastSent>60000UL)){\n  if(current==0)current=esp_random()|1UL;\n  lastSent=now;\n  transmit('A','B',current);\n  show(\"Alert \"+String(current,HEX));\n }\n buttonWasDown=down;\n int count=LoRa.parsePacket();\n if(count<=0)return;\n String s;\n while(LoRa.available())s+=(char)LoRa.read();\n char src,dst; unsigned long id;\n if(s.length()!=19||sscanf(s.c_str(),\"DRILL1,%c,%c,%8lx\",&src,&dst,&id)!=3||!id||dst!=ROLE)return;\n if(ROLE=='B'&&src=='A'){\n  waiting=id;\n  delay(180);\n  transmit('B','C',id);\n  show(\"Relay \"+String(id,HEX));\n }else if(ROLE=='C'&&src=='B'){\n  bool duplicate=false;\n  for(uint32_t old:seen)if(old==id)duplicate=true;\n  if(!duplicate){\n   seen[nextSlot++%16]=id;\n   show(\"New \"+String(id,HEX));\n  }\n  delay(180);\n  transmit('C','B',id);\n }else if(ROLE=='B'&&src=='C'&&waiting==id){\n  delay(180);\n  transmit('B','A',id);\n  show(\"Receipt sent\");\n  waiting=0;\n }else if(ROLE=='A'&&src=='B'&&current==id){\n  show(\"Receipt \"+String(id,HEX));\n  current=0;\n }\n}";function lab(){
+<footer><div class="row"><small>AEGIS field lab · Training use only</small><button id="save">Save standalone HTML</button></div><small id="feedback"></small></footer></main><script>const sketch="// AEGIS drill. One device per role. Never send private information.\n// Choose a compliant frequency and power for YOUR region and radio.\n// Keep this disabled until a qualified adult verifies antenna, duty cycle and limits.\n#include <Arduino.h>\n#include <SPI.h>\n#include <Wire.h>\n#include <LoRa.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\nconstexpr char ROLE='A'; // A shelter, B relay, C desk\nconstexpr long BAND_HZ=0;\nconstexpr int POWER_DBM=2;\nconstexpr bool AUTHORIZED=false;\nconstexpr int BUTTON=27;\nAdafruit_SSD1306 screen(128,64,&Wire,-1);\nbool oled=false;\nuint32_t current=0, seen[16]={}, waiting=0;\nint nextSlot=0;\nunsigned long lastSent=0;\nbool buttonWasDown=false;\nvoid show(String s){\n Serial.println(s);\n if(oled){\n  screen.clearDisplay();\n  screen.setCursor(0,0);\n  screen.setTextColor(SSD1306_WHITE);\n  screen.println(\"AEGIS DRILL\");\n  screen.println(ROLE);\n  screen.println(s);\n  screen.display();\n }\n}\nvoid transmit(char src, char dst, uint32_t id){\n char packet[32];\n snprintf(packet,sizeof(packet),\"DRILL1,%c,%c,%08lX\",src,dst,(unsigned long)id);\n LoRa.beginPacket();\n LoRa.print(packet);\n LoRa.endPacket();\n LoRa.receive();\n}\nvoid setup(){\n Serial.begin(115200);\n Wire.begin(21,22);\n oled=screen.begin(SSD1306_SWITCHCAPVCC,0x3C);\n pinMode(BUTTON,INPUT_PULLUP);\n if(!AUTHORIZED||BAND_HZ<=0){show(\"Radio disabled\");while(true)delay(500);}\n SPI.begin(18,19,23,5);\n LoRa.setPins(5,14,26);\n if(!LoRa.begin(BAND_HZ)){show(\"Check radio\");while(true)delay(500);}\n LoRa.setTxPower(POWER_DBM);\n LoRa.setSyncWord(0x37);\n LoRa.enableCrc();\n LoRa.receive();\n show(\"Ready\");\n}\nvoid loop(){\n unsigned long now=millis();\n bool down=digitalRead(BUTTON)==LOW;\n if(ROLE=='A'&&down&&!buttonWasDown&&(!lastSent||now-lastSent>60000UL)){\n  if(current==0)current=esp_random()|1UL;\n  lastSent=now;\n  transmit('A','B',current);\n  show(\"Alert \"+String(current,HEX));\n }\n buttonWasDown=down;\n int count=LoRa.parsePacket();\n if(count<=0)return;\n String s;\n while(LoRa.available())s+=(char)LoRa.read();\n char src,dst; unsigned long id;\n if(s.length()!=19||sscanf(s.c_str(),\"DRILL1,%c,%c,%8lx\",&src,&dst,&id)!=3||!id||dst!=ROLE)return;\n if(ROLE=='B'&&src=='A'){\n  waiting=id;\n  delay(180);\n  transmit('B','C',id);\n  show(\"Relay \"+String(id,HEX));\n }else if(ROLE=='C'&&src=='B'){\n  bool duplicate=false;\n  for(uint32_t old:seen)if(old==id)duplicate=true;\n  if(!duplicate){\n   seen[nextSlot++%16]=id;\n   show(\"New \"+String(id,HEX));\n  }\n  delay(180);\n  transmit('C','B',id);\n }else if(ROLE=='B'&&src=='C'&&waiting==id){\n  delay(180);\n  transmit('B','A',id);\n  show(\"Receipt sent\");\n  waiting=0;\n }else if(ROLE=='A'&&src=='B'&&current==id){\n  show(\"Receipt \"+String(id,HEX));\n  current=0;\n }\n}";function lab(){
  const bridges=['North','Market','South'],districts=['Heights','Cedar','Quay','Pier','Station','Ridge']
  const bank=n=>n%6<3?'West':'East'
  const pos=n=>[n%6,Math.floor(n/6)]
@@ -391,6 +405,7 @@ function geo(){
  }
  c.font='bold 18px monospace';c.fillStyle='#a7c7dd';c.textAlign='left';c.fillText('A → B   /   '+(flat?'OVERHEAD':'OBLIQUE')+'   /   DRILL',24,37)
  }
+ on('deskMap',()=>{const snapshot=parent.drill.map();loadDistrict(G.from(snapshot.data));$('geoStatus').textContent+=' Operations stage '+snapshot.stage+'.'}) 
  on('example',()=>loadDistrict(G.demo()))
  on('flat',()=>{flat=!flat;$('flat').textContent=flat?'Oblique view':'Overhead view';paintTerrain()})
  on('pack',()=>save('district.json',JSON.stringify(city),'application/json'))
@@ -421,6 +436,112 @@ function save(file,data,type='text/plain'){
  const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}))
  const a=document.createElement('a');a.href=url;a.download=file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
  $('feedback').textContent='Download requested. If the viewer blocks downloads, use the source copy supplied with the project.'
+}
+const flow={
+  "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/items?f=json&monitoring_location_id=USGS-14211720&parameter_code=00060&limit=50000&datetime=1990-01-01/2025-12-31",
+  "weights": [
+    1.725248357320374,
+    -0.9446252013069213,
+    0.15426852169886213,
+    0.04045876771748123
+  ],
+  "bias": 814.5690021543633,
+  "threshold": 102000,
+  "train": 7670,
+  "test": 2922,
+  "model": {
+    "mae": 2176,
+    "precision": 87.1,
+    "recall": 89.8,
+    "missed": 10,
+    "falseAlerts": 13
+  },
+  "persistence": {
+    "mae": 2879,
+    "precision": 82.7,
+    "recall": 82.7,
+    "missed": 17,
+    "falseAlerts": 17
+  },
+  "cases": [
+    {
+      "date": "1996-02-09",
+      "lags": [
+        306000.0,
+        191000.0,
+        74000.0,
+        43900.0
+      ],
+      "actual": 420000.0
+    },
+    {
+      "date": "2024-01-29",
+      "lags": [
+        155000.0,
+        147000.0,
+        136000.0,
+        138000.0
+      ],
+      "actual": 151000.0
+    },
+    {
+      "date": "2023-08-01",
+      "lags": [
+        6660.0,
+        8180.0,
+        9030.0,
+        6470.0
+      ],
+      "actual": 5770.0
+    },
+    {
+      "date": "2018-04-10",
+      "lags": [
+        90500.0,
+        64700.0,
+        41100.0,
+        27700.0
+      ],
+      "actual": 88600.0
+    }
+  ]
+}
+$('usgs').href=flow.source
+for(const sample of flow.cases)$('past').add(new Option(sample.date))
+function replayFlow(){
+ const {lags,actual}=flow.cases[$('past').selectedIndex]
+ const forecast=Math.round(lags.reduce((v,x,i)=>v+x*flow.weights[i],flow.bias))
+ const num=x=>x.toLocaleString('en-US')
+ $('prediction').innerHTML=card('Yesterday',num(lags[0]))+card('Model estimate',num(forecast),'Orange')+card('Observed',num(actual),'Mint')
+ const vals=lags.slice().reverse().concat(actual),y=v=>130-v*112/Math.max(...vals,forecast)
+ $('chart').innerHTML='<path d="M20 130H580" stroke="#435162"/>'+vals.map((v,i)=>'<rect rx="5" x="'+(32+i*110)+'" y="'+y(v)+'" width="55" height="'+(130-y(v))+'" fill="'+(i===4?'#62efc6':'#6693bc')+'"/><text x="'+(59+i*110)+'" y="149" text-anchor="middle" fill="#b8ccde">'+(i===4?'Actual':'Day −'+(4-i))+'</text>').join('')+'<rect x="535" width="36" y="'+y(forecast)+'" height="'+(130-y(forecast))+'" rx="5" fill="#ff8055"/>'
+ $('verdict').textContent=(forecast>=flow.threshold?'High flow predicted':'Below threshold predicted')+' · '+((forecast>=flow.threshold)===(actual>=flow.threshold)?'Correct classification':actual>=flow.threshold?'Missed high flow':'False alarm')+' · Absolute error '+num(Math.abs(actual-forecast))+' ft³/s'
+}
+$('past').onchange=replayFlow
+replayFlow()
+$('metrics').innerHTML=[flow.model,flow.persistence].map((s,i)=>card(i?'Baseline · repeat yesterday':'Ridge regression',s.mae.toLocaleString('en-US')+' ft³/s','Mean absolute error<br>'+s.recall+'% recall · '+s.precision+'% precision<br>'+s.missed+' misses · '+s.falseAlerts+' false alarms')).join('')
+on('alerts',async()=>{
+ const screen=$('bulletin')
+ screen.textContent='Requesting NWS bulletins…'
+ try{
+ const r=await fetch('https://api.weather.gov/alerts/active?zone=ORC051',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)})
+ if(!r.ok)throw Error()
+ const data=await r.json()
+ if(!Array.isArray(data.features)||!Number.isFinite(Date.parse(data.updated))||Math.abs(Date.now()-Date.parse(data.updated))>3600000)throw Error()
+ const reports=data.features.map(f=>f.properties).filter(a=>a.status==='Actual'&&Date.parse(a.expires)>Date.now())
+ screen.textContent='NWS · '+data.updated+' · '+(reports.map(a=>a.headline||a.event).join(' • ')||'No current entries returned. Check official channels.')
+ }catch{screen.textContent='Bulletins unavailable or stale. Check NWS Portland directly. Conditions unknown.'}
+})
+if(window.parent!==window && parent.drill){
+ const desk=parent.drill
+ document.querySelector('header a').onclick=e=>{e.preventDefault();playing=false;sequence++;desk.close()}
+ $('deskMap').hidden=false
+ $('toDesk').hidden=false
+ on('toDesk',()=>{
+ const name=$('place').value.trim(),people=+$('people').value,type=$('need').value
+ if(!name||!Number.isInteger(people)||people<1||people>99||$('need').selectedIndex>3){$('hint').textContent='Choose a response need, location and 1–99 people. Family check-ins stay local.';return}
+ desk.compose({name,people,type,note:$('message').value.slice(0,160)})
+ })
 }
 on('save',()=>save('AEGIS-last-crossing.html',source,'text/html'))
 function tab(id){
@@ -659,7 +780,7 @@ function movie(record){
  const start=performance.now()
  const cases=[L.pair(42,6,8,8,6),L.pair(42,0,8,8,6)]
  function frame(now){
- const sec=(now-start)/1000,index=Number(sec>=16),p=cases[index],time=Math.min(24,(sec%16)*2)
+ const sec=Math.min(31.999,Math.max(0,now-start)/1000),index=Number(sec>=16),p=cases[index],time=Math.min(24,(sec%16)*2)
  c.fillStyle='#101721';c.fillRect(0,0,1280,720)
  c.font='bold 23px system-ui';c.fillStyle='#ff8055';c.fillText('AEGIS    /    SIMULATED FLOOD DRILL',52,54)
  c.fillStyle='white';c.font='bold 39px system-ui'

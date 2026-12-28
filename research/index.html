@@ -1,0 +1,803 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-i0pcTIqrgoyeVVQFlJYP6gDSuQZH2eH592TdHw5onSM='; style-src 'unsafe-inline'; font-src data:; img-src blob: data: 'self'; media-src blob:; frame-src 'self'; worker-src 'self'; connect-src 'self' https://api.weather.gov; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>AEGIS · The last crossing</title><style>
+*{box-sizing:border-box}body{margin:0;color:#ecf4fa;background:#0d131c;font:14px system-ui,sans-serif;--mint:#62efc6;--orange:#ff8055;--line:#2b394a;--sub:#abbacf;color-scheme:dark}
+main{max-width:1290px;margin:auto;padding:clamp(12px,2.6vw,32px)}
+header,nav,.row,.actions,.inline,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+.logo{display:flex;align-items:center;gap:9px;font-weight:850;font-size:19px;letter-spacing:3px}
+.logo svg{width:30px}
+small,p{color:var(--sub);line-height:1.5;margin:0}small{font-size:12px}
+.mono,output,.eyebrow{font:600 11px monospace;letter-spacing:.06em}
+h1,h2,h3{margin:0}h1{font-size:clamp(24px,4vw,43px);letter-spacing:-1.4px;line-height:1.1;margin:18px 0 10px}h2{font-size:18px;letter-spacing:-.4px}h3{font-size:14px}
+nav{border-bottom:1px solid var(--line);margin:16px 0;gap:4px}
+button,select,input,textarea{font:inherit}
+button,select{border-radius:8px;padding:10px 13px;cursor:pointer;font-weight:600;color:#eef4fb;background:#202d3e;border:1px solid #344459}
+button:hover{filter:brightness(1.23)}button:disabled{opacity:.45}nav button{border:none;border-radius:0;background:none;color:var(--sub);border-bottom:2px solid transparent;font-size:13px}
+nav .active{border-color:var(--orange);color:white}
+.accent{color:var(--orange)}.mint{color:var(--mint)}.hot{color:#ff9391}
+.go{color:#18140f;background:var(--orange);border-color:var(--orange)}
+.grid,.cards,.slidergrid{display:grid;gap:13px;grid-template-columns:1fr 1fr}
+.cards{grid-template-columns:repeat(auto-fit,minmax(118px,1fr));margin:14px 0}
+.card,.panel{border:1px solid var(--line);border-radius:13px;background:#151e2a;min-width:0;padding:15px}
+.card b{display:block;font-size:26px;letter-spacing:-.9px;margin:5px 0}
+.screen{padding:0;overflow:hidden}
+.screen .row{padding:13px 14px}
+.screen canvas{width:100%;display:block;background:#101824}
+.screen b{font-size:20px;letter-spacing:-.6px}
+.track{background:#253444;border-radius:6px;height:7px;overflow:hidden;margin:10px 0 3px}.track div{height:100%;background:var(--mint)}
+.legend{justify-content:center;margin:12px 0 16px;color:var(--sub);font-size:12px;gap:16px}
+.controls{display:grid;grid-template-columns:auto auto minmax(60px,1fr) auto;align-items:center;gap:12px}
+.slidergrid{grid-template-columns:repeat(auto-fit,minmax(152px,1fr));margin:16px 0}
+input[type=range]{accent-color:var(--mint);width:100%;cursor:pointer;margin:10px 0}
+input[type=number],textarea,input[type=text]{background:#0c131c;border:1px solid var(--line);border-radius:7px;color:inherit;width:100%;padding:10px}
+label{color:#c7d6e6;display:block;font-size:13px}
+output{color:var(--mint);font-size:13px}
+details{margin:14px 0;color:var(--sub);line-height:1.6}summary{cursor:pointer;color:#d9e6f2;font-weight:650}
+.notice{border-left:3px solid var(--orange);background:#241f20;color:#f1c3ae;padding:12px 15px;border-radius:5px;line-height:1.55;margin:13px 0}
+.stack{display:grid;gap:14px}.gap{margin:15px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--sub);font-weight:500}
+.scroll{overflow:auto}.scroll canvas{width:100%}.scroll pre,pre{white-space:pre-wrap;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.hero{padding:clamp(18px,4vw,48px);min-height:360px;display:flex;flex-direction:column;justify-content:center;gap:18px;background:radial-gradient(ellipse at top right,#18465a,transparent 65%),#141e2a;border:1px solid #38516a;border-radius:16px}
+.hero h2{font-size:clamp(25px,4vw,48px);letter-spacing:-1px;max-width:760px}.hero p{font-size:clamp(16px,2.5vw,24px);max-width:710px}
+code{color:var(--mint)}.banner{background:#213044;border-radius:20px;padding:7px 11px;color:#c1d5ea;font:11px monospace}
+footer{padding-top:18px;border-top:1px solid var(--line);margin-top:20px}
+@media(max-width:600px){nav{gap:0}nav button{font-size:12px;padding:10px 8px}.screen .row{padding:9px;gap:5px}.grid{gap:7px}.screen h2{font-size:13px}.screen small{font-size:10px}.screen b{font-size:17px}.controls{gap:5px}.controls button,.controls select{padding:8px}.banner{font-size:10px}.card{padding:10px}.cards{gap:7px}.legend{gap:8px}.panel{padding:11px}.screen{padding:0}}
+@media print{header,nav,.controls,.actions,button,footer,#setup{display:none}body{print-color-adjust:exact}main{padding:0}.hero{break-after:page}}
+</style></head><body><main>
+<header><div class="logo"><svg viewBox="0 0 40 40"><path fill="#ff8055" d="M20 1L39 36L20 26L1 36ZM20 12L12 27L20 23L28 27Z" fill-rule="evenodd"/><path fill="#ff8055" d="M20 30L29 35L20 39L11 35Z"/></svg>AEGIS</div><a href="../index.html" style="color:#62efc6;text-decoration:none">← Operations</a><div class="banner">FLOOD DRILL &nbsp; / &nbsp; FIELD LAB</div></header>
+<nav id="nav"><button data-id="sim" class="active">Compare</button><button data-id="research">Research</button><button data-id="river">River watch</button><button data-id="terrain">Terrain</button><button data-id="citizen">Citizen</button><button data-id="radio">Radio lab</button><button data-id="pitch">Present</button></nav>
+<section id="river" hidden>
+<h1>Will the Willamette run high tomorrow?</h1>
+<p>Replay four historical days at Portland’s USGS gauge 14211720. A ridge regression uses the last four daily mean flows to estimate the next day. All figures are in cubic feet per second.</p>
+<div class="panel"><label>Replay date <select id="past"></select></label>
+<div class="cards" id="prediction"></div>
+<svg viewBox="0 0 600 155" style="width:100%;max-height:245px" id="chart" aria-label="Four prior days and next-day estimated and measured flow"></svg>
+<p id="verdict" class="notice"></p></div>
+<h2>How well did it work?</h2>
+<div id="metrics" class="grid"></div>
+<p>Trained on 7,670 days in 1997–2017. Tested on 2,922 days in 2018–2025. The February 1996 flood replay is a retrospective stress test outside both periods. Some observations are estimated or revised.</p>
+<p>High flow means at least 102,000 ft³/s, the training period’s 95th percentile. It does not establish flood stage, road safety or bridge closures. No live prediction or emergency dispatch.</p>
+<div class="actions"><a id="usgs" target="_blank" rel="noopener" class="mint">USGS data ↗</a><button id="alerts">Check county bulletins</button><a href="https://www.weather.gov/pqr/" target="_blank" rel="noopener" class="mint">NWS Portland ↗</a></div>
+<p id="bulletin" role="status">Optional online request to weather.gov for Multnomah County. No report or device location is sent.</p>
+</section>
+<section id="sim">
+<h1>The last crossing</h1><p>Should two teams cross before anyone calls? Try the same flood with two dispatch policies.</p>
+<div class="cards" id="summary"></div>
+<div class="grid" id="screens"></div>
+<div class="legend"><span class="mint">◆ Response unit</span><span style="color:#ffc15f">● Waiting</span><span class="mint">✓ Reached</span><span class="hot">× Closed</span></div>
+<div class="controls"><button class="go" id="play">▶ Play</button><button id="back" title="Restart">↺</button><input id="time" aria-label="Elapsed minutes" type="range" min="0" max="24" value="0" step=".05"><select id="speed" aria-label="Speed"><option value=".5">½×</option><option value="1" selected>1×</option><option value="3">3×</option></select></div>
+<div class="row"><small>00 min · Warning</small><small>08 · Calls begin</small><small>24 · End</small></div>
+<div class="notice" id="narrative" aria-live="polite"></div>
+<div class="actions"><button id="normal">Likely isolation</button><button id="reverse">Wrong bank</button><button id="late">Late flood</button><button id="night">Night view</button></div>
+<div id="setup" class="panel gap"><div class="row"><h2>Test the forecast</h2><div class="mono" id="seedLabel"></div></div><div id="inputs" class="slidergrid"></div><div class="row"><button id="shuffle">New call pattern</button><button id="review">Run 250 paired trials →</button></div></div>
+<div class="scroll" id="scores"></div>
+<details><summary>How this drill works</summary><p>Six columns and three rows form a synthetic district. The river splits columns 3 and 4. Roads take one minute per 200 m and bridges take two. The north and central bridges close four and two minutes before the final crossing. An entry before closure may finish. No flooding of side streets is modeled.</p><p>Three units start in the east. With forecast closure by minute 16 the staging policy sends one unit west for every three expected western reports, rounded to the nearest unit. Staging starts north to south. Otherwise both teams wait. This is a rule that uses your forecast, not a trained weather model.</p><p>Nine calls arrive from minutes 8–17. Each unit in fixed order chooses its nearest unassigned reachable call by Dijkstra travel time, recomputes the route at every intersection and serves for four minutes on arrival. Waiting and staged units use the same rules from minute 8. Reached means a team arrived, not that anyone was evacuated. No vehicle capacities or severity differences are modeled.</p></details>
+</section>
+<section id="research" hidden><h1>What if the forecast is wrong?</h1><p>Both policies see exactly the same calls in every pair. The reported difference is staged minus reactive headcount reached by minute 24.</p>
+<div id="stats"></div><div class="actions"><button id="rerun" class="go">Run again</button><button id="csv">Save trials CSV</button></div>
+<div class="panel gap"><h2>Where does early staging help?</h2><p>Change the actual number of western calls, keeping the same warning, staging policy and closure time. Each row uses 250 paired trials.</p><div id="sensitivity"></div></div>
+<div class="panel gap stack"><h2>Can a search algorithm improve staging?</h2><p>Choose one of four positions per team. A genetic algorithm searches the 64 combinations using seven generations of crossover and mutation. Compare it to exhaustive search. Training uses 24 separate seeds, the forecast and expected western demand. Each kilometer costs 0.1 point against people reached.</p><button id="gen">Compare search methods</button><div id="genResult"></div></div><details open><summary>Reproducible protocol</summary><p>Seeds 1–250 drive a 32-bit linear congruential generator. Each seed randomizes call order, unique locations, timing and group sizes from 1–8. The interval is the paired mean ± 1.96 sample standard errors. This describes variation across modeled calls at fixed settings. It excludes uncertainty in the road network, weather and human behavior.</p></details></section>
+<section id="terrain" hidden><h1>Where does access break?</h1><p>Raise the water level in a synthetic valley or import local roads. Covered road nodes close once the water reaches their elevation.</p>
+<div class="actions gap"><button id="deskMap" hidden class="go">Load active response route</button><button id="example">Example valley</button><button id="importMap">Open district file</button><input id="localMap" hidden type="file" accept=".json,.geojson"><button id="pack">Save offline district</button></div>
+<div class="grid"><label>Origin<select id="origin" style="width:100%"></select></label><label>Destination<select id="destination" style="width:100%"></select></label></div>
+<div class="cards" id="terrainStats"></div>
+<canvas id="landscape" width="1100" height="660" style="width:100%;border-radius:14px"></canvas>
+<div class="row gap"><label><input id="bridgeCut" type="checkbox"> Close all tagged bridges</label><button id="rise">Raise water</button><button id="flat">Overhead view</button></div>
+<label>Water level <output id="depth"></output><input id="water" type="range" min="0" max="8" step=".1" value="0"></label>
+<label>Camera rotation<input id="rotation" type="range" min="-45" max="45" value="-12"></label>
+<p class="notice" id="geoStatus"></p>
+<details><summary>Use a local street file</summary>Open the earlier AEGIS portland.json or a small GeoJSON FeatureCollection. Roads are LineStrings or MultiLineStrings tagged highway or kind=road. Coordinates are [longitude, latitude, optional elevation in meters]. Only shared vertices connect. Polygon buildings use height, building:levels or a 10 m default. Water polygons use natural=water or a water property. School, shelter, clinic and hospital points use the amenity property and snap to the nearest node. Use one common vertical datum. Unknown heights stay open for routing and make the closure threshold uncertain. The original Portland file has no road elevations. Try the bridge switch instead. This exercise assumes a uniform water level and ignores hydrodynamics and road clearance.</details></section><section id="citizen" hidden><h1>Citizen report</h1><p>Use invented details for this exercise. Review every field before transferring a report. Nothing here sends an SOS to emergency services.</p><div class="panel gap stack">
+<select id="lang" aria-label="Language"><option value="en-US">English</option><option value="hi-IN">हिन्दी</option><option value="es-ES">Español</option></select>
+<label id="sayLabel" for="message">Describe the situation</label><textarea id="message" rows="3" maxlength="180">We are five people at the school. One person cannot walk.</textarea>
+<div class="actions"><button id="listen">Voice input</button><button id="parse" class="go">Extract fields</button></div><small id="voiceNote">Voice depends on browser support and may send audio to a speech provider. Text analysis works locally.</small>
+<div class="grid"><label><span id="placeLabel">Place</span><input type="text" maxlength="40" id="place"></label><label><span id="sizeLabel">People</span><input id="people" type="number" min="1" max="99"></label></div>
+<select id="need"><option>Medical</option><option>Evacuation</option><option>Stranded</option><option>Supplies</option><option>Family check-in</option></select>
+<div id="hint" class="notice"></div><div class="actions"><button id="toDesk" hidden>Review in Operations</button><button id="confirm" class="go">Add to device outbox</button><button id="family">Family check-in</button></div></div><div id="outbox" class="stack"></div><small>Session memory only. Transfer reviewed text manually. No location permission is requested. This outbox is separate from the original Portland QR relay.</small></section>
+<section id="radio" hidden><h1>Offline radio bench</h1><p>Simulate a button press from a shelter through a volunteer relay to dispatch. Measure packet loss, retries and acknowledgments.</p>
+<div class="panel gap stack"><div class="row"><strong>Shelter A</strong><span>⇄</span><strong>Relay B</strong><span>⇄</span><strong>Desk C</strong></div>
+<label>Independent packet loss per hop <output id="lossValue">20%</output><input type="range" id="loss" min="0" max="100" value="20"></label><div class="actions"><button id="send" class="go">Send test alert</button><button id="cut">Disable relay</button></div><div id="log"></div></div>
+<p>This bench simulates four independent transmissions per attempt, up to three attempts and duplicate suppression at dispatch. It does not model range, interference or lawful regional airtime. No actual radio is connected.</p>
+<details><summary>Prototype wiring and firmware</summary><p>For three ESP32 DevKit boards with a matching SX1276 LoRa breakout. Use 3.3 V logic, common ground, a suitable supply and a matched antenna before enabling transmission. SCK 18, MISO 19, MOSI 23, NSS 5, RST 14, DIO0 26. Button from GPIO 27 to ground. Optional SSD1306 128×64 I²C display on SDA 21 and SCL 22. Install LoRa by Sandeep Mistry, Adafruit GFX and Adafruit SSD1306. Each board needs a distinct role. Radio stays disabled until the region and power settings are reviewed. This firmware is for supervised bench testing only. No physical radio test has been performed.</p><button id="ino">Save sketch</button><pre id="firmware"></pre></details></section>
+<section id="pitch" hidden><div id="slide" class="hero"></div><div class="row gap"><button id="prev">← Previous</button><span class="mono" id="index"></span><button class="go" id="next">Next →</button></div>
+<div class="actions"><button id="replay">Play narrated-text demo</button><button id="record">Export silent WebM</button><button id="print">Print slides</button></div><canvas id="movie" style="width:100%;margin-top:14px;border-radius:12px" width="1280" height="720" hidden></canvas><p id="recordInfo"></p></section>
+<footer><div class="row"><small>AEGIS field lab · Training use only</small><button id="save">Save standalone HTML</button></div><small id="feedback"></small></footer></main><script>const sketch="// AEGIS drill. One device per role. Never send private information.\n// Choose a compliant frequency and power for YOUR region and radio.\n// Keep this disabled until a qualified adult verifies antenna, duty cycle and limits.\n#include <Arduino.h>\n#include <SPI.h>\n#include <Wire.h>\n#include <LoRa.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\nconstexpr char ROLE='A'; // A shelter, B relay, C desk\nconstexpr long BAND_HZ=0;\nconstexpr int POWER_DBM=2;\nconstexpr bool AUTHORIZED=false;\nconstexpr int BUTTON=27;\nAdafruit_SSD1306 screen(128,64,&Wire,-1);\nbool oled=false;\nuint32_t current=0, seen[16]={}, waiting=0;\nint nextSlot=0;\nunsigned long lastSent=0;\nbool buttonWasDown=false;\nvoid show(String s){\n Serial.println(s);\n if(oled){\n  screen.clearDisplay();\n  screen.setCursor(0,0);\n  screen.setTextColor(SSD1306_WHITE);\n  screen.println(\"AEGIS DRILL\");\n  screen.println(ROLE);\n  screen.println(s);\n  screen.display();\n }\n}\nvoid transmit(char src, char dst, uint32_t id){\n char packet[32];\n snprintf(packet,sizeof(packet),\"DRILL1,%c,%c,%08lX\",src,dst,(unsigned long)id);\n LoRa.beginPacket();\n LoRa.print(packet);\n LoRa.endPacket();\n LoRa.receive();\n}\nvoid setup(){\n Serial.begin(115200);\n Wire.begin(21,22);\n oled=screen.begin(SSD1306_SWITCHCAPVCC,0x3C);\n pinMode(BUTTON,INPUT_PULLUP);\n if(!AUTHORIZED||BAND_HZ<=0){show(\"Radio disabled\");while(true)delay(500);}\n SPI.begin(18,19,23,5);\n LoRa.setPins(5,14,26);\n if(!LoRa.begin(BAND_HZ)){show(\"Check radio\");while(true)delay(500);}\n LoRa.setTxPower(POWER_DBM);\n LoRa.setSyncWord(0x37);\n LoRa.enableCrc();\n LoRa.receive();\n show(\"Ready\");\n}\nvoid loop(){\n unsigned long now=millis();\n bool down=digitalRead(BUTTON)==LOW;\n if(ROLE=='A'&&down&&!buttonWasDown&&(!lastSent||now-lastSent>60000UL)){\n  if(current==0)current=esp_random()|1UL;\n  lastSent=now;\n  transmit('A','B',current);\n  show(\"Alert \"+String(current,HEX));\n }\n buttonWasDown=down;\n int count=LoRa.parsePacket();\n if(count<=0)return;\n String s;\n while(LoRa.available())s+=(char)LoRa.read();\n char src,dst; unsigned long id;\n if(s.length()!=19||sscanf(s.c_str(),\"DRILL1,%c,%c,%8lx\",&src,&dst,&id)!=3||!id||dst!=ROLE)return;\n if(ROLE=='B'&&src=='A'){\n  waiting=id;\n  delay(180);\n  transmit('B','C',id);\n  show(\"Relay \"+String(id,HEX));\n }else if(ROLE=='C'&&src=='B'){\n  bool duplicate=false;\n  for(uint32_t old:seen)if(old==id)duplicate=true;\n  if(!duplicate){\n   seen[nextSlot++%16]=id;\n   show(\"New \"+String(id,HEX));\n  }\n  delay(180);\n  transmit('C','B',id);\n }else if(ROLE=='B'&&src=='C'&&waiting==id){\n  delay(180);\n  transmit('B','A',id);\n  show(\"Receipt sent\");\n  waiting=0;\n }else if(ROLE=='A'&&src=='B'&&current==id){\n  show(\"Receipt \"+String(id,HEX));\n  current=0;\n }\n}";function lab(){
+ const bridges=['North','Market','South'],districts=['Heights','Cedar','Quay','Pier','Station','Ridge']
+ const bank=n=>n%6<3?'West':'East'
+ const pos=n=>[n%6,Math.floor(n/6)]
+ const cuts=t=>[t-4,t-2,t]
+ function edges(n,minute,last){
+ const [x,y]=pos(n),ans=[]
+ if(x>0)ans.push(n-1)
+ if(x<5)ans.push(n+1)
+ if(y>0)ans.push(n-6)
+ if(y<2)ans.push(n+6)
+ return ans.filter(v=>bank(n)===bank(v)||minute<cuts(last)[y]).map(v=>[v,bank(v)===bank(n)?1:2])
+ }
+ const cache=new Map
+ function route(a,b,t,last){
+ const id=a+':'+b+':'+cuts(last).filter(z=>z<=t).length
+ if(cache.has(id))return cache.get(id)
+ const dist=Array(18).fill(Infinity),prev=[],seen=new Set()
+ dist[a]=0
+ while(true){
+ let n=-1,best=Infinity
+ for(let i=0;i<18;i++)if(!seen.has(i)&&dist[i]<best){n=i;best=dist[i]}
+ if(n<0||n===b)break
+ seen.add(n)
+ for(const [v,d] of edges(n,t,last))if(best+d<dist[v]){prev[v]=n;dist[v]=best+d}
+ }
+ const path=[]
+ if(Number.isFinite(dist[b]))for(let n=b;n!=null;n=prev[n])path.unshift(n)
+ const result={path,d:dist[b]};cache.set(id,result);return result
+ }
+ function calls(seed,west){
+ let s=seed
+ const random=()=>((s=(Math.imul(1664525,s)+1013904223)>>>0)/4294967296)
+ const sample=n=>Math.floor(n*random())
+ const pool=[0,1,2,6,7,8,12,13,14]
+ const pick=()=>pool.splice(sample(pool.length),1)[0]
+ const sites=Array.from({length:9},pick),east=sites.slice().reverse()
+ const choices=Array.from({length:9},(_,i)=>i<west)
+ for(let j=8;j>0;j--){const k=sample(j+1);[choices[k],choices[j]]=[choices[j],choices[k]]}
+ return choices.map((w,i)=>({id:i,node:w?sites.pop():east.pop()+3,time:8+i+sample(2),people:1+sample(8)}))
+ }
+ function run(input,last,stage,mask=null){
+ const jobs=input.map(c=>({...c,at:null,by:null})),units=[4,10,16].map((n,i)=>({n,to:null,until:0,busy:0,goal:mask===null?(i<stage?1+6*i:null):((mask>>(2*i))&3)?1+6*(((mask>>(2*i))&3)-1):null,job:null}))
+ const log=[],frames=[]
+ let travel=0,working=0
+ for(let t=0;t<=24;t++){
+ for(const u of units){
+ if(u.to!=null&&u.until===t){u.n=u.to;u.to=null}
+ if(u.n===u.goal)u.goal=null
+ if(u.job!=null&&jobs[u.job].node===u.n){
+ const j=jobs[u.job];j.at=t;u.job=null;u.busy=t+4
+ log.push({t,message:'Reached '+districts[j.node%6]+' '+(Math.floor(j.node/6)+1)+' · '+j.people+' people'})
+ }
+ if(u.job!=null&&route(u.n,jobs[u.job].node,t,last).d===Infinity&&u.to==null){jobs[u.job].by=null;u.job=null}
+ }
+ for(const [id,u] of units.entries()){
+ if(u.busy>t||u.to!=null)continue
+ if(t>=8)u.goal=null
+ if(u.job==null&&u.goal==null){
+ const next=jobs.filter(j=>j.time<=t&&j.by==null&&Number.isFinite(route(u.n,j.node,t,last).d)).sort((a,b)=>route(u.n,a.node,t,last).d-route(u.n,b.node,t,last).d||a.time-b.time)[0]
+ if(next){next.by=id;u.job=next.id}
+ }
+ const goal=u.job==null?u.goal:jobs[u.job].node
+ if(goal==null)continue
+ if(goal===u.n){
+ const j=jobs[u.job];j.at=t;u.job=null;u.busy=t+4
+ log.push({t,message:'Reached '+districts[j.node%6]+' '+(Math.floor(j.node/6)+1)+' · '+j.people+' people'})
+ continue
+ }
+ const next=route(u.n,goal,t,last).path[1]
+ if(next==null){u.goal=null;continue}
+ u.to=next;u.depart=t;u.until=t+(bank(u.n)===bank(next)?1:2)
+ }
+ const current=jobs.filter(j=>j.time<=t),done=current.filter(j=>j.at!=null)
+ const sum=js=>js.reduce((v,j)=>v+j.people,0)
+ const stranded=current.filter(j=>j.at==null&&!units.some(u=>isFinite(route(u.to??u.n,j.node,t,last).d)))
+ frames.push({t,units:units.map(u=>({...u})),done:done.length,reached:sum(done),open:current.length-done.length,blocked:stranded.length,isolated:sum(stranded),travel,working,delay:done.length?done.reduce((s,j)=>s+j.at-j.time,0)/done.length:null})
+ for(const u of units){if(u.to!=null)travel+=.2;if(u.to!=null||u.busy>t)working++}
+ }
+ return {frames,jobs,log,end:frames.at(-1)}
+ }
+ function pair(seed,west,last,forecast,expected){
+ const input=calls(seed,west),stage=forecast<=16?Math.round(3*expected/9):0
+ const a=run(input,last,0),b=run(input,last,stage)
+ return {a,b,stage,delta:b.end.reached-a.end.reached}
+ }
+ function benchmark(count,west,last,forecast,expected){
+ const rows=[]
+ for(let seed=1;seed<=count;seed++){
+ const p=pair(seed,west,last,forecast,expected)
+ rows.push([seed,p.a.end.reached,p.b.end.reached,p.delta,p.a.end.done,p.b.end.done,p.a.end.blocked,p.b.end.blocked,+p.a.end.travel.toFixed(1),+p.b.end.travel.toFixed(1)])
+ }
+ const mean=rows.reduce((s,r)=>s+r[3],0)/count
+ const ci=1.96*Math.sqrt(rows.reduce((s,r)=>s+(r[3]-mean)**2,0)/(count*(count-1)))
+ const wins=rows.filter(r=>r[3]>0).length,losses=rows.filter(r=>r[3]<0).length
+ return {rows,mean,ci,wins,losses,ties:count-wins-losses}
+ }
+ return {pair,benchmark,calls,run,route,edges,cuts,districts,bridges,bank,pos}
+}
+function terrain(){
+function empty(){return {nodes:[],roads:[],buildings:[],sites:[],rivers:[],source:''}}
+function demo(){
+ const map=empty();map.source='Synthetic valley • illustrative elevations in meters'
+ for(let y=0;y<7;y++)for(let x=0;x<10;x++){
+ const i=map.nodes.length,h=Math.round((1.1+Math.abs(x-4.5)*1.1+.9*Math.sin(y+x))*10)/10
+ map.nodes.push([100*x,100*y,h])
+ if(x)map.roads.push([i-1,i,x===5?'Bridge '+(y+1):''])
+ if(y)map.roads.push([i-10,i,''])
+ if(x<9&&y<6&&x!==4)for(let j=0;j<4;j++){
+ const a=x*100+12+(j%2)*42,b=y*100+12+Math.floor(j/2)*42
+ map.buildings.push([15+((i*7+j*17)%42),[[a,b],[a+31,b],[a+31,b+30],[a,b+30]]])
+ }
+ }
+ map.rivers=[[[427,-60],[473,-60],[473,660],[427,660]]]
+ map.sites=[{node:31,name:'School'},{node:28,name:'Clinic'},{node:59,name:'Shelter'}]
+ return map
+}
+const point=p=>Array.isArray(p)&&p.length>=2&&Number.isFinite(p[0])&&Number.isFinite(p[1])
+function from(data){
+ const m=empty()
+ if(data.type==='FeatureCollection'){
+ if(!Array.isArray(data.features)||!data.features.length||data.features.length>30000)throw Error('Choose a small GeoJSON district.')
+ const index=new Map()
+ let base
+ function project(p){
+ if(!point(p)||Math.abs(p[0])>180||Math.abs(p[1])>85)throw Error('Expected longitude and latitude.')
+ base??=p
+ return [(p[0]-base[0])*111320*Math.cos(base[1]*Math.PI/180),(base[1]-p[1])*111320,Number.isFinite(p[2])?p[2]:null]
+ }
+ function node(p){
+ const q=project(p),key=q.slice(0,2).map(n=>n.toFixed(2)).join(',')
+ if(!index.has(key)){index.set(key,m.nodes.length);m.nodes.push(q)}
+ return index.get(key)
+ }
+ for(const f of data.features){
+ const g=f.geometry,t=f.properties||{}
+ if(!g)continue
+ if(['LineString','MultiLineString'].includes(g.type)&&(t.highway||t.kind==='road')){
+ for(const line of g.type==='LineString'?[g.coordinates]:g.coordinates){
+ let prior
+ for(const p of line){
+ const n=node(p)
+ if(prior!=null&&prior!==n)m.roads.push([prior,n,t.bridge&&t.bridge!=='no'?String(t.name||'Bridge'):''])
+ prior=n
+ }
+ }
+ }
+ if(g.type==='Polygon'){
+ const poly=g.coordinates[0].map(project)
+ if(t.building)m.buildings.push([Math.min(150,Math.max(2,parseFloat(t.height)||3*Number(t['building:levels'])||10)),poly])
+ if(t.water||t.natural==='water')m.rivers.push(poly)
+ }
+ if(g.type==='Point'&&['school','clinic','hospital','shelter'].includes(t.amenity))m.sites.push({name:String(t.name||t.amenity).slice(0,45),pt:project(g.coordinates)})
+ }
+ m.source='Local GeoJSON · elevations from optional third coordinates'
+ }else{
+ if(!Array.isArray(data.nodes)||!Array.isArray(data.edges||data.roads)||!Array.isArray(data.buildings))throw Error('Use GeoJSON or a district JSON package.')
+ m.nodes=data.nodes;m.roads=data.edges||data.roads;m.buildings=data.buildings;m.rivers=data.river||data.rivers||[];m.sites=data.sites||[]
+ m.source=data.edges?'Portland · OpenStreetMap contributors · ODbL':'Local district package'
+ }
+ if(m.nodes.length<2||m.nodes.length>15000||!m.nodes.every(p=>point(p)&&(p[2]==null||Number.isFinite(p[2])))||!m.roads.length||m.roads.length>30000||!m.roads.every(([a,b])=>Number.isInteger(a)&&Number.isInteger(b)&&m.nodes[a]&&m.nodes[b]))throw Error('Include roads with shared endpoints. Limit 15,000 nodes.')
+ if(!m.buildings.every(([h,poly])=>Number.isFinite(h)&&Array.isArray(poly)&&poly.every(point))||!m.rivers.every(poly=>poly.every(point)))throw Error('Invalid footprint.')
+ if(!Array.isArray(m.sites)||m.sites.length>200)throw Error('Limit 200 facility points.')
+ for(const s of m.sites){
+ if(point(s.pt)&&s.node==null)s.node=m.nodes.reduce((i,p,k)=>distance(p,s.pt)<distance(m.nodes[i],s.pt)?k:i,0)
+ if(!Number.isInteger(s.node)||!m.nodes[s.node])throw Error('Invalid facility node.')
+ s.name=String(s.name).slice(0,45)
+ }
+ if(m.sites.length<2)m.sites=[{node:0,name:'First road node'},{node:m.nodes.length-1,name:'Last road node'}]
+ return m
+}
+function distance(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
+function graph(m){
+ const adj=m.nodes.map(()=>[])
+ for(const [a,b,name] of m.roads){adj[a].push([b,name]);adj[b].push([a,name])}
+ function search(a,b,water,cut,astar=true){
+ const valid=i=>m.nodes[i][2]==null||m.nodes[i][2]>water
+ if(!valid(a)||!valid(b))return null
+ const cost=new Map([[a,0]]),todo=new Set([a]),via=new Map()
+ let steps=0
+ while(todo.size){
+ let ix,score=Infinity
+ for(const n of todo){
+ const d=cost.get(n)+(astar?distance(m.nodes[n],m.nodes[b]):0)
+ if(d<score){ix=n;score=d}
+ }
+ if(ix===b){
+ const path=[b]
+ while(ix!==a){ix=via.get(ix);path.push(ix)}
+ return {path:path.reverse(),meters:cost.get(b),steps}
+ }
+ todo.delete(ix);steps++
+ for(const [j,name] of adj[ix]){
+ if(!valid(j)||cut&&name)continue
+ const d=cost.get(ix)+distance(m.nodes[ix],m.nodes[j])
+ if(d<(cost.get(j)??Infinity)){cost.set(j,d);via.set(j,ix);todo.add(j)}
+ }
+ }
+ return null
+ }
+ function threshold(a,b,cut){
+ if(!search(a,b,-Infinity,cut))return 'No initial path'
+ const samples=[...new Set(m.nodes.map(p=>p[2]).filter(Number.isFinite))].sort((a,b)=>a-b)
+ let lo=0,hi=samples.length
+ while(lo<hi){
+ const mid=(lo+hi)>>1
+ if(search(a,b,samples[mid],cut))lo=mid+1
+ else hi=mid
+ }
+ return lo<samples.length?samples[lo]+' m':'Unknown'
+ }
+ return {search,threshold}
+}
+return {demo,graph,from}
+}
+function evolve(L,expected,forecast){
+ // Choose independently for each team. 0 holds the depot. 1–3 move to a western hub.
+ let randomState=131
+ const pick=n=>{randomState=(Math.imul(1664525,randomState)+1013904223)>>>0;return Math.floor(n*randomState/4294967296)}
+ const memo=new Map
+ function grade(mask){
+ if(memo.has(mask))return memo.get(mask)
+ let total=0
+ for(let seed=301;seed<=324;seed++){
+ const trial=L.run(L.calls(seed,expected),forecast,0,mask).end
+ total+=trial.reached-.1*trial.travel
+ }
+ const point={mask,score:total/24}
+ memo.set(mask,point);return point
+ }
+ let pool=[0,21,57,...Array.from({length:9},()=>pick(64))]
+ for(let gen=0;gen<7;gen++){
+ const top=pool.map(grade).sort((a,b)=>b.score-a.score).slice(0,4)
+ pool=top.map(x=>x.mask)
+ for(let i=0;i<8;i++){
+ const split=pick(2)?3:15
+ const child=(top[pick(4)].mask&split)|(top[pick(4)].mask&(~split))
+ pool.push(child^(1<<pick(6)))
+ }
+ }
+ const best=pool.map(grade).sort((a,b)=>b.score-a.score)[0]
+ const checks=memo.size
+ const optimal=Array.from({length:64},(_,i)=>grade(i)).sort((a,b)=>b.score-a.score)[0]
+ return {best,optimal,checks}
+}
+function app(){
+function geo(){
+ const G=terrain()
+ let city,solver,flat=false,job=null
+ function stopRise(){clearInterval(job);job=null;$('rise').textContent='Raise water'}
+ function loadDistrict(m){
+ stopRise();city=m;solver=G.graph(city)
+ for(const name of ['origin','destination']){
+ const el=$(name);el.innerHTML=''
+ city.sites.forEach((s,i)=>el.add(new Option(s.name,i)))
+ }
+ $('destination').selectedIndex=1
+ $('bridgeCut').checked=false
+ const z=city.nodes.map(p=>p[2]).filter(Number.isFinite)
+ const s=$('water')
+ s.disabled=!z.length;$('rise').disabled=!z.length
+ s.min=z.length?Math.floor(Math.min(...z))-1:0;s.max=z.length?Math.ceil(Math.max(...z))+1:1;s.value=s.min
+ paintTerrain()
+ }
+ function paintTerrain(){
+ const start=city.sites[+$('origin').value].node,end=city.sites[+$('destination').value].node
+ const cut=$('bridgeCut').checked,level=+$('water').value
+ const z=city.nodes.filter(p=>Number.isFinite(p[2])).length
+ const a=solver.search(start,end,level,cut),d=solver.search(start,end,level,cut,false)
+ $('depth').textContent=z?level+' m':'No elevation data'
+ $('terrainStats').innerHTML=card('Route',a?fmt(a.meters/1000)+' km':'Cut off','Current snapshot')+card('First cutoff',z===city.nodes.length?solver.threshold(start,end,cut):'Unknown','Uniform water level')+card('Nodes expanded',a&&d?a.steps+' / '+d.steps:'—','A* / Dijkstra')
+ $('geoStatus').textContent=city.source+' · '+city.nodes.length+' road nodes · '+z+' with heights · '+city.sites.length+' places. '+(a&&d&&Math.abs(a.meters-d.meters)<.001?'Both solvers agree on distance.':'Check site access and closure settings.')+' Illustrative model only.'
+ const c=$('landscape').getContext('2d'),angle=+$('rotation').value*Math.PI/180
+ const X=city.nodes.map(p=>p[0]),Y=city.nodes.map(p=>p[1]),cx=(Math.max(...X)+Math.min(...X))/2,cy=(Math.max(...Y)+Math.min(...Y))/2
+ const scale=Math.min(950/Math.max(1,...X.map(n=>Math.abs(2*(n-cx)))),(flat?500:720)/Math.max(1,...Y.map(n=>Math.abs(2*(n-cy)))))*.82
+ function pt(p,h=0){
+ const x=p[0]-cx,y=p[1]-cy
+ return [550+(x*Math.cos(angle)-y*Math.sin(angle))*scale,350+((x*Math.sin(angle)+y*Math.cos(angle))*(flat?1:.65)-(flat?0:h))*scale]
+ }
+ function line(pts,col,w,h=0,fill=false){
+ c.beginPath();for(const p of pts)c.lineTo(...pt(p,h))
+ if(fill){c.fillStyle=col;c.fill()}else{c.lineWidth=w;c.strokeStyle=col;c.stroke()}
+ }
+ c.fillStyle='#101b28';c.fillRect(0,0,1100,660)
+ for(const poly of city.rivers)line(poly,'#0e5882',0,0,true)
+ const covered=p=>Number.isFinite(p[2])&&p[2]<=level
+ for(const [u,v,b] of city.roads){
+ const closed=covered(city.nodes[u])||covered(city.nodes[v])||cut&&b
+ line([city.nodes[u],city.nodes[v]],closed?'#ed7655':b?'#c9d4e1':'#506377',city.nodes.length>500?2:6)
+ }
+ for(const [h,poly] of city.buildings.slice().sort((a,b)=>pt(a[1][0])[1]-pt(b[1][0])[1])){
+ const roof=Math.min(h,100)
+ if(!flat)for(let z=0;z<roof;z+=Math.max(4,roof/8))line(poly,'#20354b',0,z,true)
+ line(poly,'#485e76',0,roof,true)
+ }
+ for(const n of city.nodes)if(covered(n)){
+ const [x,y]=pt(n);c.fillStyle='#159ae351';c.beginPath();c.arc(x,y,Math.min(65,80*scale),0,7);c.fill()
+ }
+ if(a)line(a.path.map(id=>city.nodes[id]),'#62efc6',7)
+ for(const [n,txt] of [[start,'A'],[end,'B']]){
+ const [x,y]=pt(city.nodes[n]);c.fillStyle='#ff8155';c.beginPath();c.arc(x,y,19,0,7);c.fill()
+ c.textAlign='center';c.font='bold 23px system-ui';c.fillStyle='#19222e';c.fillText(txt,x,y+8)
+ }
+ c.font='bold 18px monospace';c.fillStyle='#a7c7dd';c.textAlign='left';c.fillText('A → B   /   '+(flat?'OVERHEAD':'OBLIQUE')+'   /   DRILL',24,37)
+ }
+ on('deskMap',()=>{const snapshot=parent.drill.map();loadDistrict(G.from(snapshot.data));$('geoStatus').textContent+=' Operations stage '+snapshot.stage+'.'}) 
+ on('example',()=>loadDistrict(G.demo()))
+ on('flat',()=>{flat=!flat;$('flat').textContent=flat?'Oblique view':'Overhead view';paintTerrain()})
+ on('pack',()=>save('district.json',JSON.stringify(city),'application/json'))
+ on('importMap',()=>$('localMap').click())
+ $('localMap').onchange=async e=>{
+ try{
+ const f=e.target.files[0];if(!f||f.size>5500000)throw Error('Select a file smaller than 5.5 MB.')
+ const m=G.from(JSON.parse(await f.text()))
+ if(m.buildings.some(([,p])=>p.length<3))throw Error('Check building polygons.')
+ loadDistrict(m)
+ }catch(e){$('geoStatus').textContent='Import failed. '+e.message}
+ }
+ on('rise',()=>{
+ if(job){stopRise();return}
+ const s=$('water');if(+s.value>=+s.max)s.value=s.min
+ $('rise').textContent='Pause water'
+ job=setInterval(()=>{s.value=Number(s.value)+Math.max(.1,(s.max-s.min)/75);paintTerrain();if(+s.value>=+s.max)stopRise()},150)
+ })
+ for(const id of ['bridgeCut','water','rotation','origin','destination'])$(id).oninput=paintTerrain
+ loadDistrict(G.demo())
+}
+let geoStarted=false;
+const L=lab(),$=id=>document.getElementById(id),on=(id,f)=>$(id).onclick=f
+const source='<!doctype html>'+document.documentElement.outerHTML
+const fmt=n=>n.toFixed(1),signed=n=>(n>0?'+':'')+fmt(n),card=(s,n,q='')=>`<div class="card"><small>${s}</small><b>${n}</b><small>${q}</small></div>`
+let cfg={west:6,last:8,forecast:8,expected:6},seed=42,t=0,night=true,pair,playing=false,prev=0,bench,sequence=0,capture
+function save(file,data,type='text/plain'){
+ const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}))
+ const a=document.createElement('a');a.href=url;a.download=file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+ $('feedback').textContent='Download requested. If the viewer blocks downloads, use the source copy supplied with the project.'
+}
+const flow={
+  "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/items?f=json&monitoring_location_id=USGS-14211720&parameter_code=00060&limit=50000&datetime=1990-01-01/2025-12-31",
+  "weights": [
+    1.725248357320374,
+    -0.9446252013069213,
+    0.15426852169886213,
+    0.04045876771748123
+  ],
+  "bias": 814.5690021543633,
+  "threshold": 102000,
+  "train": 7670,
+  "test": 2922,
+  "model": {
+    "mae": 2176,
+    "precision": 87.1,
+    "recall": 89.8,
+    "missed": 10,
+    "falseAlerts": 13
+  },
+  "persistence": {
+    "mae": 2879,
+    "precision": 82.7,
+    "recall": 82.7,
+    "missed": 17,
+    "falseAlerts": 17
+  },
+  "cases": [
+    {
+      "date": "1996-02-09",
+      "lags": [
+        306000.0,
+        191000.0,
+        74000.0,
+        43900.0
+      ],
+      "actual": 420000.0
+    },
+    {
+      "date": "2024-01-29",
+      "lags": [
+        155000.0,
+        147000.0,
+        136000.0,
+        138000.0
+      ],
+      "actual": 151000.0
+    },
+    {
+      "date": "2023-08-01",
+      "lags": [
+        6660.0,
+        8180.0,
+        9030.0,
+        6470.0
+      ],
+      "actual": 5770.0
+    },
+    {
+      "date": "2018-04-10",
+      "lags": [
+        90500.0,
+        64700.0,
+        41100.0,
+        27700.0
+      ],
+      "actual": 88600.0
+    }
+  ]
+}
+$('usgs').href=flow.source
+for(const sample of flow.cases)$('past').add(new Option(sample.date))
+function replayFlow(){
+ const {lags,actual}=flow.cases[$('past').selectedIndex]
+ const forecast=Math.round(lags.reduce((v,x,i)=>v+x*flow.weights[i],flow.bias))
+ const num=x=>x.toLocaleString('en-US')
+ $('prediction').innerHTML=card('Yesterday',num(lags[0]))+card('Model estimate',num(forecast),'Orange')+card('Observed',num(actual),'Mint')
+ const vals=lags.slice().reverse().concat(actual),y=v=>130-v*112/Math.max(...vals,forecast)
+ $('chart').innerHTML='<path d="M20 130H580" stroke="#435162"/>'+vals.map((v,i)=>'<rect rx="5" x="'+(32+i*110)+'" y="'+y(v)+'" width="55" height="'+(130-y(v))+'" fill="'+(i===4?'#62efc6':'#6693bc')+'"/><text x="'+(59+i*110)+'" y="149" text-anchor="middle" fill="#b8ccde">'+(i===4?'Actual':'Day −'+(4-i))+'</text>').join('')+'<rect x="535" width="36" y="'+y(forecast)+'" height="'+(130-y(forecast))+'" rx="5" fill="#ff8055"/>'
+ $('verdict').textContent=(forecast>=flow.threshold?'High flow predicted':'Below threshold predicted')+' · '+((forecast>=flow.threshold)===(actual>=flow.threshold)?'Correct classification':actual>=flow.threshold?'Missed high flow':'False alarm')+' · Absolute error '+num(Math.abs(actual-forecast))+' ft³/s'
+}
+$('past').onchange=replayFlow
+replayFlow()
+$('metrics').innerHTML=[flow.model,flow.persistence].map((s,i)=>card(i?'Baseline · repeat yesterday':'Ridge regression',s.mae.toLocaleString('en-US')+' ft³/s','Mean absolute error<br>'+s.recall+'% recall · '+s.precision+'% precision<br>'+s.missed+' misses · '+s.falseAlerts+' false alarms')).join('')
+on('alerts',async()=>{
+ const screen=$('bulletin')
+ screen.textContent='Requesting NWS bulletins…'
+ try{
+ const r=await fetch('https://api.weather.gov/alerts/active?zone=ORC051',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)})
+ if(!r.ok)throw Error()
+ const data=await r.json()
+ if(!Array.isArray(data.features)||!Number.isFinite(Date.parse(data.updated))||Math.abs(Date.now()-Date.parse(data.updated))>3600000)throw Error()
+ const reports=data.features.map(f=>f.properties).filter(a=>a.status==='Actual'&&Date.parse(a.expires)>Date.now())
+ screen.textContent='NWS · '+data.updated+' · '+(reports.map(a=>a.headline||a.event).join(' • ')||'No current entries returned. Check official channels.')
+ }catch{screen.textContent='Bulletins unavailable or stale. Check NWS Portland directly. Conditions unknown.'}
+})
+if(window.parent!==window && parent.drill){
+ const desk=parent.drill
+ document.querySelector('header a').onclick=e=>{e.preventDefault();playing=false;sequence++;desk.close()}
+ $('deskMap').hidden=false
+ $('toDesk').hidden=false
+ on('toDesk',()=>{
+ const name=$('place').value.trim(),people=+$('people').value,type=$('need').value
+ if(!name||!Number.isInteger(people)||people<1||people>99||$('need').selectedIndex>3){$('hint').textContent='Choose a response need, location and 1–99 people. Family check-ins stay local.';return}
+ desk.compose({name,people,type,note:$('message').value.slice(0,160)})
+ })
+}
+on('save',()=>save('AEGIS-last-crossing.html',source,'text/html'))
+function tab(id){
+ playing=false;draw()
+ for(const b of document.querySelectorAll('[data-id]')){$(b.dataset.id).hidden=id!==b.dataset.id;b.classList.toggle('active',b.dataset.id===id)}
+ if(id==='terrain'&&!geoStarted){geo();geoStarted=true}
+ if(id==='research'){research();$('genResult').textContent=''}
+ if(id==='pitch')slides()
+ if(id!=='pitch')sequence++
+}
+for(const b of document.querySelectorAll('[data-id]'))b.onclick=()=>tab(b.dataset.id)
+$('screens').innerHTML=['Reactive','Early staging'].map((label,i)=>`<div class="panel screen"><div class="row"><h2>${label}</h2><small id="unit${i}"></small></div><canvas width="1000" height="820" id="map${i}" aria-label="${label} simulation"></canvas><div class="row" id="read${i}"></div></div>`).join('')
+const fields=[['west','Actual calls west',0,9],['expected','Expected calls west',0,9],['last','Actual final closure',5,22],['forecast','Forecast final closure',5,22]]
+$('inputs').innerHTML=fields.map(([id,s,a,b])=>`<label><div class="row">${s}<output id="${id}Val"></output></div><input id="${id}" min="${a}" max="${b}" type="range"></label>`).join('')
+for(const [id] of fields)$(id).oninput=()=>{cfg[id]=+$(id).value;playing=false;reset(false)}
+function reset(rewind=true){
+ if(rewind){t=0;playing=false}
+ for(const [id] of fields){$(id).value=cfg[id];$(id+'Val').textContent=cfg[id]+(id==='west'||id==='expected'?' / 9':' min')}
+ pair=L.pair(seed,cfg.west,cfg.last,cfg.forecast,cfg.expected)
+ $('seedLabel').textContent='SEED '+seed
+ $('unit0').textContent='3 east'
+ $('unit1').textContent=pair.stage+' sent west'
+ draw()
+}
+function scene(ctx,run,time,last,dark){
+ const f=run.frames[Math.floor(time)],w=500,h=410
+ const c=ctx
+ c.save()
+ c.fillStyle=dark?'#101b29':'#cedccc';c.fillRect(0,0,w,h)
+ const pt=i=>[54+[0,72,144,248,320,392][i%6],98+Math.floor(i/6)*117]
+ const line=(a,b,color,size)=>{c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=color;c.lineWidth=size;c.stroke()}
+ const label=(v,x,y,col,size)=>{c.fillStyle=col;c.textAlign='center';c.font='bold '+size+'px system-ui';c.fillText(v,x,y)}
+ const dot=(x,y,r,col)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill()}
+ const water=Math.min(1,time/last)
+ for(let y=0;y<h;y+=2){
+ const mid=250+6*Math.sin(y*.041),radius=23+water*15
+ c.fillStyle=dark?'#17374d':'#69b8c7';c.fillRect(mid-radius-5,y,2*radius+10,2)
+ c.fillStyle=dark?'#135581':'#3187ae';c.fillRect(mid-radius,y,2*radius,2)
+ if((y+Math.floor(time*8))%10<2){c.fillStyle='#70c6ef66';c.fillRect(mid-18+16*Math.sin(y),y,15,1)}
+ }
+ for(let i=0;i<18;i++){
+ const [x,y]=pt(i)
+ for(let k=0;k<4;k++){
+ const u=x+(k%2?9:-29),v=y+(k>1?18:-37),height=3+(i*17+k*7)%15
+ c.fillStyle=dark?'#162230':'#7e948b';c.fillRect(u,v,19,23)
+ c.fillStyle=dark?'#263749':'#869e99';c.fillRect(u,v-height,19,23+height)
+ c.fillStyle=dark?'#394e62':'#eef2e7';c.fillRect(u,v-height,19,23)
+ c.fillStyle=dark?'#617992':'#afc4b1';c.fillRect(u+4,v-height+5,7,5)
+ }
+ if(i%6<5&&i%6!==2)line([x,y],pt(i+1),dark?'#506377':'#75887b',6)
+ if(i<12)line([x,y],pt(i+6),dark?'#506377':'#75887b',6)
+ dot(x,y,4,dark?'#7b94aa':'#e8efe7')
+ }
+ const ink=dark?'#c5d9e9':'#224739'
+ label('WEST',120,32,ink,17);label('EAST',380,32,ink,17)
+ for(let r=0;r<3;r++){
+ const y=pt(6*r)[1],blocked=time>=L.cuts(last)[r]
+ line([198,y],[302,y],blocked?'#6e3035':'#8aa4b3',12)
+ if(blocked){
+ for(let a=-42;a<45;a+=14)line([250+a-4,y+4],[250+a+4,y-4],'#ff796c',3)
+ dot(250,y,12,'#9d3535');label('×',250,y+6,'white',19)
+ }
+ label(blocked?'CLOSED':L.bridges[r],250,y-20,blocked?(dark?'#ffac97':'#6a1922'):'#eaf8ff',13)
+ }
+ for(const j of run.jobs){
+ const [x,y]=pt(j.node)
+ if(j.time>time)continue
+ const done=j.at!=null&&time>=j.at
+ dot(x,y,16,done?'#1f6557':'#ffc15f');label(done?'✓':String(j.people),x,y+6,done?'white':'#301e0e',17)
+ }
+ f.units.forEach((u,i)=>{
+ const a=pt(u.n),b=u.to==null?a:pt(u.to),s=u.to==null?0:(time-u.depart)/(u.until-u.depart)
+ const x=a[0]+(b[0]-a[0])*s,y=a[1]+(b[1]-a[1])*s-21
+ c.save();c.translate(x,y);c.rotate(Math.PI/4);c.fillStyle='#67f3d0';c.strokeStyle='#093832';c.lineWidth=2;c.fillRect(-10,-10,20,20);c.strokeRect(-10,-10,20,20);c.restore()
+ label(i+1,x,y+4,'#082b29',12)
+ })
+ label(f.open+' waiting   /   '+f.blocked+' cut off',250,392,ink,15)
+ c.restore()
+}
+function draw(){
+ $('time').value=t;$('play').textContent=playing?'Ⅱ Pause':t>=24?'↻ Replay':'▶ Play'
+ const m=Math.floor(t),a=pair.a.frames[m],b=pair.b.frames[m],open=L.cuts(cfg.last).filter(v=>v>t).length
+ $('summary').innerHTML=card('Elapsed',String(m).padStart(2,'0')+':'+String(Math.floor((t-m)*60)).padStart(2,'0'),'24 min exercise')+card('Bridges open',open+' / 3',open?'Final closure at '+cfg.last+' min':'District split')+card('People reached',(b.reached>a.reached?'+':'')+(b.reached-a.reached),'Early minus reactive')
+ ;[pair.a,pair.b].forEach((run,i)=>{
+ const c=$('map'+i).getContext('2d');c.setTransform(2,0,0,2,0,0);scene(c,run,t,cfg.last,night)
+ const f=run.frames[m]
+ $('read'+i).innerHTML=`<div><small>People reached</small><br><b>${f.reached}</b></div><div><small>Calls served</small><br><b>${f.done} / 9</b></div>`
+ })
+ $('narrative').textContent=m<8?`The forecast puts ${cfg.expected} of 9 calls west. Early staging sends ${pair.stage} units across before calls arrive. Last possible entry from the east depot is minute ${cfg.last-2} via South.`:m<24?`At minute ${m}, ${a.isolated} people are cut off from all reactive teams and ${b.isolated} from all staged teams. ${open?'A team already crossing can finish.':'All bridges are closed to new traffic.'}`:`${pair.delta===0?'Both policies reached the same number.':pair.delta>0?'Early staging reached '+pair.delta+' more people.':'Early staging reached '+(-pair.delta)+' fewer people.'} ${pair.delta>0?'Try Wrong bank to see the cost of a bad forecast.':'Try a different west-bank forecast to test the decision.'}`
+ $('scores').innerHTML='<table><tr><th>Current outcome</th><th>Reactive</th><th>Early</th></tr>'+[
+ ['Calls cut off',a.blocked,b.blocked],['People cut off',a.isolated,b.isolated],['Mean wait for arrivals',...([a,b].map(z=>z.delay===null?'—':fmt(z.delay)+' min'))],['Distance traveled',fmt(a.travel)+' km',fmt(b.travel)+' km'],['Time traveling or serving',...([a,b].map(z=>m?Math.round(100*z.working/(3*m))+'%':'—'))]
+ ].map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'
+}
+function tick(now){
+ if(!playing)return
+ t=Math.min(24,t+Math.min(120,now-prev)*.0015*Number($('speed').value));prev=now
+ if(t>=24)playing=false
+ draw();if(playing)requestAnimationFrame(tick)
+}
+on('play',()=>{if(t>=24)t=0;playing=!playing;prev=performance.now();draw();if(playing)requestAnimationFrame(tick)})
+on('back',()=>{playing=false;t=0;draw()})
+$('time').oninput=()=>{playing=false;t=+$('time').value;draw()}
+on('night',()=>{night=!night;$('night').textContent=night?'Day view':'Night view';draw()})
+$('night').textContent='Day view'
+on('review',()=>tab('research'))
+on('shuffle',()=>{seed=seed%250+1;reset()})
+for(const [id,w,h] of [['normal',6,8],['reverse',0,8],['late',6,22]])on(id,()=>{seed=42;cfg={west:w,last:h,forecast:8,expected:6};reset();t=24;draw()})
+function research(){
+ const data=Array.from({length:10},(_,i)=>L.benchmark(250,i,cfg.last,cfg.forecast,cfg.expected))
+ bench=data[cfg.west]
+ $('stats').innerHTML=`<div class="cards">${card('Mean people gained',signed(bench.mean),'95% interval ± '+fmt(bench.ci))}${card('Early staging wins',bench.wins,'of 250 trials')}${card('Ties',bench.ties,'equal headcount')}${card('Early staging losses',bench.losses,'reactive wins')}</div><p class="gap">West calls ${cfg.west} · expected ${cfg.expected} · closure ${cfg.last} min · forecast ${cfg.forecast} min.</p>`
+ $('sensitivity').innerHTML=data.map((b,i)=>`<div class="row" style="margin-top:10px"><small>${i} west</small><div style="flex:1;position:relative;height:14px;background:linear-gradient(90deg,#1e2b3a 49.8%,#6b839d 49.8%,#6b839d 50.2%,#1e2b3a 50.2%)"><div style="position:absolute;${b.mean<0?'right':'left'}:50%;width:${Math.min(50,Math.abs(b.mean)*1.3)}%;height:100%;background:${b.mean<0?'#ff8055':'#62efc6'}"></div></div><span class="mono" style="width:45px">${signed(b.mean)}</span></div>`).join('')
+}
+on('rerun',research)
+ on('gen',()=>{
+ const {best,optimal,checks}=evolve(L,cfg.expected,cfg.forecast)
+ const test=x=>{
+ let v=0,base=0
+ for(let i=1;i<=250;i++){
+ const input=L.calls(i,cfg.west)
+ v+=L.run(input,cfg.last,0,x.mask).end.reached
+ base+=L.run(input,cfg.last,0).end.reached
+ }
+ return signed((v-base)/250)
+ }
+ const position=x=>[0,1,2].map(i=>['Stay','North','Central','South'][x.mask>>(2*i)&3]).join(' / ')
+ $('genResult').innerHTML='<div class="scroll"><table><tr><th>Search</th><th>Plans checked</th><th>Training points</th><th>Test gain in people</th></tr>'+[[best,'Genetic',checks],[optimal,'Exact',64]].map(([x,n,k])=>'<tr><td>'+n+'</td><td>'+k+'</td><td>'+fmt(x.score)+'</td><td>'+test(x)+'</td></tr>').join('')+'</table></div><p>Exact team positions in unit order: '+position(optimal)+'. Genetic positions: '+position(best)+'. Test gain compares with waiting, using seeds 1–250 and actual conditions. This is separate from the two-policy replay.</p>'
+ })
+on('csv',()=>save('AEGIS-trials.csv','seed,reactive_people,staged_people,difference,reactive_calls,staged_calls,reactive_isolated_calls,staged_isolated_calls,reactive_km,staged_km,west,expected,closure,forecast\n'+bench.rows.map(r=>[...r,cfg.west,cfg.expected,cfg.last,cfg.forecast].join(',')).join('\n'),'text/csv'))
+reset()
+
+
+const words=[
+ ['Describe the situation','Place','People','Voice input','Extract fields','Add to device outbox','Family check-in','We are five people at the school. One person cannot walk.'],
+ ['स्थिति लिखें','जगह','लोग','बोलें','विवरण निकालें','सूची में जोड़ें','परिवार को सूचना','हम पाँच लोग स्कूल में हैं। एक व्यक्ति चल नहीं सकता।'],
+ ['Describe la situación','Lugar','Personas','Dictar','Extraer datos','Añadir al buzón','Aviso familiar','Somos cinco personas en la escuela. Una persona no puede caminar.']
+]
+const queue=[]
+function parse(){
+ const s=$('message').value.toLowerCase()
+ const n=s.match(/\d{1,2}/)
+ const nums=['one|uno|एक','two|dos|दो','three|tres|तीन','four|cuatro|चार','five|cinco|पाँच|पांच','six|seis|छह','seven|siete|सात','eight|ocho|आठ','nine|nueve|नौ','ten|diez|दस']
+ const found=nums.map((term,i)=>[s.search(new RegExp(term)),i+1]).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0])
+ $('people').value=n?Number(n[0]):found[0]?.[1]||''
+ const locations=[['School',/school|escuela|स्कूल/],['Clinic',/hospital|clinic|अस्पताल/],['Station',/station|estación|स्टेशन/],['Market',/market|mercado|बाजार/]]
+ $('place').value=locations.find(a=>a[1].test(s))?.[0]||''
+ $('need').selectedIndex=/injur|cannot walk|medical|herid|no puede caminar|घायल|चल नहीं/.test(s)?0:/food|water|comida|पानी/.test(s)?3:/trapped|atrapad|फँसे/.test(s)?2:1
+ $('hint').textContent=['Keyword suggestions only. Check the count, location and need.','सभी सुझाव जाँचें।','Revisa cantidad, ubicación y necesidad.'][$('lang').selectedIndex]
+}
+$('lang').onchange=()=>{
+ const row=words[$('lang').selectedIndex]
+ ;['sayLabel','placeLabel','sizeLabel','listen','parse','confirm','family'].forEach((id,i)=>$(id).textContent=row[i])
+ $('message').value=row[7];parse()
+}
+on('parse',parse);parse()
+on('listen',()=>{
+ const Voice=window.SpeechRecognition||window.webkitSpeechRecognition
+ if(!Voice){$('voiceNote').textContent='Speech is unavailable. Use typed input.';return}
+ const v=new Voice();v.lang=$('lang').value
+ v.onresult=e=>{$('message').value=e.results[0][0].transcript.slice(0,180);parse()}
+ v.onerror=()=>{$('voiceNote').textContent='No audio received. Use typed input.'}
+ try{v.start()}catch{$('voiceNote').textContent='Microphone unavailable.'}
+})
+on('family',()=>{$('need').selectedIndex=4;$('message').value=['Drill check-in. Please reply.','अभ्यास संदेश। कृपया उत्तर दें।','Simulacro. Responde, por favor.'][$('lang').selectedIndex]})
+on('confirm',()=>{
+ const n=Number($('people').value),p=$('place').value.trim(),need=$('need').value
+ if(!Number.isInteger(n)||n<1||n>99||!p){$('hint').textContent='Enter a place and 1–99 people.';return}
+ const obj={drill:true,place:p,people:n,need,note:$('message').value}
+ if(queue.some(q=>JSON.stringify(q)===JSON.stringify(obj))){$('hint').textContent='Identical report already queued.';return}
+ queue.push(obj)
+ const zone=queue.filter(q=>q.place.toLowerCase()===p.toLowerCase())
+ $('hint').textContent=zone.length+' reports at this location. Review possible duplicates before forwarding.'
+ const d=document.createElement('div');d.className='panel stack'
+ const field=document.createElement('textarea');field.value=JSON.stringify(obj);field.readOnly=true
+ const b=document.createElement('button');b.textContent='Save report '+queue.length
+ b.onclick=()=>save('drill-report.json',field.value,'application/json')
+ d.append(field,b);$('outbox').prepend(d)
+})
+let relay=true,number=0
+$('firmware').textContent=sketch
+on('ino',()=>save('AEGIS_Drill.ino',sketch))
+on('cut',()=>{relay=!relay;$('cut').textContent=relay?'Disable relay':'Enable relay'})
+$('loss').oninput=()=>$('lossValue').textContent=$('loss').value+'%'
+on('send',()=>{
+ let seen=false,complete=false
+ const id=++number
+ let s='<p>Drill alert '+id+'</p>'
+ for(let i=1;i<=3&&!complete;i++){
+ s+='<div class="gap">Attempt '+i+' · '
+ for(const [j,label] of ['A → B','B → C','C → B','B → A'].entries()){
+ if(!relay||Math.random()*100<+$('loss').value){s+='<span class="hot">'+label+' lost</span>';break}
+ s+='<span class="mint">'+label+' ✓ </span>'
+ if(j===1){s+=seen?'Duplicate ignored · ':'Desk logged · ';seen=true}
+ if(j===3)complete=true
+ }
+ s+='</div>'
+ }
+ const prob=relay?1-(1-(1-$('loss').value/100)**4)**3:0
+ $('log').innerHTML=s+'<h2>'+(complete?'Receipt returned':seen?'Desk logged it, receipt missing':'No delivery')+'</h2><p>Chance of a receipt within three tries at this setting: '+(prob*100).toFixed(1)+'%.</p>'
+})
+const deck=[
+ ['01    /    THE PROBLEM','A bridge can close before the first call.','A school shelter on the west bank needs help. All three teams are across the river. How early would you move one?'],
+ ['02    /    THE EXPERIMENT','Same calls. Same flood. One decision changes.','Our dispatch drill compares waiting for the first call with staging teams before the forecast cutoff. Both policies use the same routing rules.'],
+ ['03    /    THE RESULT','40 people reached versus 17','Seed 42 assigns six of nine calls to the west. With the final bridge closing at minute eight, two staged teams reach 23 additional people by minute 24 in this simulation.'],
+ ['04    /    THE FAILURE CASE','When the warning is wrong, staging can hurt.','Keep the forecast and put all calls east. The staged policy now reaches 17 people versus 46. The dispatcher needs to see that downside.'],
+ ['05    /    THE FIELD DRILL','What happens when the internet fails?','In the Portland prototype, a volunteer carries an SOS between devices by QR. A matching receipt returns along the same chain. No sender identity is verified.'],
+ ['06    /    THE PILOT','Test it with a school safety team.','Compare a QR handoff with manual transcription. Measure delivery time, mistakes and missed receipts. Use invented calls and supervised exercises.']
+]
+let slide=0
+const slideHTML=([num,h,p])=>`<div class="eyebrow accent">${num}</div><h2>${h}</h2><p>${p}</p>`
+function slides(){
+ $('slide').innerHTML=slideHTML(deck[slide])
+ $('index').textContent=slide+1+' / '+deck.length
+}
+on('prev',()=>{slide=(slide+5)%6;slides()})
+on('next',()=>{slide=(slide+1)%6;slides()})
+on('print',()=>{
+ const full=document.createElement('div')
+ full.innerHTML=deck.map(d=>'<div class="hero">'+slideHTML(d)+'</div>').join('')
+ document.body.appendChild(full);document.querySelector('main').hidden=true
+ try{window.print()}finally{full.remove();document.querySelector('main').hidden=false}
+})
+function movie(record){
+ if(capture)return
+ const id=++sequence,m=$('movie'),c=m.getContext('2d'),parts=[]
+ m.hidden=false
+ if(record){
+ try{
+ const stream=m.captureStream(24)
+ capture=new MediaRecorder(stream,{mimeType:'video/webm'})
+ capture.ondataavailable=e=>{if(e.data.size)parts.push(e.data)}
+ capture.onstop=()=>{save('AEGIS-demo.webm',new Blob(parts,{type:'video/webm'}));stream.getTracks().forEach(t=>t.stop());capture=null}
+ capture.start()
+ }catch{capture=null;$('recordInfo').textContent='Video capture unavailable in this browser. Use the standalone copy in desktop Chrome.';return}
+ }
+ const start=performance.now()
+ const cases=[L.pair(42,6,8,8,6),L.pair(42,0,8,8,6)]
+ function frame(now){
+ const sec=(now-start)/1000,index=Number(sec>=16),p=cases[index],time=Math.min(24,(sec%16)*2)
+ c.fillStyle='#101721';c.fillRect(0,0,1280,720)
+ c.font='bold 23px system-ui';c.fillStyle='#ff8055';c.fillText('AEGIS    /    SIMULATED FLOOD DRILL',52,54)
+ c.fillStyle='white';c.font='bold 39px system-ui'
+ c.fillText(index?'Wrong forecast. All nine calls are east.':'The last crossing closes at minute eight.',52,114)
+ ;[p.a,p.b].forEach((run,i)=>{
+ const x=52+i*615
+ c.save();c.translate(x,185);c.scale(1.12,1.12);scene(c,run,time,8,true);c.restore()
+ c.font='bold 24px system-ui';c.fillStyle=i?'#62efc6':'#f5f8ff';c.fillText((i?'Stage two teams':'Wait for calls')+'   ·   '+run.frames[Math.floor(time)].reached+' people reached',x,166)
+ })
+ c.font='22px system-ui';c.fillStyle='#becbd7'
+ c.fillText(time>=24?(index?'Early staging reaches 29 fewer people. Test the downside.':'Early staging reaches 23 more people. What if the forecast is wrong?'):'Minute '+Math.floor(time)+' / 24     •     Identical calls and closures in both runs',52,690)
+ if(id===sequence&&sec<31.95)requestAnimationFrame(frame)
+ else{if(capture&&capture.state==='recording')capture.stop();$('recordInfo').textContent='Playback ended.'}
+ }
+ $('recordInfo').textContent=record?'Recording the comparison. Keep this tab visible.':'32-second comparison · simulated results'
+ requestAnimationFrame(frame)
+}
+on('record',()=>movie(true));on('replay',()=>movie(false))
+}
+app();</script></body></html>

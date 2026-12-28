@@ -1,0 +1,23 @@
+{
+  "name": "aegis-drill",
+  "version": "1.0.0",
+  "description": "Offline QR relay and flood-response tabletop exercise",
+  "scripts": {
+    "test": "node test.mjs",
+    "build": "node build.mjs",
+    "start": "python -m http.server 3030 -d public --bind 127.0.0.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "esbuild": "^0.28.2",
+    "jsqr": "^1.4.0",
+    "lucide": "^1.96.0",
+    "prettier": "^3.10.3",
+    "qrcode": "^1.5.4"
+  }
+}

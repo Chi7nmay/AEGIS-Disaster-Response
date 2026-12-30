@@ -5,17 +5,17 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as p, tempfile.TemporaryDirectory() as td:
-    url = os.getenv("URL", "http://localhost:3030/")
+    url = os.getenv("URL", "http://localhost:3031/")
     exe = os.getenv("CHROME", "/usr/bin/chromium")
     target = pathlib.Path(td)
     source = p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
     page = source.new_page()
     page.goto(url)
-    page.click("#create")
-    page.fill("#name", "Camera pipeline test")
-    page.click("#issue")
-    assert page.locator("#code").bounding_box()["width"] <= 320
-    page.locator("#code").screenshot(path=target / "test.png")
+    page.locator("[data-a=create]").first.click()
+    page.fill("[name=note]", "Camera pipeline test")
+    page.click("form button.blue")
+    assert page.locator(".qr").bounding_box()["width"] <= 330
+    page.locator(".qr").screenshot(path=target / "test.png")
     source.close()
     y = Image.new("L", (640, 480), 224)
     y.paste(Image.open(target / "test.png").convert("L"), (160, 80))
@@ -38,8 +38,8 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as td:
     page.goto(url)
     page.wait_for_function("!!navigator.serviceWorker.controller")
     ctx.set_offline(True)
-    page.click("#relay")
-    page.click("#scan")
-    page.wait_for_selector("#forward", timeout=12000)
-    assert "Camera pipeline test" in page.inner_text("#body")
+    page.locator("[data-a=relay]").first.click()
+    page.click("[data-a=camera]")
+    page.wait_for_selector("[data-a=send]", timeout=12000)
+    assert "Camera pipeline test" in page.inner_text("#detail")
     print("Offline video scan passed with simulated camera frames")

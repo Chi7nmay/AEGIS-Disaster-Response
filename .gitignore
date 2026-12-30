@@ -1,9 +1,3 @@
 node_modules/
 __pycache__/
-.pio/
 .env*
-.venv/
-data/osm*.json
-*.log
-*.ino.cpp
-mesh/src/room.h

@@ -1,29 +1,14 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101317"><title>AEGIS · Flood response drill</title><style>/*STYLE*/</style></head>
-<body>
-<header>
-<div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true"><path d="M20 2L39 36L20 26L1 36Z" fill="#ff7144"/><path d="M20 12L28 27L20 23L12 27Z" fill="#12151a"/><path d="M20 30L29 35L20 39L11 35Z" fill="#ff7144"/></svg>AEGIS</div>
-<nav><button id="operations" class="current"><i data-i="map"></i>Operations</button><button id="relay"><i data-i="radio"></i>Relay</button><button id="allocation"><i data-i="network"></i>Allocation</button><a class="lablink" href="./research/index.html">Lab</a></nav>
-<div class="headRight"><span class="offline" id="offline"></span><button id="guide" title="Drill guide"><i data-i="help"></i><span>Drill guide</span></button></div>
-</header>
-<main>
-<aside>
-<div class="queueHead"><div class="row"><h1>Incidents <span id="total"></span></h1><button class="orange" id="create"><i data-i="plus"></i>New SOS</button></div>
-<div class="tabs" id="tabs"></div></div>
-<div id="queue"></div>
-<button class="units" id="fleet"></button>
-</aside>
-<section id="map" aria-label="Portland response map">
-<canvas></canvas><div class="overlay"></div>
-<div class="mapTop"><div class="place"><div class="row"><i data-i="pin"></i>Portland, OR</div><div class="drill">FLOOD SIMULATION</div></div>
-<button id="flood" class="float"><i data-i="waves"></i><span id="level"></span><i data-i="down"></i></button></div>
-<div id="floodMenu" class="float" hidden></div>
-<div class="mapTools float"><button id="plus" title="Zoom in"><i data-i="plus"></i></button><button id="minus" title="Zoom out"><i data-i="minus"></i></button><button id="home" title="Recenter"><i data-i="focus"></i></button><button id="tilt" title="Switch projection">2D</button><button id="layers" title="Toggle labels"><i data-i="layers"></i></button></div>
-<div id="route"></div>
-<div class="credits"><span class="scale"></span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
-</section>
-</main>
-<iframe id="labFrame" title="AEGIS field lab" hidden></iframe>
-<dialog id="dialog"><div class="row modalhead"><h2 id="heading"></h2><button id="close" aria-label="Close"><i data-i="x"></i></button></div><div id="body"></div></dialog>
-<div id="toast" role="status" hidden></div>
-<script>/*SCRIPT*/</script></body></html>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AEGIS · Nashik training desk</title><style>/*CSS*/</style>
+<body><header>
+<strong><svg width="36" height="40" viewBox="0 0 36 40"><path fill="#1864f5" d="M18 1 34 7v13q-1 12-16 19Q3 32 2 20V7Z"/><path fill="none" stroke="white" stroke-width="3" d="M9 24 18 10 27 24M9 28q5-5 10-2t8-1"/></svg>AEGIS</strong>
+<nav><button class=on data-a=home>@RadioTower Operations</button><button data-a=relay>@ScanLine Relay</button><button data-a=trials>@FlaskConical Trials</button></nav>
+<div class=right><small id=net></small><button data-a=help aria-label="Drill guide">@CircleHelp</button><button data-a=settings aria-label="Drill settings">@Settings2</button></div></header>
+<div id=warn hidden></div><div class=title><div><div class=hint><b>TRAINING ONLY</b> <span id=drill></span></div><h1>Response desk</h1></div><div class=actions><button class=outline data-a=relay>@ScanLine Scan QR</button><button class=blue data-a=create>@Plus New request</button></div></div>
+<main><aside id=queue></aside>
+<section id=map><canvas aria-label="Simulated routes on Nashik streets"></canvas>
+<div class=maptop><span>@MapPin Nashik, IN</span><button data-a=closures>@Construction <em id=road></em></button></div>
+<div class=tools><button data-a=plus aria-label="Zoom in">@Plus</button><button data-a=minus aria-label="Zoom out">@Minus</button><button data-a=fit aria-label="Fit map">@LocateFixed</button></div>
+<div class=legend><i></i>Request <i></i>Unit <i></i>Modeled route</div><a class=credit href="https://www.openstreetmap.org/copyright" target=_blank rel=noopener>© OpenStreetMap contributors · ODbL</a></section>
+<aside id=detail></aside></main>
+<footer><button data-a=history>@History <span id=last></span></button><button data-a=plan>@Workflow Compare allocation</button></footer>
+<dialog></dialog><output hidden></output><script>/*JS*/</script></body></html>

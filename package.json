@@ -1,11 +1,11 @@
 {
-  "name": "aegis-drill",
+  "name": "aegis-portfolio",
   "version": "1.0.0",
   "description": "Offline QR relay and flood-response tabletop exercise",
   "scripts": {
-    "test": "node test.mjs",
+    "test": "node --test",
     "build": "node build.mjs",
-    "start": "python -m http.server 3030 -d public --bind 127.0.0.1"
+    "start": "python -m http.server 3031 -d public --bind 127.0.0.1"
   },
   "keywords": [],
   "author": "",

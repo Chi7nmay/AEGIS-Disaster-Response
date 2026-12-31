@@ -1,3 +1,28 @@
+# AEGIS source archive
+
+Start at [the Nashik desk](public/index.html) for the offline training exercise. Download this branch to run it locally using the steps below. All editions are AI-assisted portfolio work created with OpenAI Codex. Use synthetic data only.
+
+![Nashik response desk](overview.png)
+
+## Explore the code
+
+- [Portland command center](portland/README.md) includes the [research companion](portland/public/research/) and [radio experiment](portland/mesh/). Local device credentials are excluded.
+- [Standalone prototype](standalone/README.md) preserves the early Portland build for comparison.
+- [Receipt module](relay/README.md) is a separate experiment. Run its tests with `node --test relay/receipt.test.mjs`.
+- [Analysis](analysis/) contains the Nashik evaluation scripts. With Python and NetworkX installed, run the following from the archive root in a fresh checkout.
+
+```sh
+cd analysis
+mkdir -p repo logs
+cp ../map.json ../simulation.csv repo/
+python analyze.py
+python spread.py
+```
+
+**Known issue in Nashik** — Releasing an expired assignment can leave a drill read-only after reload. Use a fresh drill for a demonstration.
+
+---
+
 # AEGIS | Nashik response desk
 
 A fictional offline training exercise for school volunteers. A shelter creates a request, a courier carries it between devices, one simulated desk assigns a unit, and a reply travels back. A reply is a historical observation. It cannot verify identity, arrival or present availability.

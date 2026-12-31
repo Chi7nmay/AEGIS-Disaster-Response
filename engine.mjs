@@ -305,6 +305,12 @@ export function decide(s, id, unit, now = Date.now()) {
   )
     fail("Assignment unavailable");
   if (!unit && !t.unit) fail("No assignment");
+  // An expired request cannot carry a new reply. Free the unit locally.
+  if (!unit && now >= t.until) {
+    t.unit = null;
+    t.event = null;
+    return;
+  }
   t.event = [
     (t.event?.[0] || 0) + 1,
     unit ? "Assigned" : "Released",

@@ -1,4 +1,22 @@
-# AEGIS source archive
+# AEGIS · Unified response training
+
+## Run the unified app
+
+Use Node 24 and Python 3. From this directory run the following.
+
+```sh
+npm ci
+npm ci --prefix portland
+npm run build
+npm test
+npm start
+```
+
+Open http://127.0.0.1:3031/ and wait for Offline ready. The included dist folder can also be served directly with `python3 -m http.server 3031 --directory dist --bind 127.0.0.1`. Use HTTPS or localhost for caching and camera permissions. For the browser smoke test use Python Playwright and Chromium at /usr/bin/chromium, then run `python unified_test.py http://127.0.0.1:3031/` while the server is running.
+
+Select a city and a request. Research opens a terrain snapshot including crossing closures. Citizen can send a fictional draft back to the active desk for review. City records and packet formats remain separate. Compare uses a synthetic scenario and river history is specific to Portland. Local expiry releases in Nashik free the unit without creating a late receipt. No physical-device validation is claimed.
+
+The unified integration is AI-written portfolio work by OpenAI Codex. The notes below describe the component archives. Use dist for the combined experience.
 
 Start at [the Nashik desk](public/index.html) for the offline training exercise. Download this branch to run it locally using the steps below. All editions are AI-assisted portfolio work created with OpenAI Codex. Use synthetic data only.
 
@@ -19,7 +37,6 @@ python analyze.py
 python spread.py
 ```
 
-**Known issue in Nashik** — Releasing an expired assignment can leave a drill read-only after reload. Use a fresh drill for a demonstration.
 
 ---
 

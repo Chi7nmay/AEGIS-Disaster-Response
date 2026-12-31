@@ -963,7 +963,9 @@ async function act(a) {
       commit(
         arg
           ? "Assigned " + arg + " · reply available"
-          : "Released · carry updated reply",
+          : t.until <= Date.now()
+            ? "Expired · unit freed locally"
+            : "Released · carry updated reply",
         (d) => decide(d, t.id, arg || null),
       );
       break;
@@ -1044,14 +1046,47 @@ setInterval(() => {
     render();
 }, 30000);
 $("net").textContent = "Local mode";
-if ("serviceWorker" in navigator && location.protocol !== "file:")
-  navigator.serviceWorker
-    .register("./sw.js")
-    .then(() => navigator.serviceWorker.ready)
-    .then(async () => {
-      const ok = await caches.match(new URL("./index.html", location.href));
-      $("net").textContent = ok ? "Cached offline" : "Check cache";
-    })
-    .catch(() => {
-      $("net").textContent = "Cache failed";
-    });
+
+import { points, edges } from "./engine.mjs";
+window.desk = {
+  map() {
+    const t = active();
+    if (!t) return null;
+    const u = fleet.find((x) => x.id === t.unit) || options(t, s)[0];
+    return {
+      stage:
+        s.closed.map((i) => crossings[i - 1] + " closed").join(", ") ||
+        "All crossings open",
+      data: {
+        nodes: points,
+        roads: edges.filter((e) => !e[2] || !s.closed.includes(e[2])),
+        buildings: [],
+        sites: [
+          { name: u.id, node: u.node },
+          { name: t.site, node: sites[t.site] },
+        ],
+      },
+    };
+  },
+  compose(data) {
+    compose();
+    const field = (name) => modal.querySelector('[name="' + name + '"]');
+    field("count").value = data.people;
+    field("need").value = needs.includes(data.type) ? data.type : "Transport";
+    field("note").value = (
+      data.name +
+      " · " +
+      data.type +
+      " · " +
+      data.note
+    ).slice(0, 140);
+    field("site").insertAdjacentHTML(
+      "afterbegin",
+      '<option value="">Choose matching drill shelter</option>',
+    );
+    field("site").value = "";
+    field("site").required = true;
+    modal.querySelector("p").textContent =
+      "Review the translated need and choose a fictional shelter. No location is inferred.";
+  },
+};

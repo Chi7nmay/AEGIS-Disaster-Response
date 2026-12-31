@@ -1,5 +1,5 @@
 const prefix = "nashik-" + self.registration.scope + "-",
-  cache = prefix + "293bf3dfc0ee29";
+  cache = prefix + "33f44cf460568d";
 self.oninstall = (e) =>
   e.waitUntil(
     (async () => {

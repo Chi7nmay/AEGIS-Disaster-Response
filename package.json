@@ -5,7 +5,7 @@
   "scripts": {
     "test": "node --test engine.test.mjs relay/receipt.test.mjs && cd portland && node test.mjs",
     "build": "node unify.mjs",
-    "start": "python -m http.server 3031 -d dist --bind 127.0.0.1"
+    "start": "python -m http.server 3031 -d public --bind 127.0.0.1"
   },
   "keywords": [],
   "author": "",

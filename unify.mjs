@@ -1,17 +1,23 @@
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-const out = "dist/";
+const out = "public/";
 fs.mkdirSync(out, { recursive: true });
 for (const cwd of [".", "portland"])
   execFileSync(process.execPath, ["build.mjs"], { cwd });
-const files = ["index.html", "workspace.js", "inter.woff2"];
-for (const file of files)
-  fs.copyFileSync(file === "inter.woff2" ? "public/" + file : file, out + file);
+const files = [
+  "index.html",
+  "workspace.js",
+  "inter.woff2",
+  "manifest.webmanifest",
+  "icon.svg",
+  "THIRD-PARTY.txt",
+];
+for (const file of files) fs.copyFileSync(file, out + file);
 for (const [name, path, css] of [
   [
     "nashik",
-    "public",
+    "public/nashik",
     "main{height:max(540px,calc(100dvh - 184px))}@media(max-width:1000px){main{height:auto}}",
   ],
   [
@@ -27,7 +33,10 @@ for (const [name, path, css] of [
     out + name + "/index.html",
     html.replace(
       "</style>",
-      () => "header{display:none!important}" + css + "</style>",
+      () =>
+        ":root:not(.standalone) header{display:none!important}" +
+        css +
+        "</style>",
     ),
   );
   files.push(name + "/");

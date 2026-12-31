@@ -1,0 +1,48 @@
+name: Build and publish AEGIS
+on:
+  push:
+    branches: [main, complete-source]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aegis-pages
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            portland/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm ci --prefix portland
+      - run: npm run build
+      - run: npm test
+      - run: |
+          node simulation.mjs > "$RUNNER_TEMP/replay.csv"
+          cmp simulation.csv "$RUNNER_TEMP/replay.csv"
+          python benchmark_check.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

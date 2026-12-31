@@ -1,3 +1,4 @@
+import { quickDrill } from "./quick.mjs";
 import {
   base,
   frame,
@@ -115,6 +116,7 @@ const opt = (xs, v) =>
         "<option " + (v === x ? "selected" : "") + ">" + esc(x) + "</option>",
     )
     .join("");
+if (window === window.top) document.documentElement.classList.add("standalone");
 const key = "aegis.training.nashik.1";
 let stale = false;
 let s,
@@ -129,6 +131,25 @@ let s,
 function warn(m) {
   $("warn").hidden = false;
   $("warn").textContent = m;
+}
+// Earlier versions wrote expired local releases as impossible on-wire receipts.
+// Discard only that specific late event. Validate every other field as usual.
+function repairExpiredRelease(t) {
+  const e = t.event;
+  if (
+    t.role === "Desk" &&
+    !t.unit &&
+    Array.isArray(e) &&
+    e.length === 4 &&
+    Number.isSafeInteger(e[0]) &&
+    e[0] > 1 &&
+    e[1] === "Released" &&
+    fleet.some((u) => u.id === e[2]) &&
+    Number.isSafeInteger(e[3]) &&
+    e[3] >= t.until &&
+    e[3] <= Date.now()
+  )
+    t.event = null;
 }
 function load() {
   try {
@@ -157,6 +178,7 @@ function load() {
     )
       throw Error();
     for (const t of data.items) {
+      repairExpiredRelease(t);
       if (
         (t.role === "Desk" && t.reply) ||
         (t.role !== "Desk" && (t.event || t.unit)) ||
@@ -189,7 +211,53 @@ function load() {
   }
 }
 s = load();
+let demo = null,
+  loadingDemo = false;
+async function startDemo() {
+  if (trial) throw Error("Finish the observer trial first.");
+  loadingDemo = true;
+  $("quick").disabled = true;
+  $("quick").textContent = "Reading sample QR…";
+  try {
+    const { desk, initial } = await quickDrill();
+    demo = { saved: s, view, initial };
+    s = desk;
+    view = "All";
+    document.body.classList.add("demo");
+    $("walk").hidden = false;
+    updateDemo();
+  } finally {
+    loadingDemo = false;
+    $("quick").disabled = false;
+    $("quick").textContent = "Judge Quick-Demo";
+  }
+}
+function updateDemo() {
+  const closed = s.closed.length > 0;
+  const task = active();
+  const path = options(task, s).find((u) => u.id === task.unit).r;
+  $("change").textContent = closed
+    ? dist({ meters: demo.initial }) +
+      " → " +
+      (path ? dist(path) : "No open route")
+    : "Holkar open · " + dist(path);
+  $("bridge").textContent = closed
+    ? "Reopen Holkar Bridge"
+    : "Close Holkar Bridge";
+  render();
+  zoom(0);
+}
+function exitDemo() {
+  s = demo.saved;
+  view = demo.view;
+  demo = null;
+  document.body.classList.remove("demo");
+  $("walk").hidden = true;
+  render();
+  zoom(0);
+}
 function commit(message, fn) {
+  if (demo) throw Error("Exit the demo before saving.");
   if (locked) throw Error("Storage locked. See settings.");
   const next = structuredClone(s);
   fn(next);
@@ -875,6 +943,16 @@ function settings() {
   );
 }
 async function act(a) {
+  if (loadingDemo) return;
+  if (demo) {
+    if (a === "exitDemo") return exitDemo();
+    if (a === "closures") {
+      s.closed = s.closed.length ? [] : [1];
+      return updateDemo();
+    }
+    if (!["fit", "plus", "minus", "home"].includes(a)) exitDemo();
+  }
+  if (a === "quick") return startDemo();
   const [op, arg] = a.split(":"),
     t = active();
   switch (op) {
@@ -1046,6 +1124,21 @@ setInterval(() => {
     render();
 }, 30000);
 $("net").textContent = "Local mode";
+if (
+  window === window.top &&
+  "serviceWorker" in navigator &&
+  location.protocol !== "file:"
+) {
+  navigator.serviceWorker
+    .register("../sw.js")
+    .then(() => navigator.serviceWorker.ready)
+    .then(() => {
+      $("net").textContent = "Cached offline";
+    })
+    .catch(() => {
+      $("net").textContent = "Cache unavailable";
+    });
+}
 
 import { points, edges } from "./engine.mjs";
 window.desk = {
@@ -1069,6 +1162,7 @@ window.desk = {
     };
   },
   compose(data) {
+    if (demo) exitDemo();
     compose();
     const field = (name) => modal.querySelector('[name="' + name + '"]');
     field("count").value = data.people;

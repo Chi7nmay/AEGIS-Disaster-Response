@@ -3,7 +3,11 @@
 <strong><svg width="36" height="40" viewBox="0 0 36 40"><path fill="#1864f5" d="M18 1 34 7v13q-1 12-16 19Q3 32 2 20V7Z"/><path fill="none" stroke="white" stroke-width="3" d="M9 24 18 10 27 24M9 28q5-5 10-2t8-1"/></svg>AEGIS</strong>
 <nav><button class=on data-a=home>@RadioTower Operations</button><button data-a=relay>@ScanLine Relay</button><button data-a=trials>@FlaskConical Trials</button></nav>
 <div class=right><small id=net></small><button data-a=help aria-label="Drill guide">@CircleHelp</button><button data-a=settings aria-label="Drill settings">@Settings2</button></div></header>
-<div id=warn hidden></div><div class=title><div><div class=hint><b>TRAINING ONLY</b> <span id=drill></span></div><h1>Response desk</h1></div><div class=actions><button class=outline data-a=relay>@ScanLine Scan QR</button><button class=blue data-a=create>@Plus New request</button></div></div>
+<div id=warn hidden></div><div class=title><div><div class=hint><b>TRAINING ONLY</b> <span id=drill></span></div><h1>Response desk</h1></div><div class=actions><button id=quick data-a=quick>Judge Quick-Demo</button><button class=outline data-a=relay>@ScanLine Scan QR</button><button class=blue data-a=create>@Plus New request</button></div></div>
+<section id=walk hidden aria-label="Judge Quick-Demo">
+<div role=status><b>Simulated QR round trip complete</b><div>Lotus School received Medic 01’s assignment via courier.</div></div>
+<div id=change aria-live=polite></div><button class=blue data-a=closures id=bridge>Close Holkar Bridge</button>
+<button data-a=exitDemo>Exit demo</button></section>
 <main><aside id=queue></aside>
 <section id=map><canvas aria-label="Simulated routes on Nashik streets"></canvas>
 <div class=maptop><span>@MapPin Nashik, IN</span><button data-a=closures>@Construction <em id=road></em></button></div>

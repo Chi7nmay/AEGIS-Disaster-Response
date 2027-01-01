@@ -11,3 +11,5 @@ The research extension, data processing, model fitting, signed handoff mode, eva
 The Supply desk workflow, its tests, integration and pilot plan were generated with OpenAI Codex. The browser exercise transfers QR images between isolated profiles. It supplies no evidence of physical handoffs or adoption.
 
 OpenAI Codex also implemented the Supply desk storage upgrade, scanner loading changes, accessibility refinements and browser regression tests.
+
+The Supply desk visual refresh, custom handoff illustration and responsive layout tests were AI-assisted with OpenAI Codex. The landscape source is credited in THIRD-PARTY.txt.

@@ -10,6 +10,8 @@ const files = [
   "index.html",
   "training.html",
   "supply.css",
+  "landscape.webp",
+  "handoff.svg",
   "workspace.js",
   "inter.woff2",
   "manifest.webmanifest",

@@ -78,7 +78,7 @@ function render() {
   $("export").disabled = !rows.length;
   $("stats").textContent = rows.length
     ? rows.length +
-      " records · " +
+      (rows.length === 1 ? " record · " : " records · ") +
       rows.filter((r) => !r.receipt && status(r) !== "Expired").length +
       " without a receipt · This device only"
     : "";
@@ -158,13 +158,13 @@ async function openRecord(r) {
           image +
           '"><a download="handoff.png" href="' +
           image +
-          '">Save QR image</a><details><summary>Transfer code</summary><textarea id=code readonly rows=4>' +
+          '">Save QR image</a><details><summary>Transfer code</summary><textarea aria-label="Transfer code" id=code readonly rows=4>' +
           esc(m.text) +
           "</textarea></details>"
         : "") +
-      "<p>Signing key · " +
+      '<p class="key">Signing key · <code>' +
       esc(m.signer) +
-      "<br>Check the sender independently. Anyone can read this code.</p><button id=remove>Remove local record</button>",
+      "</code><br>Check the sender independently. Anyone can read this code.</p><button id=remove>Remove local record</button>",
   );
   if (ack)
     $("ack").onsubmit = action(async (e) => {
@@ -257,7 +257,7 @@ function stop() {
   stream = null;
   video.srcObject = null;
   video.hidden = true;
-  $("camera").textContent = "Scan with camera";
+  $("cameraLabel").textContent = "Scan with camera";
 }
 const canvas = document.createElement("canvas");
 function decode(source, w, h) {
@@ -316,7 +316,7 @@ $("camera").onclick = action(async () => {
     video.hidden = false;
     await video.play();
     if (start !== generation) return;
-    $("camera").textContent = "Stop camera";
+    $("cameraLabel").textContent = "Stop camera";
     let attempts = 0;
     async function tick() {
       if (start !== generation) return;
@@ -358,7 +358,7 @@ $("guide").onclick = () => {
   stop();
   show(
     "How to pass a request",
-    '<p>Before an outage, open this page on each device and wait for Offline ready. Agree on one coordinating desk.</p><p><b>1. Site volunteer</b><br>Create one request per item. Show its QR to a courier or the desk.</p><p><b>2. Courier</b><br>Scan or import as courier. Save and pass the same QR to the coordinator.</p><p><b>3. Coordinator</b><br>Import as coordinator, check the request, then acknowledge it. Return the receipt by courier to the original device.</p><p>Only log delivery after checking it happened. Export CSV to reconcile with your organization’s records. Records stay in this browser until removed or cleared.</p><a href="./training.html">Practice with fictional requests ↗</a>',
+    '<p>Open AEGIS on each device before an outage. Wait for <b>Offline ready</b> and agree on one coordinating desk.</p><p class="step"><b>Site volunteer</b><br>Create one request per item. Show its QR to a courier or the desk.</p><p class="step"><b>Courier</b><br>Scan or import as courier. Save and pass the same QR to the coordinator.</p><p class="step"><b>Coordinator</b><br>Import as coordinator, check the request, then acknowledge it. Return the receipt by courier to the original device.</p><p>Only log delivery after checking it happened. Export CSV to reconcile with your organization’s records. Records stay in this browser until removed or cleared.</p><a href="./training.html">Practice with fictional requests ↗</a>',
   );
 };
 $("export").onclick = () => {

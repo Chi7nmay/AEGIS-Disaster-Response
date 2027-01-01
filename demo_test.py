@@ -2,7 +2,7 @@
 import os
 from playwright.sync_api import sync_playwright
 
-url = os.getenv("APP_URL", "http://localhost:3031/")
+url = os.getenv("APP_URL", "http://localhost:3031/training.html")
 key = 'aegis.training.nashik.1'
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.getenv("CHROME", "/usr/bin/chromium"))

@@ -1,198 +1,178 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#175fe9" />
-  <title>AEGIS · Response training</title>
-  <style>
-    @font-face {
-      font-family: Inter;
-      src: url(inter.woff2);
-    }
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-      background: #f3f6fa;
-      color: #17243c;
-      font:
-        14px Inter,
-        Arial,
-        sans-serif;
-      display: flex;
-      height: 100dvh;
-      flex-direction: column;
-    }
-    header,
-    nav,
-    b,
-    label {
-      display: flex;
-      align-items: center;
-    }
-    header {
-      background: white;
-      border-bottom: 1px solid #dbe2ed;
-      padding: 0 3vw;
-      gap: 2vw;
-      min-height: 70px;
-    }
-    b {
-      font-size: 22px;
-      letter-spacing: 1px;
-      gap: 9px;
-      font-weight: 850;
-    }
-    button,
-    select {
-      font: inherit;
-      font-weight: 600;
-      color: inherit;
-      background: none;
-      cursor: pointer;
-      border: 0;
-      padding: 12px;
-      border-radius: 9px;
-    }
-    select {
-      border: 1px solid #d5deeb;
-      padding: 9px;
-      background: white;
-      font-size: 13px;
-    }
-    nav {
-      gap: 4px;
-    }
-    button:hover,
-    button.active {
-      background: #eaf1ff;
-      color: #155de5;
-    }
-    #status {
-      margin-left: auto;
-      color: #176851;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    #status:before {
-      content: "";
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      background: currentColor;
-      border-radius: 50%;
-      margin-right: 6px;
-    }
-    iframe {
-      border: 0;
-      width: 100%;
-      flex: 1;
-      min-height: 0;
-    }
-    [hidden] {
-      display: none !important;
-    }
-    #help {
-      border: 1px solid #dbe2ed;
-      padding: 8px 12px;
-    }
-    @media (max-width: 1030px) {
-      header {
-        flex-wrap: wrap;
-        padding: 10px 2vw 4px;
-        gap: 7px;
-        flex: none;
-      }
-      nav {
-        order: 5;
-        width: 100%;
-        justify-content: center;
-        overflow: auto;
-      }
-      nav button {
-        font-size: 13px;
-        padding: 10px 1.7vw;
-      }
-      b {
-        font-size: 17px;
-        gap: 4px;
-      }
-      svg {
-        width: 25px;
-      }
-      select,
-      #help {
-        font-size: 12px;
-        padding: 7px;
-      }
-      #status {
-        font-size: 10px;
-      }
-    }
-    @media (max-width: 540px) {
-      #status {
-        position: absolute;
-        right: 12px;
-        top: 53px;
-        font-size: 10px;
-      }
-      nav {
-        justify-content: space-between;
-        margin-top: 15px;
-      }
-      nav button {
-        font-size: 12px;
-        padding: 9px 4px;
-      }
-      #help,
-      #settings,
-      #trials {
-        padding: 6px 3px;
-        font-size: 11px;
-      }
-      #trials {
-        margin-left: auto;
-      }
-      header {
-        gap: 5px;
-      }
-      select {
-        max-width: 98px;
-      }
-      header {
-        padding-inline: 12px;
-      }
-    }
-  </style>
-  <header>
-    <b
-      ><svg width="32" height="36" viewBox="0 0 36 40">
-        <path fill="#1864f5" d="M18 1 34 7v13q-1 12-16 19Q3 32 2 20V7Z" />
-        <path
-          fill="none"
-          stroke="white"
-          stroke-width="3"
-          d="M9 24 18 10 27 24M9 28q5-5 10-2t8-1"
-        /></svg
-      >AEGIS</b
-    >
-    <select id="city" aria-label="Drill city">
-      <option value="nashik">Nashik, IN</option>
-      <option value="portland">Portland, OR</option>
-    </select>
-    <nav aria-label="Workspace">
-      <button id="ops">Operations</button><button id="relay">Relay</button
-      ><button id="plan">Allocation</button><button id="lab">Research</button>
-    </nav>
-    <span id="status">Local drill</span>
-    <button id="trials" hidden>Trials</button
-    ><button id="settings" hidden>Settings</button
-    ><button id="help">Guide</button>
-  </header>
-  <iframe id="nashik" title="Nashik operations" hidden></iframe>
-  <iframe id="portland" title="Portland operations" hidden></iframe>
-  <iframe id="research" title="Research lab" hidden></iframe>
-  <script src="workspace.js"></script>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#175fe9" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>AEGIS · Supply desk</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./supply.css" />
+    <script defer src="./supply.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <b><img src="./icon.svg" alt="" width="32" />AEGIS</b
+        ><span id="net">Checking cache…</span
+        ><a href="./training.html">Training & research ↗</a>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <small>COMMUNITY LOGISTICS</small>
+          <h1>Supply desk</h1>
+          <p>
+            Pass supply requests between sites and coordinators, even without a
+            signal.
+          </p>
+        </div>
+        <button id="guide">How it works</button>
+      </div>
+      <div class="columns">
+        <section>
+          <div class="tabs">
+            <button id="write" aria-pressed="true">New request</button
+            ><button id="scan" aria-pressed="false">Scan or import</button>
+          </div>
+          <form id="new">
+            <label
+              >Site or meeting point<input
+                name="site"
+                required
+                maxlength="64"
+                placeholder="e.g. North Hall, Pune"
+            /></label>
+            <label
+              >Supplies needed<select id="items" name="item"></select
+            ></label>
+            <label id="custom" hidden
+              >Item name<input
+                name="other"
+                maxlength="40"
+                placeholder="e.g. Tarpaulins"
+            /></label>
+            <div class="pair">
+              <label
+                >Quantity<input
+                  name="qty"
+                  type="number"
+                  inputmode="numeric"
+                  min="1"
+                  max="9999"
+                  required
+                  placeholder="e.g. 24"
+              /></label>
+              <label
+                >Unit<input
+                  id="unit"
+                  name="unit"
+                  required
+                  maxlength="22"
+                  value="litres"
+              /></label>
+            </div>
+            <p class="note">
+              Use public site names only. Anyone with the QR can read it.
+              Requests expire in 24 hours.
+            </p>
+            <button class="primary">Create request QR →</button>
+          </form>
+          <form id="import" hidden>
+            <label
+              >My role for new requests<select id="role">
+                <option value="courier">Courier · carry a request</option>
+                <option value="desk">Coordinator · review a request</option>
+              </select></label
+            >
+            <p>
+              Returning receipts match automatically. Confirm the sender in
+              person.
+            </p>
+            <video muted playsinline hidden></video>
+            <button id="camera" type="button" class="primary">
+              Scan with camera
+            </button>
+            <label
+              >Upload a QR image<input
+                type="file"
+                id="file"
+                accept="image/jpeg,image/png"
+            /></label>
+            <label
+              >Or paste a transfer code<textarea
+                id="paste"
+                maxlength="1250"
+                rows="3"
+                required
+              ></textarea>
+            </label>
+            <button>Review message</button>
+          </form>
+        </section>
+        <section class="ledger">
+          <div class="row">
+            <h2>Handoff log</h2>
+            <button id="export" disabled>Export CSV</button>
+          </div>
+          <div id="stats"></div>
+          <div id="records"></div>
+          <div id="empty">
+            <svg
+              viewBox="0 0 300 100"
+              aria-hidden="true"
+              width="300"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M36 67 Q112 -28 147 46 T264 36"
+                stroke="#87aae9"
+                stroke-width="2.5"
+                stroke-dasharray="4 7"
+              />
+              <g stroke="#2864ca" stroke-width="2.5" fill="#e4efff">
+                <path d="M11 58 35 39 59 58V84H11Z" />
+                <path d="M26 84V64H44V84M6 61 35 37 64 61" />
+                <path d="M239 21h44v55h-44z" />
+                <path d="M250 36h6m10 0h6m-22 12h6m10 0h6m-22 12h6m10 0h6" />
+              </g>
+              <path
+                fill="#2266dc"
+                d="M115 43 148 27 181 43V76L148 92 115 76Z"
+              />
+              <path
+                stroke="white"
+                stroke-width="2.5"
+                d="m117 44 31 15 31-15m-31 15v30m-16-53 32 15v11"
+              />
+            </svg>
+            <h3>No requests on this device yet</h3>
+            <p>
+              Create a request or scan one from another device.<br />Each
+              handoff stays here after you close the app.
+            </p>
+          </div>
+        </section>
+      </div>
+      <footer>
+        Local records only. No automatic sending or emergency dispatch. For
+        immediate danger, use local emergency channels.
+      </footer>
+    </main>
+    <dialog>
+      <div class="row">
+        <h2 id="heading"></h2>
+        <button id="close" aria-label="Close">×</button>
+      </div>
+      <div id="content"></div>
+      <p id="error" role="alert"></p>
+    </dialog>
+    <div id="toast" role="alert" hidden></div>
+  </body>
 </html>

@@ -7,7 +7,7 @@ with sync_playwright() as p,tempfile.TemporaryDirectory() as temp:
   t=b.new_page(viewport=dict(width=w,height=900))
   t.set_default_timeout(6000)
   t.on('pageerror', lambda e:errors.append(str(e)))
-  t.goto(os.getenv('URL','http://localhost:3031/'))
+  t.goto(os.getenv('URL','http://localhost:3031/nashik/'))
   t.wait_for_function("document.querySelector('#net').textContent==='Cached offline' && !!navigator.serviceWorker.controller")
   t.context.set_offline(True)
   t.reload()

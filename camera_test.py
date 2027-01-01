@@ -5,7 +5,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as p, tempfile.TemporaryDirectory() as td:
-    url = os.getenv("URL", "http://localhost:3031/")
+    url = os.getenv("URL", "http://localhost:3031/nashik/")
     exe = os.getenv("CHROME", "/usr/bin/chromium")
     target = pathlib.Path(td)
     source = p.chromium.launch(executable_path=exe, args=["--no-sandbox"])

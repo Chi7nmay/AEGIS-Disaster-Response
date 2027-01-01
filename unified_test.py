@@ -6,7 +6,7 @@ with sync_playwright() as p:
     errors=[]
     t.on('pageerror',lambda e:errors.append(str(e)))
     t.set_default_timeout(4000)
-    t.goto(sys.argv[1])
+    t.goto(sys.argv[1].removesuffix('training.html') + 'training.html')
     t.wait_for_selector('#ops:enabled')
     t.wait_for_function('!!navigator.serviceWorker.controller')
     t.frame_locator("#nashik").locator('[data-a="assign:M1"]').wait_for()

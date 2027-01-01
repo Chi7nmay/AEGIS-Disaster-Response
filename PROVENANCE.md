@@ -7,3 +7,5 @@ This archive is for technical evaluation. A fresh repository or a deployment doe
 The sample shelters and requests are fictional. Timings are model estimates. Software tests use isolated browser contexts or synthetic camera input. No physical multi-device field trials, operational deployment, emergency-service approval or measured rescue outcomes are documented.
 
 The research extension, data processing, model fitting, signed handoff mode, evaluation and supporting documentation were also created using Codex. Their creation does not change the original project history.
+
+The Supply desk workflow, its tests, integration and pilot plan were generated with OpenAI Codex. The browser exercise transfers QR images between isolated profiles. It supplies no evidence of physical handoffs or adoption.

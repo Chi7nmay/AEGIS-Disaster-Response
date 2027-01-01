@@ -2,7 +2,7 @@
 
 ## Run the frozen application
 
-The source archive includes a ready-to-serve public directory. For local use run `python -m http.server 3031 -d public --bind 127.0.0.1` and open http://localhost:3031/. For remote use, host the contents under one HTTPS path on a dedicated origin. Wait for Offline ready and test a disconnected reload. Do not open index.html through file://. For a new build use Node 24 and the checked-in lockfiles.
+The source archive includes a ready-to-serve public directory. For local use run `python -m http.server 3031 -d public --bind 127.0.0.1` and open http://localhost:3031/. For remote use, host the contents under one HTTPS path on a dedicated origin. Wait for Offline ready and test a disconnected reload. Choose Training & research for the city exercises. Do not open index.html through file://. For a new build use Node 24 and the checked-in lockfiles.
 
 ```sh
 npm ci
@@ -18,6 +18,7 @@ The build needs only frozen JSON models and the existing map assets. Node tests 
 
 ```sh
 python -m pip install playwright Pillow
+python supply_test.py
 python demo_test.py
 python unified_test.py http://localhost:3031/
 python intelligence_test.py

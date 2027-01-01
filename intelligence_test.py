@@ -3,7 +3,7 @@
 import os
 from playwright.sync_api import sync_playwright
 
-url = os.getenv("APP_URL", "http://localhost:3031/")
+url = os.getenv("APP_URL", "http://localhost:3031/training.html")
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/chromium")
     errors = []

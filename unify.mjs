@@ -1,3 +1,4 @@
+import { build } from "esbuild";
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -7,6 +8,8 @@ for (const cwd of [".", "portland"])
   execFileSync(process.execPath, ["build.mjs"], { cwd });
 const files = [
   "index.html",
+  "training.html",
+  "supply.css",
   "workspace.js",
   "inter.woff2",
   "manifest.webmanifest",
@@ -14,6 +17,13 @@ const files = [
   "THIRD-PARTY.txt",
 ];
 for (const file of files) fs.copyFileSync(file, out + file);
+await build({
+  entryPoints: ["src/supply.mjs"],
+  bundle: true,
+  minify: true,
+  outfile: out + "supply.js",
+});
+files.push("supply.js");
 for (const [name, path, css] of [
   [
     "nashik",

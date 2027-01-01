@@ -1,20 +1,28 @@
-# AEGIS · Nashik flood response training
+# AEGIS · Offline supply handoffs
 
-Open **Flood intelligence** on the Nashik desk for the 2025 archive, candidate water layers, exposure, constrained allocation and model comparisons. See the [engineering report](docs/engineering_report.md), [training and demo guide](docs/training.md), [data register](docs/data_sources.md) and [paired relay setup](docs/security.md).
+A school is distributing water during a power outage. Someone walking to the depot can take a request, but how does the school know the depot received it? How does the coordinator recognize a second copy of the same note?
 
-A school shelter needs medical supplies for five people. The mobile network is down, and a crossing over the Godavari has just closed. How can a volunteer carry the request to a coordinator, learn which unit was assigned and bring an answer back?
+**Supply desk** gives a volunteer, courier and coordinator a shared request ID they can carry between disconnected devices. The receiving desk can return a receipt. Each device keeps its own log and can export it for reconciliation with the group's existing spreadsheet or paper ledger.
 
-**AEGIS lets shelter volunteers and dispatch coordinators rehearse that sequence on charged phones during a simulated monsoon outage in Nashik, India.** After the first load, the core exercise needs no backend, mobile service, Bluetooth pairing or internet connection. A person carries the QR message between devices.
+Use public site names and ordinary supplies only. A Nashik flood relief center could request litres of water. A community kitchen after an earthquake elsewhere could request meals. Neither needs a map, a configured bridge or a city-specific server. These are examples of potential use. No community adoption or improvement over paper has been measured. See the [pilot plan](docs/pilot.md).
 
-## Try it in a minute
+## Try a disconnected handoff
 
-1. Open the app, choose **Nashik** and wait for **Offline ready**. Disconnect and reload to check the cache.
-2. Press **Judge Quick-Demo**. Watch Lotus School receive a simulated assignment for Medic 01. Four QR transfers run through the encoder, image decoder and packet validator on one screen.
-3. Choose **Close Holkar Bridge**. The same unit’s modeled route changes from **1.41 km to 1.92 km**. Reopen the bridge to compare the paths. **Exit demo** restores your original drill.
+1. Before losing connectivity, open the app on two or three charged devices over HTTPS. Wait for **Offline ready** and check a disconnected reload on each. Agree on one coordinating desk.
+2. At the site, enter a public meeting point, item, quantity and unit. Choose **Create request QR**.
+3. On a second device choose **Scan or import**. Use **Courier** to save the request and show it again later, or hand it directly to a **Coordinator**. Check the details before saving. A saved QR image or transfer code works if scanning fails.
+4. The coordinator acknowledges the request and shows the receipt QR. Carry it back through the same courier or scan directly at the originating site. Rescanning the original request at the same desk checks duplicate handling.
+5. **Receipt returned** means someone acknowledged the request. Log actual delivery only after independent confirmation. Export CSV and reconcile by request ID when normal operations resume.
 
-The demo uses separate in-memory shelter, courier and desk records. It never calls responders. Use fictional information only. The map is for training, never for evacuation or navigation.
+The [supply protocol](src/handoff.mjs) expires requests after 24 hours. Signatures check integrity with a key supplied in the message. Confirm identity independently. Anyone with the QR can read it. There is no automatic sync, responder contact, stock reservation or safe-route guidance. Keep a paper fallback. See [security and retention](docs/security.md).
 
-## What the benchmark shows
+## Training and research
+
+For a separate simulated exercise open **Training & research**, select Nashik and start **Judge Quick-Demo**. Close Holkar Bridge to compare the modeled routes to Lotus School. The exercise uses fictional records, separate from the supply log. Its maps must never guide evacuation.
+
+Open **Flood intelligence** for the 2025 archive, candidate water layers and model comparisons. See the [engineering report](docs/engineering_report.md), [training guide](docs/training.md) and [data register](docs/data_sources.md).
+
+## What the training benchmark shows
 
 Across **400 paired simulations**, joint search scored higher than nearest-feasible greedy dispatch in **177** cases, tied in **223** and scored lower in **0**.
 
@@ -31,7 +39,7 @@ Joint search covered an extra request in 31 comparisons and more critical reques
 
 Greedy processes requests by priority and age, assigning the nearest available unit with enough capacity and the right skills. Joint search uses a bit mask of occupied units to maximize the sum across feasible assignments. Critical, high and routine requests earn 120, 70 and 40 points. Each gains up to 20 waiting minutes in points and loses up to 30 points for distance at one point per 100 metres. The higher score reflects the objective the algorithm optimizes.
 
-## How the offline workflow works
+## How the Nashik training workflow works
 
 - **Static PWA.** [esbuild](build.mjs) bundles the Nashik desk and map. [The unified build](unify.mjs) assembles both cities and Research. A [service worker](cache.js) stores versioned assets under the deployment path. Use HTTPS or localhost, a modern browser with service workers, and a device with power. Reload once offline to confirm readiness. Clearing site data can erase the cache and drill.
 - **Air-gapped relay.** [NASHIK-1](engine.mjs) carries a drill code, request UUID, site, need, headcount, priority, note, creation and expiry times, optional assignment or release event and hop count. Manual QR handoffs work across disconnected phones. PNG and text imports are alternatives. One desk owns the assignment ledger. Replies record what the shelter observed, and a missing release can leave that observation stale.
@@ -65,6 +73,8 @@ npm start
 Open [localhost on port 3031](http://localhost:3031/). The server serves only [public/](public/). In a second terminal with Python Playwright, Pillow and Chromium installed, run the following in an isolated test environment. The browser fixtures expect Chromium at /usr/bin/chromium.
 
 ```sh
+python supply_test.py
+python intelligence_test.py
 python demo_test.py
 python unified_test.py http://localhost:3031/
 URL=http://localhost:3031/nashik/ python browser_test.py

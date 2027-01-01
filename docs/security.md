@@ -1,4 +1,12 @@
-# Offline relay trust model
+# Supply desk security
+
+Use a dedicated HTTPS origin and trusted, updated devices. Keep clocks aligned. Open one tab per device. Each SUPPLY-1 request contains a random UUID, creation time, public site, item, quantity and unit. A receipt includes the request ID and SHA-256 digest of the signed request, an issue time and desk label. The courier forwards unchanged messages. A device stores an ECDSA P-256 key in IndexedDB. Each signed envelope carries its own public key. A different person can generate a new key, claim a desk name or issue a false acknowledgement. Confirm the handoff in person or through an independently trusted channel.
+
+The protocol rejects invalid signatures, messages over 1,250 bytes, timestamps over five minutes ahead and messages aged 24 hours or more. A receipt requires an unexpired matching local record. Duplicate protection lasts only while that device retains the record. Separate desks can independently accept a copy. Use a single desk and reconcile discrepancies manually.
+
+Browser records, images, QR codes and exports are readable. Avoid personal details, sensitive locations and medical information. Expiry stops processing but does not erase the record. After reconciliation remove records on each device and delete saved downloads according to group policy. Clearing site data removes keys and cached files too. Browser eviction or a lost device may destroy the only copy. Keep paper records available.
+
+## Training relay trust model
 
 Use one authoritative dispatch desk and fictional data. An observer, a person who finds a phone, a malicious courier or a compromised browser can see plaintext. Browser storage, device security, an accurate clock and the integrity of the served app are assumed. The desk alone reserves units. An assignment receipt records a historical assertion. It does not prove arrival, continued availability or real identity.
 

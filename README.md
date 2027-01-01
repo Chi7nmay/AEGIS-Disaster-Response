@@ -74,6 +74,7 @@ Open [localhost on port 3031](http://localhost:3031/). The server serves only [p
 
 ```sh
 python supply_test.py
+python vault_test.py
 python intelligence_test.py
 python demo_test.py
 python unified_test.py http://localhost:3031/

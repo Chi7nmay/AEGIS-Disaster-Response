@@ -19,6 +19,7 @@ The build needs only frozen JSON models and the existing map assets. Node tests 
 ```sh
 python -m pip install playwright Pillow
 python supply_test.py
+python vault_test.py
 python demo_test.py
 python unified_test.py http://localhost:3031/
 python intelligence_test.py

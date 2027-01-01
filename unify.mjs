@@ -17,13 +17,19 @@ const files = [
   "THIRD-PARTY.txt",
 ];
 for (const file of files) fs.copyFileSync(file, out + file);
-await build({
+const result = await build({
   entryPoints: ["src/supply.mjs"],
+  format: "esm",
+  splitting: true,
+  metafile: true,
+  outdir: out,
+  chunkNames: "supply-[name]",
   bundle: true,
   minify: true,
-  outfile: out + "supply.js",
 });
-files.push("supply.js");
+files.push(
+  ...Object.keys(result.metafile.outputs).map((file) => file.slice(out.length)),
+);
 for (const [name, path, css] of [
   [
     "nashik",

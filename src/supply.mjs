@@ -1,5 +1,9 @@
 import QR from "qrcode";
-import jsQR from "jsqr";
+import { openVault } from "./vault.mjs";
+let jsQR;
+async function loadScanner() {
+  jsQR ??= (await import("jsqr")).default;
+}
 import { device } from "./sign.mjs";
 import {
   supplies,
@@ -12,10 +16,9 @@ import {
 } from "./handoff.mjs";
 const $ = (id) => document.getElementById(id),
   modal = document.querySelector("dialog"),
-  video = document.querySelector("video"),
-  key = "aegis.supply.v1";
+  video = document.querySelector("video");
 let rows = [],
-  raw = null,
+  vault,
   stream,
   timer,
   generation = 0,
@@ -58,15 +61,12 @@ function show(title, html) {
   $("error").textContent = "";
   $("content").innerHTML = html;
   if (!modal.open) modal.showModal();
+  $("heading").focus();
   modal.scrollTop = 0;
 }
 $("close").onclick = () => modal.close();
-function save(next) {
-  if (raw !== localStorage.getItem(key))
-    throw Error("The log changed in another tab. Reload to review it first.");
-  const text = JSON.stringify(next);
-  localStorage.setItem(key, text);
-  raw = text;
+async function save(next) {
+  await vault.save(next);
   rows = next;
   render();
 }
@@ -87,11 +87,14 @@ function render() {
     const q = r.request,
       b = document.createElement("button");
     b.className = "record";
+    b.dataset.status = status(r);
     b.innerHTML =
       "<strong>" +
       esc(status(r)) +
       " · " +
-      esc(r.role) +
+      { desk: "Coordinator", origin: "Requesting site", courier: "Courier" }[
+        r.role
+      ] +
       "</strong>" +
       summary(q) +
       "<span>#" +
@@ -170,27 +173,29 @@ async function openRecord(r) {
         r,
         new FormData(e.target).get("desk").trim(),
       );
-      save(await accept(rows, receipt));
+      await save(await accept(rows, receipt));
       await openRecord(rows.find((x) => x.request.id === q.id));
     });
   if ($("filled"))
-    $("filled").onclick = action(() => {
+    $("filled").onclick = action(async () => {
       if (
         confirm(
           "Have you independently confirmed the supplies arrived? This updates only your device.",
         )
       ) {
-        save(rows.map((x) => (x === r ? { ...r, filled: Date.now() } : x)));
+        await save(
+          rows.map((x) => (x === r ? { ...r, filled: Date.now() } : x)),
+        );
         modal.close();
       }
     });
-  $("remove").onclick = action(() => {
+  $("remove").onclick = action(async () => {
     if (
       confirm(
-        "Delete this local record and its duplicate history? Copies elsewhere remain.",
+        "Remove this record? Its ID stays blocked until expiry. Other devices keep their copies.",
       )
     ) {
-      save(rows.filter((x) => x !== r));
+      await save(rows.filter((x) => x !== r));
       modal.close();
     }
   });
@@ -210,7 +215,7 @@ $("new").onsubmit = action(async (e) => {
     qty: +v.qty,
     unit: v.unit.trim(),
   });
-  save(await accept(rows, q, "origin"));
+  await save(await accept(rows, q, "origin"));
   $("new").reset();
   $("items").onchange();
   await openRecord(rows[0]);
@@ -218,6 +223,7 @@ $("new").onsubmit = action(async (e) => {
 async function review(text) {
   const m = await readMessage(text.trim()),
     role = $("role").value;
+  vault.check(m);
   const pending = await accept(rows, m, role);
   const r = pending.find((x) => x.request.id === m.id);
   show(
@@ -227,15 +233,17 @@ async function review(text) {
       "</h3><p>" +
       (m.kind === "receipt"
         ? "Receipt from " + esc(m.item)
-        : "Import as " + role) +
+        : role === "desk"
+          ? "Review as coordinator"
+          : "Carry as courier") +
       " · " +
       date(m.time) +
       "</p><p class=note>Signature matches the included key " +
       esc(m.signer) +
-      ". The sender’s identity is unverified. Check with the person handing this over.</p><button class=primary id=confirm>Save to log</button>",
+      ". Compare this fingerprint with the sender through a trusted channel. A signature alone cannot identify them.</p><button class=primary id=confirm>Save to log</button>",
   );
   $("confirm").onclick = action(async () => {
-    save(await accept(rows, await readMessage(text.trim()), role));
+    await save(await accept(rows, await readMessage(text.trim()), role));
     $("paste").value = "";
     await openRecord(rows.find((x) => x.request.id === m.id));
   });
@@ -244,17 +252,21 @@ $("import").onsubmit = action(() => review($("paste").value));
 function stop() {
   generation++;
   clearTimeout(timer);
+  if (stream) canvas.width = canvas.height = 1;
   stream?.getTracks().forEach((t) => t.stop());
   stream = null;
   video.srcObject = null;
   video.hidden = true;
   $("camera").textContent = "Scan with camera";
 }
+const canvas = document.createElement("canvas");
 function decode(source, w, h) {
-  const canvas = document.createElement("canvas"),
-    scale = Math.min(1, 1200 / Math.max(w, h));
-  canvas.width = w * scale;
-  canvas.height = h * scale;
+  if (!w || !h) return;
+  const scale = Math.min(1, 1200 / Math.max(w, h));
+  const width = Math.max(1, Math.round(w * scale)),
+    height = Math.max(1, Math.round(h * scale));
+  if (canvas.width !== width) canvas.width = width;
+  if (canvas.height !== height) canvas.height = height;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
   return jsQR(
@@ -270,9 +282,17 @@ $("file").onchange = action(async (e) => {
   if (!file) return;
   if (file.size > 4e6 || !["image/png", "image/jpeg"].includes(file.type))
     throw Error("Choose a PNG or JPEG under 4 MB.");
-  const img = await createImageBitmap(file, { resizeWidth: 1000 });
-  const text = decode(img, img.width, img.height);
-  img.close();
+  await loadScanner();
+  let img, text;
+  try {
+    img = await createImageBitmap(file, { resizeWidth: 1000 });
+    text = decode(img, img.width, img.height);
+  } catch {
+    throw Error("Unreadable image. Try another PNG or JPEG.");
+  } finally {
+    img?.close();
+    canvas.width = canvas.height = 1;
+  }
   if (!text)
     throw Error("No QR found. Try the original image or paste its code.");
   await review(text);
@@ -281,6 +301,8 @@ $("camera").onclick = action(async () => {
   if (stream) return stop();
   const start = ++generation;
   try {
+    await loadScanner();
+    if (start !== generation) return;
     const media = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: { ideal: "environment" } },
       audio: false,
@@ -293,6 +315,7 @@ $("camera").onclick = action(async () => {
     video.srcObject = media;
     video.hidden = false;
     await video.play();
+    if (start !== generation) return;
     $("camera").textContent = "Stop camera";
     let attempts = 0;
     async function tick() {
@@ -329,7 +352,7 @@ for (const id of ["write", "scan"])
 window.addEventListener("pagehide", stop);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) stop();
-  else render();
+  else if (vault) render();
 });
 $("guide").onclick = () => {
   stop();
@@ -347,21 +370,57 @@ $("export").onclick = () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 };
-try {
-  raw = localStorage.getItem(key);
-  if (raw) rows = JSON.parse(raw);
-  render();
-  setInterval(render, 60000);
-} catch {
-  fail(
-    Error("Local log unavailable. Check browser storage before continuing."),
-  );
-  document.querySelectorAll("form button").forEach((b) => (b.disabled = true));
+async function start() {
+  try {
+    vault = await openVault();
+    rows = vault.rows;
+    render();
+    $("controls").inert = false;
+    setInterval(() => {
+      if (
+        rows.some(
+          (r, i) => $("records").children[i]?.dataset.status !== status(r),
+        )
+      )
+        render();
+    }, 30000);
+  } catch {
+    $("storageError").hidden = false;
+  }
 }
-if ("serviceWorker" in navigator)
-  navigator.serviceWorker
-    .register("./sw.js")
-    .then(() => navigator.serviceWorker.ready)
-    .then(() => ($("net").textContent = "Offline ready"))
-    .catch(() => ($("net").textContent = "Cache failed"));
-else $("net").textContent = "No offline cache";
+start();
+async function prepareOffline() {
+  const indicator = $("net");
+  const timeout = setTimeout(() => {
+    indicator.textContent = "Cache pending";
+    indicator.dataset.error = "";
+  }, 20000);
+  try {
+    const reg = await navigator.serviceWorker.register("./sw.js");
+    const worker = reg.installing || reg.waiting || reg.active;
+    if (!worker) throw Error();
+    if (worker.state !== "activated")
+      await new Promise((resolve, reject) => {
+        const update = () => {
+          if (worker.state === "activated") resolve();
+          if (worker.state === "redundant") reject(Error());
+        };
+        worker.addEventListener("statechange", update);
+        update();
+      });
+    if (!navigator.serviceWorker.controller)
+      await new Promise((resolve) =>
+        navigator.serviceWorker.addEventListener("controllerchange", resolve, {
+          once: true,
+        }),
+      );
+    indicator.textContent = "Offline ready";
+    delete indicator.dataset.error;
+  } catch {
+    indicator.dataset.error = "";
+    indicator.textContent = "Cache failed · reconnect and reload";
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+prepareOffline();

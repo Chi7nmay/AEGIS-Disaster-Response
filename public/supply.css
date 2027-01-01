@@ -1,5 +1,6 @@
 @font-face {
   font-family: Inter;
+  font-display: swap;
   src: url(inter.woff2);
 }
 * {
@@ -332,5 +333,152 @@ video {
   input,
   select {
     font-size: 16px;
+  }
+}
+:focus-visible {
+  outline: 3px solid #124bab;
+  outline-offset: 3px;
+}
+#heading:focus {
+  outline: none;
+}
+#content,
+#controls,
+.columns > section,
+#content > *,
+form,
+.pair,
+#records,
+.record {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#content,
+form,
+.record {
+  grid-template-columns: minmax(0, 1fr);
+}
+#content img {
+  display: block;
+  max-width: min(320px, 100%);
+}
+#storageError,
+#net[data-error] {
+  color: #992916;
+}
+button,
+summary {
+  min-height: 44px;
+}
+summary {
+  cursor: pointer;
+  padding: 12px 0;
+  color: #134fb9;
+  font-weight: 600;
+}
+#remove {
+  color: #902a22;
+}
+.record strong {
+  justify-self: start;
+  border-radius: 6px;
+  background: #edf4ff;
+  padding: 5px 8px;
+}
+.record:is(
+    [data-status="Acknowledged"],
+    [data-status="Receipt returned"],
+    [data-status="Delivery logged"]
+  )
+  strong {
+  color: #09654b;
+  background: #e5f8ef;
+}
+.record[data-status="Expired"] strong {
+  color: #6a4850;
+  background: #f7edef;
+}
+.record[data-status="Needs review"] strong {
+  color: #784700;
+  background: #fff2cd;
+}
+#close {
+  min-width: 44px;
+}
+#content a {
+  text-align: center;
+  text-decoration: underline;
+  padding: 12px;
+}
+#toast {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 550px) {
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    margin: 18px 0;
+    gap: 4px 8px;
+  }
+  .intro > div {
+    display: contents;
+  }
+  .intro small {
+    display: none;
+  }
+  .intro p {
+    grid-column: 1/-1;
+  }
+  #guide {
+    grid-row: 1;
+    grid-column: 2;
+    padding: 8px;
+    font-size: 12px;
+  }
+  form,
+  #content {
+    gap: 13px;
+    margin-top: 16px;
+  }
+  dialog {
+    padding: 16px;
+  }
+  .columns {
+    gap: 16px;
+  }
+  textarea {
+    font-size: 16px;
+  }
+  nav a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+@media (max-width: 375px) {
+  nav {
+    gap: 6px;
+  }
+  nav b {
+    font-size: 15px;
+    gap: 4px;
+  }
+  nav b img {
+    width: 23px;
+  }
+  nav a,
+  #net {
+    font-size: 11px;
+  }
+  .tabs button {
+    font-size: 13px;
+  }
+  #export {
+    padding: 8px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+  h2 {
+    font-size: 17px;
   }
 }

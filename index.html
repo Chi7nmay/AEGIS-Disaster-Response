@@ -11,14 +11,14 @@
     <title>AEGIS · Supply desk</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="stylesheet" href="./supply.css" />
-    <script defer src="./supply.js"></script>
+    <script type="module" src="./supply.js"></script>
   </head>
   <body>
     <header>
       <nav>
         <b><img src="./icon.svg" alt="" width="32" />AEGIS</b
-        ><span id="net">Checking cache…</span
-        ><a href="./training.html">Training & research ↗</a>
+        ><span id="net" role="status">Checking cache…</span
+        ><a href="./training.html">Training &amp; research</a>
       </nav>
     </header>
     <main>
@@ -34,92 +34,102 @@
         <button id="guide">How it works</button>
       </div>
       <div class="columns">
-        <section>
-          <div class="tabs">
-            <button id="write" aria-pressed="true">New request</button
-            ><button id="scan" aria-pressed="false">Scan or import</button>
-          </div>
-          <form id="new">
-            <label
-              >Site or meeting point<input
-                name="site"
-                required
-                maxlength="64"
-                placeholder="e.g. North Hall, Pune"
-            /></label>
-            <label
-              >Supplies needed<select id="items" name="item"></select
-            ></label>
-            <label id="custom" hidden
-              >Item name<input
-                name="other"
-                maxlength="40"
-                placeholder="e.g. Tarpaulins"
-            /></label>
-            <div class="pair">
-              <label
-                >Quantity<input
-                  name="qty"
-                  type="number"
-                  inputmode="numeric"
-                  min="1"
-                  max="9999"
-                  required
-                  placeholder="e.g. 24"
-              /></label>
-              <label
-                >Unit<input
-                  id="unit"
-                  name="unit"
-                  required
-                  maxlength="22"
-                  value="litres"
-              /></label>
+        <section aria-label="Supply handoff">
+          <p id="storageError" role="alert" hidden>
+            Cannot safely open the local log. Close other AEGIS tabs, check
+            browser storage and reload. Keep existing site data.
+          </p>
+          <div id="controls" inert>
+            <div class="tabs">
+              <button id="write" aria-controls="new" aria-pressed="true">
+                New request</button
+              ><button id="scan" aria-controls="import" aria-pressed="false">
+                Scan or import
+              </button>
             </div>
-            <p class="note">
-              Use public site names only. Anyone with the QR can read it.
-              Requests expire in 24 hours.
-            </p>
-            <button class="primary">Create request QR →</button>
-          </form>
-          <form id="import" hidden>
-            <label
-              >My role for new requests<select id="role">
-                <option value="courier">Courier · carry a request</option>
-                <option value="desk">Coordinator · review a request</option>
-              </select></label
-            >
-            <p>
-              Returning receipts match automatically. Confirm the sender in
-              person.
-            </p>
-            <video muted playsinline hidden></video>
-            <button id="camera" type="button" class="primary">
-              Scan with camera
-            </button>
-            <label
-              >Upload a QR image<input
-                type="file"
-                id="file"
-                accept="image/jpeg,image/png"
-            /></label>
-            <label
-              >Or paste a transfer code<textarea
-                id="paste"
-                maxlength="1250"
-                rows="3"
-                required
-              ></textarea>
-            </label>
-            <button>Review message</button>
-          </form>
+            <form id="new">
+              <label
+                >Site or meeting point<input
+                  autocomplete="off"
+                  name="site"
+                  required
+                  maxlength="64"
+                  placeholder="e.g. North Hall, Pune"
+              /></label>
+              <label
+                >Supplies needed<select id="items" name="item"></select
+              ></label>
+              <label id="custom" hidden
+                >Item name<input
+                  name="other"
+                  maxlength="40"
+                  placeholder="e.g. Tarpaulins"
+              /></label>
+              <div class="pair">
+                <label
+                  >Quantity<input
+                    name="qty"
+                    type="number"
+                    inputmode="numeric"
+                    min="1"
+                    max="9999"
+                    required
+                    placeholder="e.g. 24"
+                /></label>
+                <label
+                  >Unit<input
+                    id="unit"
+                    name="unit"
+                    required
+                    maxlength="22"
+                    value="litres"
+                /></label>
+              </div>
+              <p class="note">
+                Use public site names only. Anyone with the QR can read it.
+                Requests expire in 24 hours.
+              </p>
+              <button class="primary">Create request QR</button>
+            </form>
+            <form id="import" hidden>
+              <label
+                >My role for new requests<select id="role">
+                  <option value="courier">Courier · carry a request</option>
+                  <option value="desk">Coordinator · review a request</option>
+                </select></label
+              >
+              <p>
+                Returning receipts match automatically. Confirm the sender in
+                person.
+              </p>
+              <video muted playsinline hidden></video>
+              <button id="camera" type="button" class="primary">
+                Scan with camera
+              </button>
+              <label
+                >Upload a QR image<input
+                  type="file"
+                  id="file"
+                  accept="image/jpeg,image/png"
+              /></label>
+              <label
+                >Or paste a transfer code<textarea
+                  id="paste"
+                  maxlength="1250"
+                  rows="3"
+                  required
+                ></textarea>
+              </label>
+              <button>Review message</button>
+            </form>
+          </div>
         </section>
         <section class="ledger">
           <div class="row">
             <h2>Handoff log</h2>
             <button id="export" disabled>Export CSV</button>
           </div>
-          <div id="stats"></div>
+          <div id="stats" role="status"></div>
           <div id="records"></div>
           <div id="empty">
             <svg
@@ -165,9 +175,9 @@
         immediate danger, use local emergency channels.
       </footer>
     </main>
-    <dialog>
+    <dialog aria-labelledby="heading">
       <div class="row">
-        <h2 id="heading"></h2>
+        <h2 id="heading" tabindex="-1"></h2>
         <button id="close" aria-label="Close">×</button>
       </div>
       <div id="content"></div>

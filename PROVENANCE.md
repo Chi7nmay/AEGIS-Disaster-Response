@@ -9,3 +9,5 @@ The sample shelters and requests are fictional. Timings are model estimates. Sof
 The research extension, data processing, model fitting, signed handoff mode, evaluation and supporting documentation were also created using Codex. Their creation does not change the original project history.
 
 The Supply desk workflow, its tests, integration and pilot plan were generated with OpenAI Codex. The browser exercise transfers QR images between isolated profiles. It supplies no evidence of physical handoffs or adoption.
+
+OpenAI Codex also implemented the Supply desk storage upgrade, scanner loading changes, accessibility refinements and browser regression tests.

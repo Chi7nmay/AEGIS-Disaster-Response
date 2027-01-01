@@ -47,15 +47,25 @@ function activate(action) {
   const doc = desk().document;
   const open = doc.querySelector("dialog[open]");
   if (open) {
-    if (action === "ops") {
-      if (city.value === "nashik") desk().act("close");
-      else open.close();
+    const current = document.querySelector("nav button.active")?.id;
+    if (current === action && action !== "ops") {
+      open.focus();
       return;
     }
-    open.focus();
-    return;
+    if (
+      open.dataset.edited &&
+      !confirm("Leave this form and switch views? Unsaved edits will be lost.")
+    )
+      return;
+    if (city.value === "nashik") desk().act("close");
+    else open.close();
+    if (action === "ops") {
+      highlight("ops");
+      return;
+    }
   }
   if (action === "lab") {
+    if (mode === "lab") return;
     view("lab");
     const lab = $("research").contentDocument;
     lab.querySelector("[data-id=terrain]").click();
@@ -86,7 +96,12 @@ async function init() {
   );
   for (const name of Object.keys(actions)) {
     const dialog = $(name).contentDocument.querySelector("dialog");
+    dialog.addEventListener("input", (e) => {
+      if (e.target.closest("form") && !e.target.readOnly)
+        dialog.dataset.edited = "yes";
+    });
     new MutationObserver(() => {
+      if (!dialog.open) delete dialog.dataset.edited;
       if (city.value !== name) return;
       city.disabled = dialog.open;
       if (!dialog.open) highlight(mode);

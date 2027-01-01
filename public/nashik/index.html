@@ -916,7 +916,370 @@ dialog:has(.bar) {
     padding: 3px;
   }
 }
-:root:not(.standalone) header{display:none!important}main{height:max(540px,calc(100dvh - 220px))}@media(max-width:1000px){main{height:auto}}</style>
+:root:not(.standalone) header{display:none!important}main{height:max(540px,calc(100dvh - 220px))}@media(max-width:1000px){main{height:auto}}/* Common controls inside the three offline workspaces. */
+:root body {
+  --paper: #f8f8f4;
+  --ink: #1b1c19;
+  --action: #f34a19;
+  --rule: #d4d5cc;
+  --line: var(--rule);
+  --muted: #61625c;
+  --sub: #5e605a;
+  --blue: var(--ink);
+  color: var(--ink);
+  background: var(--paper);
+  color-scheme: light;
+}
+body :is(h1, h2, h3) {
+  letter-spacing: -0.04em;
+  font-weight: 650;
+}
+body h1 {
+  letter-spacing: -0.055em;
+}
+body
+  :is(input, button, select, textarea, .outline, .card, .panel, .box, .tile) {
+  border-radius: 5px;
+  box-shadow: none;
+}
+body :is(input, select, textarea) {
+  border-color: #c5c6bd;
+  background: #fff;
+  color: var(--ink);
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 3px solid #df471b;
+  outline-offset: 2px;
+}
+body dialog {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  box-shadow: 0 12px 60px #14140f25;
+}
+body dialog::backdrop {
+  background: #16171185;
+  backdrop-filter: blur(2px);
+}
+dialog > .row:first-child,
+dialog > .modalhead {
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--rule);
+}
+body dialog :is(h1, h2) {
+  font-size: 23px;
+}
+body .outline {
+  border: 1px solid #c5c6bd;
+  color: var(--ink);
+  background: #fff;
+}
+body :is(.blue, .orange, .go) {
+  background: var(--action);
+  color: #181712;
+  font-weight: 660;
+  border-color: transparent;
+}
+body :is(.blue, .orange, .go):hover {
+  background: #ff6331;
+  color: black;
+  filter: none;
+}
+body .outline:hover {
+  color: var(--ink);
+  background: #eeeee9;
+}
+body :is(.kicker, .eyebrow, .mono, .id, .hint, .tag, .count) {
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.04em;
+}
+body .seg,
+body .tabs {
+  background: #eaeae4;
+  border-radius: 5px;
+  padding: 3px;
+}
+body .seg .on,
+body .tabs .current {
+  background: #21221e;
+  color: #fff;
+  box-shadow: none;
+  border-radius: 4px;
+}
+body .ticket,
+body .event {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+  background: transparent;
+  padding: 16px;
+}
+body .ticket:hover,
+body .event:hover {
+  background: #f1f1eb;
+  color: var(--ink);
+}
+body .event.chosen,
+body .ticket.selected {
+  background: #fff0e8;
+  box-shadow: inset 3px 0 var(--action);
+  border-color: #efd5c5;
+  color: var(--ink);
+}
+@media (max-width: 680px) {
+  body dialog {
+    padding: 16px;
+  }
+  body dialog :is(input, select, textarea) {
+    font-size: 16px;
+  }
+  body dialog :is(h1, h2) {
+    font-size: 20px;
+  }
+  body dialog button {
+    min-height: 40px;
+  }
+}
+@media (min-width: 860px) {
+  body dialog:not(:has(.bar)) {
+    margin: 0 0 0 auto;
+    max-height: 100dvh;
+    height: 100dvh;
+    width: min(480px, 45vw);
+    border-radius: 0;
+    border: none;
+    padding: 24px 28px;
+  }
+  body dialog:not(:has(.bar))::backdrop {
+    background: #19191447;
+    backdrop-filter: none;
+  }
+  dialog:not(:has(.bar)) > .row:first-child,
+  dialog > .modalhead {
+    position: sticky;
+    top: -24px;
+    background: var(--paper);
+    padding-top: 17px;
+    margin-top: -17px;
+    z-index: 4;
+  }
+}
+.title {
+  padding: 16px 0;
+}
+.hint b,
+#quick,
+#walk:not([hidden]) {
+  background: #fff0e7;
+  color: #972e0a;
+  border-color: #eab496;
+}
+#quick:hover {
+  background: #ffd8c4;
+}
+#archive,
+#walk,
+.title,
+main,
+footer {
+  width: 96%;
+}
+#archive {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+#archive button:first-child,
+.bar .on {
+  background: var(--ink);
+  color: #fff;
+}
+#archive button:hover,
+.bar button:hover {
+  background: #e7e8df;
+  color: var(--ink);
+}
+#archive select {
+  background: transparent;
+}
+body .title h1 {
+  margin-top: 3px;
+  font-size: 32px;
+}
+main {
+  gap: 12px;
+}
+aside,
+#map,
+footer {
+  border-radius: 6px;
+  box-shadow: none;
+}
+#queue .list {
+  padding-inline: 0;
+}
+.list .ticket {
+  padding-inline: 19px;
+}
+.ticket small,
+.ticket .muted,
+footer button,
+.kicker {
+  color: var(--muted);
+}
+.count,
+.tile,
+.unit > i,
+.tag {
+  background: #efefe9;
+  color: var(--ink);
+  border-radius: 4px;
+}
+.tile small {
+  color: var(--muted);
+}
+.maptop button,
+.maptop span,
+.tools,
+.legend {
+  border-radius: 5px;
+}
+.sub {
+  color: #a43b15;
+}
+footer {
+  background: transparent;
+  border: 0;
+  margin-top: 4px;
+  padding: 0;
+}
+body button:hover:not(.blue, .selected, .on, .outline) {
+  color: var(--ink);
+  background: #e9eae2;
+}
+#map button:hover {
+  color: white;
+  background: #374454;
+}
+.series .chosen,
+.series button:hover {
+  background: #f7501f;
+}
+@media (min-width: 1001px) {
+  main {
+    height: max(510px, calc(100dvh - 200px));
+  }
+}
+@media (max-width: 680px) {
+  .title,
+  #archive,
+  main,
+  footer {
+    width: 93%;
+  }
+  .title {
+    padding-block: 12px;
+  }
+  body .title h1 {
+    font-size: 26px;
+  }
+  #archive {
+    gap: 5px;
+  }
+  #archive button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  #stamp {
+    font-size: 11px;
+  }
+  .actions button {
+    font-size: 12px;
+  }
+}
+.tag.p0 {
+  background: #ffe4de;
+  color: #a92b1d;
+}
+.tag.p1 {
+  background: #fff0d2;
+  color: #874606;
+}
+.tag.p2 {
+  background: #e0f2e7;
+  color: #156345;
+}
+.bottom {
+  color: var(--ink);
+  background: #f0f0eb;
+}
+#change {
+  color: var(--ink);
+}
+.scroll th {
+  background: #ecece6;
+}
+dialog .series button {
+  background: #7e8989;
+  min-height: 0;
+}
+dialog .series button.chosen,
+dialog .series button:hover {
+  background: var(--action) !important;
+}
+#archive button:first-child:hover,
+.bar button.on:hover {
+  color: white;
+  background: #373832;
+}
+@media (max-width: 680px) {
+  #archive {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    column-gap: 4px;
+  }
+  #archive button {
+    padding: 9px 3px;
+    font-size: 11px;
+  }
+  #stamp {
+    grid-column: 1/4;
+    grid-row: 2;
+  }
+  #archive select {
+    grid-column: 4;
+    grid-row: 2;
+    font-size: 11px;
+    width: 100%;
+  }
+  .actions {
+    width: 100%;
+  }
+  .hint b {
+    padding-block: 4px;
+  }
+  .title {
+    gap: 10px;
+  }
+  .bar {
+    gap: 3px;
+  }
+  .bar button {
+    padding: 8px 5px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  #archive button {
+    font-size: 10px;
+  }
+}
+</style>
 <body><header>
 <strong><svg width="36" height="40" viewBox="0 0 36 40"><path fill="#1864f5" d="M18 1 34 7v13q-1 12-16 19Q3 32 2 20V7Z"/><path fill="none" stroke="white" stroke-width="3" d="M9 24 18 10 27 24M9 28q5-5 10-2t8-1"/></svg>AEGIS</strong>
 <nav><button class=on data-a=home>@RadioTower Operations</button><button data-a=relay>@ScanLine Relay</button><button data-a=trials>@FlaskConical Trials</button></nav>

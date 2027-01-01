@@ -3,7 +3,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#007c71" />
+  <meta name="theme-color" content="#20211d" />
   <title>AEGIS · Response training</title>
   <style>
     @font-face {
@@ -15,8 +15,8 @@
     }
     body {
       margin: 0;
-      background: #f3f6fa;
-      color: #112932;
+      background: #f8f8f4;
+      color: #1b1c19;
       font:
         14px Inter,
         Arial,
@@ -34,7 +34,7 @@
     }
     header {
       background: white;
-      border-bottom: 1px solid #dbe2ed;
+      border-bottom: 1px solid #dadbd2;
       padding: 0 3vw;
       gap: 1.4vw;
       min-height: 70px;
@@ -67,8 +67,8 @@
     }
     button:hover,
     button.active {
-      background: #e7f6f3;
-      color: #00695d;
+      background: #efefe9;
+      color: #1c1d19;
     }
     #status {
       margin-left: auto;
@@ -110,7 +110,7 @@
       display: none !important;
     }
     #help {
-      border: 1px solid #dbe2ed;
+      border: 1px solid #dadbd2;
       padding: 8px 12px;
     }
     @media (max-width: 1030px) {
@@ -212,6 +212,65 @@
       nav {
         grid-column: 1/-1;
         margin-top: 0;
+      }
+    }
+    header {
+      background: #f8f8f4;
+      padding-inline: 2vw;
+      min-height: 68px;
+    }
+    header b {
+      gap: 6px;
+      letter-spacing: -1px;
+    }
+    header b a:after {
+      content: " / Supply desk";
+      letter-spacing: 0;
+      color: #61625d;
+    }
+    header select,
+    header button {
+      border-radius: 5px;
+      border-color: #c5c6bd;
+    }
+    nav button.active {
+      background: #22231e;
+      color: white;
+    }
+    header #status {
+      color: #333430;
+      font-weight: 500;
+    }
+    #status:before {
+      background: #27835b;
+    }
+    header button:focus-visible,
+    header select:focus-visible {
+      outline: 2px solid #f34a19;
+    }
+    @media (max-width: 1030px) {
+      header {
+        padding: 9px 2vw;
+      }
+      nav {
+        margin-top: 0;
+        gap: 4px;
+      }
+    }
+    @media (max-width: 540px) {
+      nav {
+        margin-top: 16px;
+      }
+      nav button {
+        padding: 9px 6px;
+      }
+    }
+    @media (max-width: 410px) {
+      nav {
+        margin-top: 0;
+      }
+      nav button {
+        padding: 9px 4px;
       }
     }
   </style>

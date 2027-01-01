@@ -74,6 +74,7 @@ function summary(q) {
   return esc(q.qty + " " + q.unit + " · " + q.item + " · " + q.site);
 }
 function render() {
+  $("total").textContent = rows.length;
   $("empty").hidden = !!rows.length;
   $("export").disabled = !rows.length;
   $("stats").textContent = rows.length
@@ -424,3 +425,19 @@ async function prepareOffline() {
   }
 }
 prepareOffline();
+
+function updateClock() {
+  const d = new Date();
+  $("clock").dateTime = d.toISOString();
+  $("clock").textContent =
+    d.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    }) +
+    "  /  " +
+    d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) +
+    " local";
+}
+updateClock();
+setInterval(updateClock, 10000);

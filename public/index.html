@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#007c71" />
+    <meta name="theme-color" content="#f6f5f0" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; form-action 'none'; base-uri 'none'"
@@ -17,48 +17,10 @@
   <body>
     <header>
       <nav aria-label="Main">
-        <b><img src="./icon.svg" alt="" width="34" />AEGIS</b>
+        <b><img src="./icon.svg" alt="" width="37" />AEGIS</b>
         <div class="links">
-          <span aria-current="page"
-            ><svg
-              class="ico"
-              aria-hidden="true"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.9"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <rect width="7" height="9" x="3" y="3" rx="1" />
-              <rect width="7" height="5" x="14" y="3" rx="1" />
-              <rect width="7" height="9" x="14" y="12" rx="1" />
-              <rect width="7" height="5" x="3" y="16" rx="1" />
-            </svg>
-            Supply desk</span
-          ><a href="./training.html"
-            ><svg
-              class="ico"
-              aria-hidden="true"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.9"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"
-              />
-              <path d="M22 10v6" />
-              <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
-            </svg>
-            Training &amp; research</a
-          >
+          <span aria-current="page">Supply desk</span
+          ><a href="./training.html">Training &amp; research</a>
         </div>
         <span id="net" role="status">Checking cache…</span>
         <button id="guide">
@@ -77,80 +39,20 @@
             <circle cx="12" cy="12" r="10" />
             <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
             <path d="M12 17h.01" /></svg
-          ><span>How it works</span>
+          ><span>Guide</span>
         </button>
       </nav>
     </header>
     <main>
-      <div class="hero">
-        <div class="intro">
-          <div class="eyebrow">
-            <svg
-              class="ico"
-              aria-hidden="true"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.9"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M16.247 7.761a6 6 0 0 1 0 8.478" />
-              <path d="M19.075 4.933a10 10 0 0 1 0 14.134" />
-              <path d="M4.925 19.067a10 10 0 0 1 0-14.134" />
-              <path d="M7.753 16.239a6 6 0 0 1 0-8.478" />
-              <circle cx="12" cy="12" r="2" />
-            </svg>
-            Community logistics
-          </div>
+      <div class="intro">
+        <div>
           <h1>Supply desk</h1>
-          <p>Create and relay supply requests, even without a signal.</p>
-          <svg
-            class="route"
-            viewBox="0 0 525 185"
-            aria-hidden="true"
-            fill="none"
-          >
-            <path
-              d="M32 136C63 93 157 146 180 109S97 85 140 63 247 130 333 93 406 75 457 69"
-              stroke="white"
-              stroke-width="2.3"
-              stroke-linecap="round"
-              stroke-dasharray="4 7"
-            />
-            <g fill="#00a78d" stroke="white" stroke-width="3">
-              <circle cx="32" cy="136" r="6" />
-              <circle cx="180" cy="109" r="5" />
-              <circle cx="333" cy="93" r="5" />
-            </g>
-            <circle
-              cx="32"
-              cy="136"
-              r="15"
-              stroke="#fff"
-              fill="#fff"
-              fill-opacity=".2"
-            />
-            <ellipse
-              cx="457"
-              cy="69"
-              rx="16"
-              ry="5"
-              stroke="white"
-              fill="white"
-              fill-opacity=".35"
-            />
-            <path
-              fill="#087d6f"
-              stroke="#fff"
-              stroke-width="2.6"
-              d="M457 67C451 59 437 47 437 35a20 20 0 0 1 40 0C477 47 463 59 457 67Z"
-            />
-            <circle cx="457" cy="35" r="7" fill="#fff" />
-          </svg>
+          <p>
+            Request supplies and pass receipts by QR, even when the network is
+            down.
+          </p>
         </div>
+        <time id="clock" title="Local date and time"></time>
       </div>
       <div class="columns">
         <section aria-label="Supply handoff">
@@ -303,8 +205,8 @@
                   <path d="M12 16v-4" />
                   <path d="M12 8h.01" /></svg
                 ><span
-                  >Use public site names only. Anyone with the QR can read it.
-                  Requests expire in 24 hours.</span
+                  >Use a public location. Anyone can read this QR. Requests
+                  expire in 24 hours.</span
                 >
               </p>
               <button class="primary">
@@ -333,7 +235,7 @@
                   <path d="M21 12v.01" />
                   <path d="M12 21v-1" />
                 </svg>
-                Create request QR
+                Create request QR <span aria-hidden="true">→</span>
               </button>
             </form>
             <form id="import" hidden>
@@ -386,25 +288,7 @@
         </section>
         <section class="ledger">
           <div class="row">
-            <h2>
-              <svg
-                class="ico"
-                aria-hidden="true"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.9"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                <path d="M3 3v5h5" />
-                <path d="M12 7v5l4 2" />
-              </svg>
-              Handoff log
-            </h2>
+            <h2>Handoff log <span id="total">0</span></h2>
             <button id="export" disabled>
               <svg
                 class="ico"
@@ -428,7 +312,7 @@
           <div id="stats" role="status"></div>
           <div id="records"></div>
           <div id="empty">
-            <img src="./handoff.svg" width="265" height="140" alt="" />
+            <img src="./handoff.svg" width="298" height="180" alt="" />
             <h3>No handoffs yet</h3>
             <p>
               Create a request or scan a QR code to start tracking handoffs on
@@ -453,7 +337,7 @@
               />
               <path d="m9 12 2 2 4-4" />
             </svg>
-            Encrypted on this device
+            Log encrypted on this device
           </div>
         </section>
       </div>

@@ -17,7 +17,7 @@ with sync_playwright() as p,tempfile.TemporaryDirectory() as td:
         t.wait_for_selector('#net:text("Offline ready")')
         assert t.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert t.evaluate("document.querySelector('#empty img').naturalWidth > 0")
-        assert t.evaluate("async () => (await fetch('./landscape.webp')).ok")
+        assert t.evaluate("async () => (await fetch('./icon.svg')).ok")
         t.click('#guide')
         assert t.locator('dialog .step').count() == 3
         t.keyboard.press('Escape')

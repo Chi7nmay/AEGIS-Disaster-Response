@@ -1,0 +1,95 @@
+body {
+  --orange: var(--action);
+  --mint: #106848;
+}
+#map {
+  color: #fff;
+  --line: #30363e;
+  --sub: #bec5cc;
+  --mint: #57e6c3;
+  --orange: #ff7246;
+  --blue: #65aeff;
+}
+#map .orange {
+  background: #ff6434;
+}
+#map :is(.place, .float, #route) {
+  border-radius: 6px;
+}
+aside {
+  background: white;
+}
+.queueHead {
+  padding-top: 18px;
+}
+.queueHead h1 {
+  font-size: 25px;
+}
+#total {
+  color: #393b37;
+  background: #e7e7df;
+  border-radius: 4px;
+}
+#queue {
+  padding: 0;
+}
+#queue .event {
+  padding: 17px 20px;
+}
+#queue .meta,
+#queue .meta b,
+.id,
+.units,
+#body p,
+#body label,
+#body .mono,
+#body .eyebrow,
+.modalhead .eyebrow {
+  color: var(--sub);
+}
+.units:hover,
+dialog button:not(.orange):hover {
+  background: #e9eae3;
+  color: var(--ink);
+}
+#queue .p0 {
+  color: #a2222b;
+}
+#queue .p1 {
+  color: #923903;
+}
+#queue .p2 {
+  color: #856000;
+}
+#body .box {
+  border-radius: 5px;
+  background: #fff;
+}
+#body .warn,
+dialog .warn {
+  color: #80320b;
+  background: #ffead9;
+  border-radius: 4px;
+}
+#body .error {
+  color: #a02523;
+}
+#body .record small,
+#body .record strong,
+#body details summary {
+  color: var(--ink);
+}
+#body button:disabled {
+  color: #52534e;
+}
+#toast {
+  color: #fff;
+  --line: #454647;
+}
+#map .marker {
+  border-radius: 50%;
+}
+#map .truck,
+#map .closure {
+  box-shadow: 0 4px 10px #0006;
+}

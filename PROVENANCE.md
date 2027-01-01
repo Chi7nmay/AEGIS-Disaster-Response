@@ -13,3 +13,5 @@ The Supply desk workflow, its tests, integration and pilot plan were generated w
 OpenAI Codex also implemented the Supply desk storage upgrade, scanner loading changes, accessibility refinements and browser regression tests.
 
 The Supply desk visual refresh, custom handoff illustration and responsive layout tests were AI-assisted with OpenAI Codex. The landscape source is credited in THIRD-PARTY.txt.
+
+OpenAI Codex assisted with the field desk design, equipment illustration, styles across the city and research views and navigation checks. The landscape photograph is no longer part of the app interface.

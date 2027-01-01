@@ -10,7 +10,7 @@ const files = [
   "index.html",
   "training.html",
   "supply.css",
-  "landscape.webp",
+  "mono.woff2",
   "handoff.svg",
   "workspace.js",
   "inter.woff2",
@@ -54,6 +54,8 @@ for (const [name, path, css] of [
       () =>
         ":root:not(.standalone) header{display:none!important}" +
         css +
+        fs.readFileSync("workspace.css", "utf8") +
+        fs.readFileSync(name + ".css", "utf8") +
         "</style>",
     ),
   );

@@ -1,4 +1,4 @@
-const version="d1b7e4684c630af195204e917fd558c44de2e3edf42596725d6f3844cb46b969", files=["index.html","training.html","supply.css","landscape.webp","handoff.svg","workspace.js","inter.woff2","manifest.webmanifest","icon.svg","THIRD-PARTY.txt","supply.js","supply-jsQR.js","supply-chunk.js","nashik/","portland/","research/"];
+const version="c45c7737f1cbad71a3418b1e6657aab6147bc7c3e5e6cb115b305bda4355e751", files=["index.html","training.html","supply.css","mono.woff2","handoff.svg","workspace.js","inter.woff2","manifest.webmanifest","icon.svg","THIRD-PARTY.txt","supply.js","supply-jsQR.js","supply-chunk.js","nashik/","portland/","research/"];
 const root = self.registration.scope,
   prefix = "aegis-unified-" + root + "-",
   name = prefix + version;

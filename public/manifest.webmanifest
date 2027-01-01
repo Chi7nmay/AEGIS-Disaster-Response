@@ -1,0 +1,10 @@
+{
+  "name": "AEGIS · Flood response training",
+  "short_name": "AEGIS",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#175fe9",
+  "icons": [{"src":"./icon.svg","type":"image/svg+xml","sizes":"any"}]
+}

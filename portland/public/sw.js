@@ -1,4 +1,4 @@
-const cache = "aegis-drill-1798476745419";
+const cache = "aegis-drill-1798735951047";
 const root = self.registration.scope;
 const routes = new Map([
   [root, "./"],

@@ -110,3 +110,11 @@ test("joint allocation respects exclusivity, never below baseline", () => {
     for (const [id, u] of a.set) decide(s, id, u);
   }
 });
+test("expiry releases locally without emitting an invalid receipt", () => {
+  const s = fresh(),
+    t = s.items[0];
+  decide(s, t.id, "M1");
+  decide(s, t.id, null, t.until);
+  assert.equal(t.unit, null);
+  assert.equal(t.event, null);
+});

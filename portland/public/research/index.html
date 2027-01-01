@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/uW6/MbCzj/rUznKcJt9p8s8SBCgcb1M5eZVPs+kru8='; style-src 'unsafe-inline'; font-src data:; img-src blob: data: 'self'; media-src blob:; frame-src 'self'; worker-src 'self'; connect-src 'self' https://api.weather.gov; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>AEGIS · The last crossing</title><style>
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZBY2XxwesKL4imo6X6Prmkm8WKhyi/rEyavklLonKc0='; style-src 'unsafe-inline'; font-src data:; img-src blob: data: 'self'; media-src blob:; frame-src 'self'; worker-src 'self'; connect-src 'self' https://api.weather.gov; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>AEGIS · The last crossing</title><style>
 *{box-sizing:border-box}body{margin:0;color:#ecf4fa;background:#0d131c;font:14px system-ui,sans-serif;--mint:#62efc6;--orange:#ff8055;--line:#2b394a;--sub:#abbacf;color-scheme:dark}
 main{max-width:1290px;margin:auto;padding:clamp(12px,2.6vw,32px)}
 header,nav,.row,.actions,.inline,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -45,7 +45,7 @@ footer{padding-top:18px;border-top:1px solid var(--line);margin-top:20px}
 @media print{header,nav,.controls,.actions,button,footer,#setup{display:none}body{print-color-adjust:exact}main{padding:0}.hero{break-after:page}}
 </style></head><body><main>
 <header><div class="logo"><svg viewBox="0 0 40 40"><path fill="#ff8055" d="M20 1L39 36L20 26L1 36ZM20 12L12 27L20 23L28 27Z" fill-rule="evenodd"/><path fill="#ff8055" d="M20 30L29 35L20 39L11 35Z"/></svg>AEGIS</div><a href="../index.html" style="color:#62efc6;text-decoration:none">← Operations</a><div class="banner">FLOOD DRILL &nbsp; / &nbsp; FIELD LAB</div></header>
-<nav id="nav"><button data-id="sim" class="active">Compare</button><button data-id="research">Research</button><button data-id="river">River watch</button><button data-id="terrain">Terrain</button><button data-id="citizen">Citizen</button><button data-id="radio">Radio lab</button><button data-id="pitch">Present</button></nav>
+<nav id="nav"><button data-id="sim" class="active">Compare</button><button data-id="research">Research</button><button data-id="river">Portland river</button><button data-id="terrain">Terrain</button><button data-id="citizen">Citizen</button><button data-id="radio">Radio lab</button><button data-id="pitch">Present</button></nav>
 <section id="river" hidden>
 <h1>Will the Willamette run high tomorrow?</h1>
 <p>Replay four historical days at Portland’s USGS gauge 14211720. A ridge regression uses the last four daily mean flows to estimate the next day. All figures are in cubic feet per second.</p>
@@ -274,7 +274,7 @@ function from(data){
 function distance(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
 function graph(m){
  const adj=m.nodes.map(()=>[])
- for(const [a,b,name] of m.roads){adj[a].push([b,name]);adj[b].push([a,name])}
+ for(const [a,b,name,d=0] of m.roads){if(d>=0)adj[a].push([b,name]);if(d<=0)adj[b].push([a,name])}
  function search(a,b,water,cut,astar=true){
  const valid=i=>m.nodes[i][2]==null||m.nodes[i][2]>water
  if(!valid(a)||!valid(b))return null
@@ -405,7 +405,7 @@ function geo(){
  }
  c.font='bold 18px monospace';c.fillStyle='#a7c7dd';c.textAlign='left';c.fillText('A → B   /   '+(flat?'OVERHEAD':'OBLIQUE')+'   /   DRILL',24,37)
  }
- on('deskMap',()=>{const snapshot=parent.drill.map();loadDistrict(G.from(snapshot.data));$('geoStatus').textContent+=' Operations stage '+snapshot.stage+'.'}) 
+ on('deskMap',()=>{const snapshot=parent.drill.map();if(!snapshot){loadDistrict(G.demo());$("geoStatus").textContent="Example valley · Select a request first.";return}const district=G.from(snapshot.data);district.source=snapshot.city+" · OpenStreetMap contributors · ODbL";loadDistrict(district);$('geoStatus').textContent+=' Operations · '+snapshot.stage+'.'}) 
  on('example',()=>loadDistrict(G.demo()))
  on('flat',()=>{flat=!flat;$('flat').textContent=flat?'Oblique view':'Overhead view';paintTerrain()})
  on('pack',()=>save('district.json',JSON.stringify(city),'application/json'))

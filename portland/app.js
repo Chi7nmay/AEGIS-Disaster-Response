@@ -783,10 +783,6 @@ function status() {
 status();
 window.addEventListener("online", status);
 window.addEventListener("offline", status);
-if (location.protocol !== "file:" && "serviceWorker" in navigator) {
-  navigator.serviceWorker.addEventListener("controllerchange", status);
-  navigator.serviceWorker.register("./sw.js").catch(status);
-}
 render();
 
 const frame = $("labFrame");

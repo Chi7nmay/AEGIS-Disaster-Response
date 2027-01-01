@@ -37,11 +37,11 @@ export const crossings = ["Holkar", "Old Agra", "South cluster"];
 const dist = (a, b) =>
   Math.hypot(points[a][0] - points[b][0], points[a][1] - points[b][1]);
 const adj = points.map(() => []);
-for (const [a, b, h, d] of edges) {
-  if (d >= 0) adj[a].push([b, h]);
-  if (d <= 0) adj[b].push([a, h]);
+for (const [index, [a, b, h, d]] of edges.entries()) {
+  if (d >= 0) adj[a].push([b, h, index]);
+  if (d <= 0) adj[b].push([a, h, index]);
 }
-export function route(start, end, closed = [], heuristic = true) {
+export function route(start, end, closed = [], heuristic = true, policy = {}) {
   if (
     !Number.isInteger(start) ||
     !Number.isInteger(end) ||
@@ -67,12 +67,18 @@ export function route(start, end, closed = [], heuristic = true) {
         n = prev[n];
         path.push(n);
       }
-      return { path: path.reverse(), meters: Math.round(g[end]) };
+      path.reverse();
+      const meters = Math.round(
+        path.slice(1).reduce((sum, id, i) => sum + dist(path[i], id), 0),
+      );
+      return { path, meters, cost: Math.round(g[end]) };
     }
     open.delete(n);
-    for (const [v, h] of adj[n]) {
+    for (const [v, h, id] of adj[n]) {
       if (h && closed.includes(h)) continue;
-      const z = g[n] + dist(n, v);
+      if (policy.blocked?.includes(id)) continue;
+      const penalty = policy.risk?.includes(id) ? 4 : 1;
+      const z = g[n] + dist(n, v) * penalty;
       if (z >= (g[v] ?? Infinity)) continue;
       prev[v] = n;
       g[v] = z;
@@ -84,17 +90,23 @@ export function route(start, end, closed = [], heuristic = true) {
 export function options(t, s) {
   return fleet
     .map((u) => {
-      const reason = s.items.some((i) => i.id !== t.id && i.unit === u.id)
-        ? "Already assigned"
-        : !u.skills.includes(t.need)
-          ? "Skill mismatch"
-          : u.capacity < t.count
-            ? "Capacity exceeded"
-            : "";
-      const r = reason ? null : route(u.node, sites[t.site], s.closed);
+      const reason = s.policy?.off?.includes(u.id)
+        ? "Off shift"
+        : s.policy?.unready?.includes(u.id)
+          ? "Not ready"
+          : s.items.some((i) => i.id !== t.id && i.unit === u.id)
+            ? "Already assigned"
+            : !u.skills.includes(t.need)
+              ? "Skill mismatch"
+              : u.capacity < t.count
+                ? "Capacity exceeded"
+                : "";
+      const r = reason
+        ? null
+        : route(u.node, sites[t.site], s.closed, true, s.policy);
       return { ...u, r, reason: reason || (r ? "" : "No open route") };
     })
-    .sort((a, b) => (a.r?.meters ?? Infinity) - (b.r?.meters ?? Infinity));
+    .sort((a, b) => (a.r?.cost ?? Infinity) - (b.r?.cost ?? Infinity));
 }
 export function plan(s, greedy = false, now = Date.now()) {
   const tasks = s.items
@@ -118,7 +130,10 @@ export function plan(s, greedy = false, now = Date.now()) {
           val.score +
           [120, 70, 40][t.priority] +
           Math.min(20, Math.floor((now - t.created) / 60000)) -
-          Math.min(30, u.r.meters / 100);
+          Math.min(30, u.r.cost / 100) +
+          (s.policy?.fair
+            ? Math.min(20, Math.floor((now - t.created) / 60000))
+            : 0);
         if (score > (next.get(mask | bit)?.score ?? -Infinity))
           next.set(mask | bit, { score, set: [...val.set, [t.id, u.id]] });
         added = true;
@@ -360,4 +375,20 @@ export function fresh(drill = "RIVER", demo = true) {
     trials: [],
     rev: uid(),
   };
+}
+
+// Search for a distinct crossing plan. This does not enumerate every possible detour.
+export function crossingAlternative(start, end, s, chosen) {
+  const used = new Set();
+  for (let i = 1; i < chosen.path.length; i++) {
+    const row = adj[chosen.path[i - 1]].find(([v]) => v === chosen.path[i]);
+    if (row?.[1]) used.add(row[1]);
+  }
+  return [...used]
+    .map((h) => ({
+      h,
+      path: route(start, end, [...s.closed, h], true, s.policy),
+    }))
+    .filter((a) => a.path)
+    .sort((a, b) => a.path.cost - b.path.cost)[0];
 }

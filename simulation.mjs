@@ -1,8 +1,10 @@
 import { sites, needs, request, plan, fresh, options } from "./engine.mjs";
 const now = 1800000000000;
-console.log(
-  "seed,scenario,greedy_score,joint_score,greedy_cases,joint_cases,greedy_critical,joint_critical,greedy_m,joint_m",
-);
+const solver = process.argv.includes("--solver");
+if (!solver)
+  console.log(
+    "seed,scenario,greedy_score,joint_score,greedy_cases,joint_cases,greedy_critical,joint_critical,greedy_m,joint_m",
+  );
 for (let seed = 1; seed <= 100; seed++) {
   let x = seed;
   const pick = (a) => {
@@ -41,6 +43,28 @@ for (let seed = 1; seed <= 100; seed++) {
         ),
       ];
     });
+    if (solver) {
+      const pairs = tasks.flatMap((task, index) =>
+        options(task, s)
+          .filter((u) => u.r)
+          .map((u) => [
+            index,
+            u.id,
+            100 * ([120, 70, 40][task.priority] + index) -
+              Math.min(3000, u.r.meters),
+          ]),
+      );
+      console.log(
+        JSON.stringify({
+          seed,
+          label,
+          pairs,
+          greedy: rows[0][0],
+          joint: rows[1][0],
+        }),
+      );
+      continue;
+    }
     console.log(
       [seed, label, ...rows[0].flatMap((v, j) => [v, rows[1][j]])].join(","),
     );

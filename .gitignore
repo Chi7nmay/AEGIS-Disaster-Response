@@ -2,3 +2,10 @@ node_modules/
 __pycache__/
 .env*
 dist/
+
+data/raw/
+data/interim/
+*.joblib
+
+.venv/
+replay.csv

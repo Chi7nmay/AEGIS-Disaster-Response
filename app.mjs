@@ -1,3 +1,14 @@
+import {
+  panel,
+  summary,
+  policy,
+  selectDay,
+  metrics,
+  restore,
+} from "./src/intelligence.mjs";
+import { translate } from "./src/language.mjs";
+let tabName = "Replay";
+import { device, share, parseKey, sign, check } from "./src/sign.mjs";
 import { quickDrill } from "./quick.mjs";
 import {
   base,
@@ -161,6 +172,17 @@ function load() {
     }
     const data = JSON.parse(raw);
     if (
+      (data.policy &&
+        (!["off", "unready", "risk"].every((k) =>
+          Array.isArray(data.policy[k]),
+        ) ||
+          ![...data.policy.off, ...data.policy.unready].every((id) =>
+            fleet.some((u) => u.id === id),
+          ) ||
+          (data.policy.day && !/^\d{4}-\d{2}-\d{2}$/.test(data.policy.day)))) ||
+      (data.strict !== undefined && typeof data.strict !== "boolean") ||
+      (data.pins !== undefined && !Array.isArray(data.pins)) ||
+      (data.seen !== undefined && !Array.isArray(data.seen)) ||
       typeof data.drill !== "string" ||
       typeof data.rev !== "string" ||
       !Array.isArray(data.items) ||
@@ -211,6 +233,8 @@ function load() {
   }
 }
 s = load();
+restore(s);
+translate($("language"));
 let demo = null,
   loadingDemo = false;
 async function startDemo() {
@@ -348,6 +372,7 @@ const ref = (t) => "#" + t.id.slice(0, 6).toUpperCase();
 const dist = (r) => (r.meters / 1000).toFixed(2) + " km";
 const active = () => s.items.find((x) => x.id === s.selected) || s.items[0];
 function render() {
+  summary(s);
   $("drill").textContent = "Drill / " + s.drill;
   $("last").textContent =
     s.events[0]?.message ||
@@ -394,7 +419,12 @@ function render() {
       btn(
         "units",
         "@Truck " +
-          (3 - s.items.filter((x) => x.unit).length) +
+          fleet.filter(
+            (u) =>
+              !s.items.some((t) => t.unit === u.id) &&
+              !s.policy?.off.includes(u.id) &&
+              !s.policy?.unready.includes(u.id),
+          ).length +
           " of 3 units available @ChevronRight",
         "bottom",
       ),
@@ -458,7 +488,7 @@ function render() {
         Math.max(1, Math.ceil(u.r.meters / 400)) +
         " min</div><small>Drill estimate</small></div></div></div>" +
         (!t.unit
-          ? "<p>Closest available unit with the required skill and space for " +
+          ? "<p>Lowest modeled travel cost among available units with the required skill and space for " +
             t.count +
             " people.</p>" +
             btn("assign:" + u.id, "Assign " + u.name + " @ArrowRight", "blue")
@@ -525,10 +555,10 @@ function form(title, html, submit, action) {
       submit +
       "</button></form>",
   );
-  modal.querySelector("form").onsubmit = (e) => {
+  modal.querySelector("form").onsubmit = async (e) => {
     e.preventDefault();
     try {
-      action(Object.fromEntries(new FormData(e.target)));
+      await action(Object.fromEntries(new FormData(e.target)));
     } catch (err) {
       error(err);
     }
@@ -562,7 +592,7 @@ function compose() {
         d.items.unshift(t);
         d.selected = t.id;
       });
-      outgoing(false);
+      outgoing(false).catch(error);
     },
   );
 }
@@ -573,10 +603,45 @@ function download(name, data, type = "text/plain") {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 3000);
 }
-async function outgoing(reply) {
+async function pairing() {
+  const pub = await share(await device());
+  form(
+    "Pair relay devices",
+    "<p>Compare the entire public key directly with the other operator before adding it. Each hop signs independently. Anyone with an enrolled device can send a fictional message. No encryption.</p><label>This device<textarea id=publicKey readonly>" +
+      esc(pub) +
+      "</textarea></label><label>Peer public key<textarea name=peer maxlength=100></textarea></label><p>" +
+      (s.pins?.length || 0) +
+      " paired · resetting the drill removes all peers</p><label><input name=strict type=checkbox " +
+      (s.strict ? "checked" : "") +
+      "> Sign outgoing and require paired signatures</label>",
+    "Save trust settings",
+    async (v) => {
+      const key = v.peer.trim();
+      if (key) await parseKey(key);
+      commit("Relay trust changed", (d) => {
+        d.pins ||= [];
+        if (key && !d.pins.includes(key)) d.pins.push(key);
+        if (v.strict && !d.pins.length)
+          throw Error("Pair at least one peer first");
+        d.strict = !!v.strict;
+      });
+    },
+  );
+}
+async function outgoing(reply, retry = false) {
   const t = active(),
-    p = packet(s, t, reply);
-  decode(p, s);
+    plain = packet(s, t, reply);
+  decode(plain, s);
+  const p = retry
+    ? s.outbox.text
+    : s.strict
+      ? await sign(await device(), plain)
+      : plain;
+  if (!retry)
+    commit("QR queued · " + t.site, (d) => {
+      d.outbox = { text: p, reply, id: t.id };
+    });
+
   const src = await QR.toDataURL(p, {
     width: 720,
     margin: 4,
@@ -607,12 +672,17 @@ function relay() {
     "Relay a message",
     "<p>Use separate preloaded devices on drill <b>" +
       s.drill +
-      "</b>. QR messages are readable and unauthenticated.</p><label>Receive new requests as<select id=role>" +
+      "</b>. QR content is readable. Device signatures only identify the paired last hop.</p><label>Receive new requests as<select id=role>" +
       opt(["Courier", "Desk"]) +
       "</select></label><p>Replies automatically match a local request. Only one device should act as desk.</p>" +
       btn("camera", "@Camera Start camera", "blue") +
-      '<video hidden muted playsinline></video><label>Import QR image<input type=file accept="image/png,image/jpeg" id=file></label><label>Or paste message<textarea maxlength=901 id=paste></textarea></label>' +
-      btn("import", "Import message"),
+      '<video hidden muted playsinline></video><label>Import QR image<input type=file accept="image/png,image/jpeg" id=file></label><label>Or paste message<textarea maxlength=1800 id=paste></textarea></label>' +
+      btn("import", "Import message") +
+      btn("pair", "Device keys · " + (s.strict ? "Signed only" : "Open mode")) +
+      (s.outbox ? btn("retry", "Retry last outgoing QR") : "") +
+      "<small>Last local import · " +
+      esc(s.lastImport || "none") +
+      "</small>",
   );
   $("file").onchange = async (e) => {
     const f = e.target.files[0];
@@ -626,7 +696,7 @@ function relay() {
       if (v === session) {
         const value = read(img, img.width, img.height);
         if (!value) throw Error("No readable QR. Try the original.");
-        incoming(value);
+        await incoming(value);
       }
       img.close();
     } catch (e) {
@@ -634,12 +704,30 @@ function relay() {
     }
   };
 }
-function incoming(p) {
+async function incoming(text) {
   const role = $("role").value;
+  const {
+    payload: p,
+    id,
+    sender,
+  } = await check(text, s.pins || [], s.seen || [], s.strict);
   const isReply = decode(p, s).event;
   commit(
-    isReply ? "Unverified reply recorded" : "Request received · " + role,
-    (d) => (d.selected = receive(d, p, role)),
+    (id ? "Paired hop · " : "Unverified · ") +
+      (isReply ? "Reply recorded" : "Request received · " + role),
+    (d) => {
+      d.selected = receive(d, p, role);
+      d.lastImport = new Date().toISOString();
+      if (id) {
+        (d.seen ??= []).push(id);
+        (d.audit ??= []).push({
+          id,
+          sender,
+          time: d.lastImport,
+          request: d.selected,
+        });
+      }
+    },
   );
 }
 const scan = document.createElement("canvas"),
@@ -674,13 +762,13 @@ async function camera() {
   video.srcObject = st;
   await video.play();
   let attempts = 0;
-  function tick() {
+  async function tick() {
     if (v !== session) return;
     try {
       const value = read(video, video.videoWidth, video.videoHeight);
       if (value) {
         stop();
-        incoming(value);
+        await incoming(value);
         return;
       }
       if (++attempts >= 110)
@@ -749,7 +837,16 @@ function batch() {
     " new assignments</small></div>";
   show(
     "Allocation comparison",
-    "<p>Same pending desk requests and crossings. Greedy takes the nearest feasible unit by priority and age. Joint search compares all feasible pairings across three units.</p>" +
+    (s.policy
+      ? "<p>Custom policy · " +
+        (s.policy.day || "local") +
+        " · " +
+        s.policy.risk.length +
+        " weighted road segments · " +
+        (s.policy.fair ? "double" : "normal") +
+        " wait credit</p>"
+      : "") +
+      "<p>Same pending desk requests and crossings. Greedy takes the nearest feasible unit by priority and age. Joint search compares all feasible pairings across three units.</p>" +
       block("Greedy baseline", g) +
       block("Joint assignment", a) +
       "<p>Drill points = priority (120, 70 or 40) + minutes waiting (up to 20) − one point per 100 m (up to 30). No improvement in actual outcomes is implied.</p>" +
@@ -956,6 +1053,31 @@ async function act(a) {
   const [op, arg] = a.split(":"),
     t = active();
   switch (op) {
+    case "day":
+      if (s.policy?.day)
+        commit("Reset historical risk on date change", (d) => {
+          d.policy.risk = [];
+          delete d.policy.day;
+        });
+      selectDay(+arg);
+      render();
+      return panel(s, active(), tabName, show, render);
+    case "insight":
+      tabName = arg;
+      return panel(s, active(), arg, show, render);
+    case "policy": {
+      const rules = policy();
+      commit("Applied drill policy · " + rules.day, (d) => {
+        d.policy = rules;
+      });
+      return panel(s, active(), "Dispatch", show, render);
+    }
+    case "metrics":
+      return download(
+        "model-report.json",
+        JSON.stringify(metrics(), null, 2),
+        "application/json",
+      );
     case "home":
     case "fit":
       view = "All";
@@ -992,6 +1114,26 @@ async function act(a) {
     case "create":
       compose();
       break;
+    case "pair":
+      return pairing();
+    case "retry": {
+      const o = s.outbox,
+        t = s.items.find((t) => t.id === o.id);
+      if (
+        !t ||
+        !o.text ||
+        (s.strict !== undefined && s.strict !== o.text.startsWith("["))
+      )
+        throw Error("Create a fresh QR under current trust settings");
+      if (
+        packet(s, t, o.reply) !==
+        (o.text.startsWith("[") ? JSON.parse(o.text)[3] : o.text)
+      )
+        throw Error("Outbox superseded. Generate the latest QR.");
+      s.selected = t.id;
+      render();
+      return outgoing(o.reply, true);
+    }
     case "relay":
       relay();
       break;
@@ -1004,7 +1146,7 @@ async function act(a) {
       }
       break;
     case "import":
-      incoming($("paste").value.trim());
+      await incoming($("paste").value.trim());
       break;
     case "send":
     case "reply":

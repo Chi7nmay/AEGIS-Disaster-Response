@@ -803,3 +803,116 @@ video[hidden] {
     font-size: 12px;
   }
 }
+#archive {
+  width: 94%;
+  max-width: 1770px;
+  margin: 0 auto 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: #405674;
+  font-size: 13px;
+}
+#archive button,
+.bar button {
+  background: #fff;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  padding: 8px 12px;
+}
+#archive button:first-child,
+.bar .on {
+  background: #13355b;
+  color: white;
+}
+#archive select {
+  width: auto;
+  margin: 0 0 0 auto;
+  padding: 6px;
+  font-size: 12px;
+}
+#stamp {
+  font-variant-numeric: tabular-nums;
+  margin-right: auto;
+}
+.demo #archive {
+  display: none;
+}
+#keyMap {
+  position: absolute;
+  bottom: 54px;
+  left: 12px;
+  background: #101f34e8;
+  color: white;
+  font-size: 11px;
+  padding: 6px;
+  border-radius: 6px;
+  max-width: 88%;
+}
+dialog:has(.bar) {
+  width: min(730px, 95vw);
+}
+.bar,
+.timeline,
+.series {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.timeline label {
+  flex: 1;
+  min-width: 135px;
+}
+.series {
+  height: 85px;
+  align-items: end;
+  flex-wrap: nowrap;
+  gap: 3px;
+}
+.series button {
+  flex: 1;
+  padding: 0;
+  background: #96c1ee;
+  border-radius: 3px 3px 0 0;
+}
+.series .chosen,
+.series button:hover {
+  background: #175fe9;
+}
+.scroll {
+  overflow: auto;
+}
+.scroll table {
+  width: 100%;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: left;
+  border-collapse: collapse;
+}
+.scroll td,
+.scroll th {
+  border-bottom: 1px solid var(--line);
+  padding: 7px;
+}
+.scroll th {
+  background: #eff5fc;
+}
+@media (max-width: 680px) {
+  #archive {
+    gap: 4px;
+  }
+  #stamp {
+    order: 5;
+    width: 100%;
+  }
+  #archive button {
+    font-size: 11px;
+    padding: 6px;
+  }
+  #archive select {
+    padding: 3px;
+  }
+}

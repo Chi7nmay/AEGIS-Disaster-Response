@@ -18,7 +18,7 @@ for (const [name, path, css] of [
   [
     "nashik",
     "public/nashik",
-    "main{height:max(540px,calc(100dvh - 184px))}@media(max-width:1000px){main{height:auto}}",
+    "main{height:max(540px,calc(100dvh - 220px))}@media(max-width:1000px){main{height:auto}}",
   ],
   [
     "portland",

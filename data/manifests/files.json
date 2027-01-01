@@ -1,0 +1,732 @@
+{
+  "3": {
+    "url": "https://nwdp.nwic.gov.in/dataset/928a52b4-609e-494d-9b8b-adea2ee56e29/resource/ccfd983b-6faa-4476-b267-bee0bd60db99/download/rwl_tel_hr_maharashtra_sw_006_2021_2025.csv",
+    "bytes": 421956903,
+    "sha256": "0dd089d5e026397ebfc4f3e70d46ea6a2b42a56fc21867155972d3ae0d5430a6"
+  },
+  "10": {
+    "url": "https://cdn.s3waas.gov.in/s3b3967a0e938dc2a6340e258630febd5a/uploads/2025/01/2025011623.pdf",
+    "bytes": 2646308,
+    "sha256": "4723f20011a93deb824726fbf124ec21d62ffe6692902ef879a1d4fd177e413f"
+  },
+  "16": {
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_E073_00_DEM/Copernicus_DSM_COG_10_N20_00_E073_00_DEM.tif",
+    "bytes": 45802519,
+    "sha256": "4fc2ff36a7a830233e5fb86b8a33a8ad2ed4824fb6e247a7fc45e28f284aa3af"
+  },
+  "17": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=20.01&longitude=73.79&start_date=2024-07-01&end_date=2024-09-30&hourly=precipitation,rain,soil_moisture_0_to_7cm,soil_temperature_0_to_7cm,relative_humidity_2m,surface_pressure,wind_speed_10m&models=era5_land&timezone=GMT",
+    "bytes": 117578,
+    "sha256": "0a994fbeaee5256465cb2ada2a82434d86ca1212dc8532a2216c48f7614f38c6"
+  },
+  "18": {
+    "url": "https://nwdp.nwic.gov.in/dataset/68600163-c5a0-4327-aa1a-fa7157b86cce/resource/1d372fe1-c350-45b3-9c69-b5f8c36a1cd3/download/rwl_tele_hr_cwc_006_1961_1990.csv",
+    "bytes": 16409,
+    "sha256": "a3c1c6ec4585d285deb13470073b9085bf52421af3d8c22b7c6d3e5d2c083bba"
+  },
+  "19": {
+    "url": "https://nwdp.nwic.gov.in/dataset/68600163-c5a0-4327-aa1a-fa7157b86cce/resource/fe5618ae-c607-45d5-ab21-4a32886bd67c/download/rwl_tele_hr_cwc_006_1991_2020.csv",
+    "bytes": 79926803,
+    "sha256": "61ee620221c9b84b42643e47346ee8840d3c8724badea7769d09b3cb0fab4774"
+  },
+  "20": {
+    "url": "https://nwdp.nwic.gov.in/dataset/68600163-c5a0-4327-aa1a-fa7157b86cce/resource/4d139325-8371-422f-acef-d34ccec4300e/download/rwl_tel_hr_cwc_006_2021_2025.csv",
+    "bytes": 185715692,
+    "sha256": "675a55fc63aab786486ec9faaa7ef8073805ce986815d61c319f545965a0313a"
+  },
+  "21": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/splits/flood_handlabeled/flood_train_data.csv",
+    "bytes": 13574,
+    "sha256": "57be4dc440bf8a526effa77e06d4b8cb7a8484589c0bffa201d8e0f49e994beb"
+  },
+  "22": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/splits/flood_handlabeled/flood_test_data.csv",
+    "bytes": 4858,
+    "sha256": "8b598c9438042f3ed8aed4484268387fae1aa5b660882e1c5b4c1218eba63d67"
+  },
+  "23": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/splits/flood_handlabeled/flood_valid_data.csv",
+    "bytes": 4804,
+    "sha256": "04999b82b93e393c32a54ac85b2bf8a18b671f7a6f43a9478b340e8a9b9647fb"
+  },
+  "26": {
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N19_00_E073_00_DEM/Copernicus_DSM_COG_10_N19_00_E073_00_DEM.tif",
+    "bytes": 45865641,
+    "sha256": "9e2f952a8d5b1a880382a4e440bd44637c6f0011edf59ca35a4e352c7f4bfceb"
+  },
+  "27": {
+    "url": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2024/IND/v1/100m/constrained/ind_pop_2024_CN_100m_R2025A_v1.tif",
+    "bytes": 774952521,
+    "sha256": "421311f7b3171a3f8250ce939d8650d344ef31f309839671980eaa17e5912318"
+  },
+  "28": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=20.05&longitude=73.68&start_date=2022-01-01&end_date=2022-12-31&hourly=precipitation,rain,soil_moisture_0_to_7cm,soil_temperature_0_to_7cm,relative_humidity_2m,surface_pressure,wind_speed_10m&models=era5_land&timezone=GMT",
+    "bytes": 464883,
+    "sha256": "8fbe7350e116f95f21883715b3068160e4030f8ded3f1c99163cacbc5b805a52"
+  },
+  "29": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=20.05&longitude=73.68&start_date=2023-01-01&end_date=2023-12-31&hourly=precipitation,rain,soil_moisture_0_to_7cm,soil_temperature_0_to_7cm,relative_humidity_2m,surface_pressure,wind_speed_10m&models=era5_land&timezone=GMT",
+    "bytes": 464880,
+    "sha256": "9816088a3ff5c874ae60d4eba2e1db8f0bb6a76c703332988f2455823288b2c1"
+  },
+  "30": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=20.05&longitude=73.68&start_date=2024-01-01&end_date=2024-12-31&hourly=precipitation,rain,soil_moisture_0_to_7cm,soil_temperature_0_to_7cm,relative_humidity_2m,surface_pressure,wind_speed_10m&models=era5_land&timezone=GMT",
+    "bytes": 466135,
+    "sha256": "c96d40cfb368641db23d3eac52a53d35c93ce738b17ffe17325d89811f7f837f"
+  },
+  "31": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=20.05&longitude=73.68&start_date=2025-01-01&end_date=2025-12-31&hourly=precipitation,rain,soil_moisture_0_to_7cm,soil_temperature_0_to_7cm,relative_humidity_2m,surface_pressure,wind_speed_10m&models=era5_land&timezone=GMT",
+    "bytes": 464864,
+    "sha256": "af1c53107f8e55aa6cf1452e8cd6302ddd174abf70e64263b353fc8a3b71a51f"
+  },
+  "32": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Ghana_103272_S1Hand.tif",
+    "bytes": 1787221,
+    "sha256": "1c46a973029c6d05ea931f7c82b1bce9f20282229cc44eb712b0fb84773fcab5"
+  },
+  "33": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Ghana_103272_LabelHand.tif",
+    "bytes": 1413,
+    "sha256": "0b295adc1c5831a534b9d285a1e079cb48715220a4c47e11c7fd59550830bb59"
+  },
+  "36": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/Sen1Floods11_Metadata.geojson",
+    "bytes": 14092,
+    "sha256": "29790ad85135d03ebc73af1e582907901e43c3aa411b6f571a8a32ac7f1db536"
+  },
+  "37": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=20.05&longitude=73.68&start_date=2022-01-01&end_date=2022-12-31&hourly=precipitation,rain,relative_humidity_2m,surface_pressure,wind_speed_10m&models=era5&timezone=GMT",
+    "bytes": 372229,
+    "sha256": "6576ef7f1b9a6a41e6e6a60813c0d4b385176493386f2bde219c3b01f738c822"
+  },
+  "38": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=20.05&longitude=73.68&start_date=2023-01-01&end_date=2023-12-31&hourly=precipitation,rain,relative_humidity_2m,surface_pressure,wind_speed_10m&models=era5&timezone=GMT",
+    "bytes": 372404,
+    "sha256": "add9189881282c013be3561a0f41ad150f42fcd4d57d78d1f68aadb2d18cb79d"
+  },
+  "39": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=20.05&longitude=73.68&start_date=2024-01-01&end_date=2024-12-31&hourly=precipitation,rain,relative_humidity_2m,surface_pressure,wind_speed_10m&models=era5&timezone=GMT",
+    "bytes": 373344,
+    "sha256": "8a787abb1141225345728e8bea39b7c171000b9e0d02ccf1b10a14b0485706b4"
+  },
+  "40": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=20.05&longitude=73.68&start_date=2025-01-01&end_date=2025-12-31&hourly=precipitation,rain,relative_humidity_2m,surface_pressure,wind_speed_10m&models=era5&timezone=GMT",
+    "bytes": 372677,
+    "sha256": "3bdf2c7de0c1d960a69dbcc470baa74995c5e636d00ee1f6c75fc4eaa99ac64f"
+  },
+  "45": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Ghana_103272_S1Hand.tif",
+    "bytes": 1787221,
+    "sha256": "1c46a973029c6d05ea931f7c82b1bce9f20282229cc44eb712b0fb84773fcab5"
+  },
+  "46": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Ghana_103272_LabelHand.tif",
+    "bytes": 1413,
+    "sha256": "0b295adc1c5831a534b9d285a1e079cb48715220a4c47e11c7fd59550830bb59"
+  },
+  "47": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Ghana_24858_S1Hand.tif",
+    "bytes": 1781630,
+    "sha256": "9516e857143c4b2f47ce684dcdcae2471d1b5a2db149658deddce4b6544622e6"
+  },
+  "48": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Ghana_24858_LabelHand.tif",
+    "bytes": 1368,
+    "sha256": "711e33ff541ccbc9e6fdb8bb7990ccca205bc25d06074b02d391a3fc7bbf47c5"
+  },
+  "49": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Ghana_147015_S1Hand.tif",
+    "bytes": 1779360,
+    "sha256": "0c0b1786cf1a9253a0410be894b7fe7682e51c2ba80d7bb0445e3ffdbd3b96a6"
+  },
+  "50": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Ghana_147015_LabelHand.tif",
+    "bytes": 2126,
+    "sha256": "5927fb8fc09632d0eca51ddf3c71a55533a3120930919302fc15b7c4afaebc25"
+  },
+  "51": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Ghana_953791_S1Hand.tif",
+    "bytes": 1772556,
+    "sha256": "a89f3f732632efb34b1b5745bc6a6a182cd32bf83310da99f1f08070a860a521"
+  },
+  "52": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Ghana_953791_LabelHand.tif",
+    "bytes": 1780,
+    "sha256": "ea1e7301480615e47c2716d1e8cc9630ecd971275fbe0d58d9716657acfcaa58"
+  },
+  "53": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Ghana_154838_S1Hand.tif",
+    "bytes": 1787044,
+    "sha256": "268a439ca5601acbb48029f41bc3eb382724a95d76b02b6b33c67c7393028847"
+  },
+  "54": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Ghana_154838_LabelHand.tif",
+    "bytes": 3053,
+    "sha256": "168c862179560c67f9da3dcac6f85d6bd5669a32ac7d4ce41bf40f2c71414901"
+  },
+  "55": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Ghana_134751_S1Hand.tif",
+    "bytes": 266450,
+    "sha256": "10ab55d06acb9cd737cdb67cbee5bd6179c8baae7f2f4827436df0998b5b496b"
+  },
+  "56": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Ghana_134751_LabelHand.tif",
+    "bytes": 3746,
+    "sha256": "55573317fa6059f51812a3a8a2ff0b826c1e7f6902af7b047c24789785e7ce40"
+  },
+  "57": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/India_285297_S1Hand.tif",
+    "bytes": 1669481,
+    "sha256": "d720e440668b59affe70047b8e3694d04917abe10309c0a342ecdb000f14319f"
+  },
+  "58": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/India_285297_LabelHand.tif",
+    "bytes": 15127,
+    "sha256": "ebe00d64a4615a44b55a14f6e2714a35258378d1b424cb3ba5f08a35132013f2"
+  },
+  "59": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/India_1072277_S1Hand.tif",
+    "bytes": 1668141,
+    "sha256": "a77bd81e7735a427634f2a745937943d2bc6c9d3be272a14ce7e7dd5cc97dd23"
+  },
+  "60": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/India_1072277_LabelHand.tif",
+    "bytes": 10719,
+    "sha256": "3c666009079d0fc3d5a4db049358b36516a069b425528d8288a85b07a8b0a206"
+  },
+  "61": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/India_324254_S1Hand.tif",
+    "bytes": 1677446,
+    "sha256": "2f8789d42a2cafa15ee49252004a9a2defec98ba895ad1949ef78028324efd1e"
+  },
+  "62": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/India_324254_LabelHand.tif",
+    "bytes": 3284,
+    "sha256": "d01d6cef2fd22a66a7abf358a800367ed372a901043f3190d20ceb9419ee7a78"
+  },
+  "63": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/India_177319_S1Hand.tif",
+    "bytes": 1666294,
+    "sha256": "5afa85ff59ab4bd5db9e3eb96f6473724eae5883de2f7ff7dfb777a21a3fdb4b"
+  },
+  "64": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/India_177319_LabelHand.tif",
+    "bytes": 3031,
+    "sha256": "8693a4b3ce9b6e06ac1d281de4fd184ddea8241f30078092db7b311c5fa79113"
+  },
+  "65": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/India_391908_S1Hand.tif",
+    "bytes": 1666307,
+    "sha256": "0eb7787d56e12aa2ff643a1e7304f2b18ae68cf883c58cd0951511f74293403f"
+  },
+  "66": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/India_391908_LabelHand.tif",
+    "bytes": 12930,
+    "sha256": "547d7e34df00f22ef62e27078633fecff658df04dbf6938b51792c907b8c1c86"
+  },
+  "67": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/India_166709_S1Hand.tif",
+    "bytes": 1657593,
+    "sha256": "33603416eb7ca6b601a7d88e952a3fe2d91419b862a241dc495e8cd4f9264654"
+  },
+  "68": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/India_166709_LabelHand.tif",
+    "bytes": 7452,
+    "sha256": "706f6b729d8ba713688daf93158d566c136b806a5669b90f91cc71e3c39af82e"
+  },
+  "69": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Sri-Lanka_152185_S1Hand.tif",
+    "bytes": 1795442,
+    "sha256": "23b1c75ca84938d5f56623da6dcb89186c2bc3fb0511915caf3237aed3d4b903"
+  },
+  "70": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Sri-Lanka_152185_LabelHand.tif",
+    "bytes": 1335,
+    "sha256": "49c5f8ca91c9c184ae5ecad35f96ba06744f1f86fbb6e9f4675e54ff1cf5de80"
+  },
+  "71": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Sri-Lanka_55568_S1Hand.tif",
+    "bytes": 1791193,
+    "sha256": "f56db81644bd89241bc2187aa8eac867ab0b2c6fc58f78d62c75557cd0f9d435"
+  },
+  "72": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Sri-Lanka_55568_LabelHand.tif",
+    "bytes": 6162,
+    "sha256": "5395b50b9f621df9f89cee11fdfbb5bdc554d255ff3ab275832e2a31fea4cf02"
+  },
+  "73": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Sri-Lanka_92824_S1Hand.tif",
+    "bytes": 1794340,
+    "sha256": "2d4a0413573de528f1ac13159de8054e433ba41acaa9a12f4daa3a3376675ede"
+  },
+  "74": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Sri-Lanka_92824_LabelHand.tif",
+    "bytes": 10651,
+    "sha256": "c6733b27e5698e5584ed6a439c3aeaf286435a8f64d5c9f22f4a57a2bfb92341"
+  },
+  "75": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Sri-Lanka_847275_S1Hand.tif",
+    "bytes": 1799598,
+    "sha256": "0f20e5d8895512d59da7228a913fdb7b631db249d695f412c13a16ea50194c1a"
+  },
+  "76": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Sri-Lanka_847275_LabelHand.tif",
+    "bytes": 9686,
+    "sha256": "73194f0a37ae4c55611d48978a523ff9d34174db7c0cf654b1082ce5f5099d8d"
+  },
+  "77": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Sri-Lanka_845821_S1Hand.tif",
+    "bytes": 1763074,
+    "sha256": "f7b9475782d3f2d8e55b8ac3543d42293c7e51580237781ba8ee9f8799c23bb7"
+  },
+  "78": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Sri-Lanka_845821_LabelHand.tif",
+    "bytes": 3601,
+    "sha256": "b51562af12aea101c93ae2a5152a6f8726bdbcc87800843e44c36415f661dabf"
+  },
+  "79": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Sri-Lanka_14484_S1Hand.tif",
+    "bytes": 1798657,
+    "sha256": "08eb5ba71b92a4257f983abdba9d9dee332a7ac1c500331419f45df1c11d4e3b"
+  },
+  "80": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Sri-Lanka_14484_LabelHand.tif",
+    "bytes": 9451,
+    "sha256": "8f3dad7aa8c25de9de9060cc3f0d5465952729a754e6f6e72b8793aca1352f53"
+  },
+  "81": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Pakistan_909806_S1Hand.tif",
+    "bytes": 1627873,
+    "sha256": "073778a5bc568a5bc7a1ce4e2cee8003bf53eae3082d9d1368a348c6d23b187a"
+  },
+  "82": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Pakistan_909806_LabelHand.tif",
+    "bytes": 4824,
+    "sha256": "19419eb504498a304914c8030d8c8dd61ad0e0cd1444574ba80fd63c84810c67"
+  },
+  "83": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Pakistan_132143_S1Hand.tif",
+    "bytes": 1587569,
+    "sha256": "34afe48b1e6bc526c0a44be9170434205af161b44a4a30d58897f0bdffc9d201"
+  },
+  "84": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Pakistan_132143_LabelHand.tif",
+    "bytes": 1015,
+    "sha256": "a2e4bb6aa10893792565d76043867379820474b05ca74157618c718f58094bd9"
+  },
+  "85": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Pakistan_712873_S1Hand.tif",
+    "bytes": 1623372,
+    "sha256": "5076271e52c8d21c7d2d4995da0a51f1a96e36210aa76f7fe81ce727009d3ad4"
+  },
+  "86": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Pakistan_712873_LabelHand.tif",
+    "bytes": 5249,
+    "sha256": "3455ab827f86c34b658261986b64c8b4e8c29a510a1b0ec838c45c2562c3181f"
+  },
+  "87": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Pakistan_35915_S1Hand.tif",
+    "bytes": 1621983,
+    "sha256": "cddd6c5fc9b83db5dfaa044dd276f7670a7c4b0e96c2483c8266aa46f50de5a3"
+  },
+  "88": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Pakistan_35915_LabelHand.tif",
+    "bytes": 7850,
+    "sha256": "7dda33f8301ef2e86426f79af678c0b4389823f8e96579cb8476efe242e5f16e"
+  },
+  "89": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Pakistan_246510_S1Hand.tif",
+    "bytes": 1604330,
+    "sha256": "4bee6a02b489f6152b159bb5442620c3fa74e92b3d2b256d7585ffb8827205c9"
+  },
+  "90": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Pakistan_246510_LabelHand.tif",
+    "bytes": 3328,
+    "sha256": "2ecb22ece2e6ea5c462a9844f1a5f90b813f60366a76eab369b8779ae31be519"
+  },
+  "91": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Pakistan_667363_S1Hand.tif",
+    "bytes": 1589618,
+    "sha256": "81899146de5ca067421189f54252b457dd3478085956a8a2ba3f0297952b0909"
+  },
+  "92": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Pakistan_667363_LabelHand.tif",
+    "bytes": 11347,
+    "sha256": "631c2037fe06c4248f223d26e57279d786095838aa2aa902ea9f9eeade6c05cc"
+  },
+  "93": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Paraguay_721886_S1Hand.tif",
+    "bytes": 1669185,
+    "sha256": "06c7d2a536f64bf5392d0fcf1fecfc2d9d13f3f9c618d60d2f14a69dd3857c34"
+  },
+  "94": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Paraguay_721886_LabelHand.tif",
+    "bytes": 5608,
+    "sha256": "96b902f1fcf8cd1c6e07c145c815d0dac4cc4e4fee884403c86010f646137d57"
+  },
+  "95": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Paraguay_62897_S1Hand.tif",
+    "bytes": 1682211,
+    "sha256": "dd42145c50b35eeb450feaf750c8ae54e53a2e4ca021783098aa306c59d404ba"
+  },
+  "96": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Paraguay_62897_LabelHand.tif",
+    "bytes": 6484,
+    "sha256": "49ef64d194f3c97f01883d36bb8ab45c09d6797a8d21c87132b3d5387b50b473"
+  },
+  "97": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Paraguay_36015_S1Hand.tif",
+    "bytes": 1680980,
+    "sha256": "4153fed5e46cb481a26285f7b96ac71c923ed6ce3fe54dd9f9f6013c10920395"
+  },
+  "98": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Paraguay_36015_LabelHand.tif",
+    "bytes": 1034,
+    "sha256": "d9170b1b0eb6cb5d4b0948e9a499f16a53c54d7505146d77fcb8eeb97985cfc3"
+  },
+  "99": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Paraguay_12870_S1Hand.tif",
+    "bytes": 1664936,
+    "sha256": "a4b4640dd54162c22fc57a438c7a569139d4a803cb9bddd4f22815c2d0a59f8a"
+  },
+  "100": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Paraguay_12870_LabelHand.tif",
+    "bytes": 1015,
+    "sha256": "8f73d16b6e7e09c8646dea8cfed8506ec0cd9a081936ce3d78b2ee1b431e783d"
+  },
+  "101": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Paraguay_126224_S1Hand.tif",
+    "bytes": 1677690,
+    "sha256": "b21013344f5ffa677c7d92fe5c316e646d36be80a09aab3e7fa6198a641273da"
+  },
+  "102": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Paraguay_126224_LabelHand.tif",
+    "bytes": 16766,
+    "sha256": "c8547c0d6031f040bd4e67804eb83339d17e1fd7753b8f18648e9f05f69aeaa8"
+  },
+  "103": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/Paraguay_215904_S1Hand.tif",
+    "bytes": 1682346,
+    "sha256": "b8878803d0f4fd7900adbbda0b7b2af97edb66cfead1a3327227f223f0019ade"
+  },
+  "104": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/Paraguay_215904_LabelHand.tif",
+    "bytes": 3066,
+    "sha256": "f067766c8d132ce6b3bd7059eabb83e351743bfd298ff85e5c31b308fe162862"
+  },
+  "105": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/USA_994009_S1Hand.tif",
+    "bytes": 1462886,
+    "sha256": "cab5273c6d8c0f88374a0c4812a232679a70d0b1e0801d50734259848ba0eccc"
+  },
+  "106": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/USA_994009_LabelHand.tif",
+    "bytes": 2207,
+    "sha256": "93a8cf2f6ac0be1bc6e057e171f22bf11d5c58bc8c5650012014d80c3aec72d3"
+  },
+  "107": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/USA_66026_S1Hand.tif",
+    "bytes": 1452886,
+    "sha256": "eebadc318d87bc01d74cff9b88167c8245d8311250556d9b4045c82015ac81f0"
+  },
+  "108": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/USA_66026_LabelHand.tif",
+    "bytes": 1436,
+    "sha256": "a07d53969526a3501bc57086dcbc81311d2cc9cd11039e4ca493515f2648d15d"
+  },
+  "109": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/USA_11422_S1Hand.tif",
+    "bytes": 1474460,
+    "sha256": "e51aee8cf102f3b0c3267c7ba41b0e8aca6b2269d5d116cca332d4daa41fa4f9"
+  },
+  "110": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/USA_11422_LabelHand.tif",
+    "bytes": 5381,
+    "sha256": "8a87cf3ca5407973a8a038a731280234f6e1d3360e9baaeb3d487005195b6c6e"
+  },
+  "111": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/USA_955053_S1Hand.tif",
+    "bytes": 1482974,
+    "sha256": "3e68df73e8d65912b0a3f2d01c405b0c39c652fb5055cea404d1b677e8ab76d8"
+  },
+  "112": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/USA_955053_LabelHand.tif",
+    "bytes": 8426,
+    "sha256": "f8275e242a3ea567de5a6906db964eabcafc88a104007e537191514800682104"
+  },
+  "113": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/USA_114964_S1Hand.tif",
+    "bytes": 1462650,
+    "sha256": "0170f32d1dfa5c9d2e404372c5bf01edab052db6235542f625d62e74853ca157"
+  },
+  "114": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/USA_114964_LabelHand.tif",
+    "bytes": 1299,
+    "sha256": "63aab4213e55f0f5a8b096d3e316fc69a0a11a63712b72122158344d2243d747"
+  },
+  "115": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/S1Hand/USA_693819_S1Hand.tif",
+    "bytes": 1473887,
+    "sha256": "adfef48baa75b9b8741d01901857361fca555366545ce6d825c039974715d66a"
+  },
+  "116": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/LabelHand/USA_693819_LabelHand.tif",
+    "bytes": 2223,
+    "sha256": "11366ef40131c2bc3f5497d504ff24bf33f8624b89f7709bae965932e2cbb81e"
+  },
+  "117": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Ghana_103272_JRCWaterHand.tif",
+    "bytes": 899,
+    "sha256": "8fa059bc0f857f5640e1ea024abd77163c49b34a6c9851c614cdd83346deb885"
+  },
+  "118": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Ghana_24858_JRCWaterHand.tif",
+    "bytes": 835,
+    "sha256": "fb4d6d675dc43b4cb101cc1f57ecf7412586cecad22750c0dd75159d8fe61e4c"
+  },
+  "119": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Ghana_147015_JRCWaterHand.tif",
+    "bytes": 835,
+    "sha256": "a4ebcaab9e3f0b9485d65dbf5637732b2e43755174451c31d969e2ae6d1bb4de"
+  },
+  "120": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Ghana_953791_JRCWaterHand.tif",
+    "bytes": 835,
+    "sha256": "067dd6f6b28e35221ee4abc5b78f00b2a7a92fb05f1877231b421661535d6838"
+  },
+  "121": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Ghana_154838_JRCWaterHand.tif",
+    "bytes": 835,
+    "sha256": "2fbd5584517b60b96f9c3724ba57ec1b3c82eb6e4940094e847fb297a464384e"
+  },
+  "122": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Ghana_134751_JRCWaterHand.tif",
+    "bytes": 835,
+    "sha256": "3e575c17babf18e013b26105bf786ed7b7112ebf8b4c51cc0e5dfee0a48cb2c2"
+  },
+  "123": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/India_285297_JRCWaterHand.tif",
+    "bytes": 835,
+    "sha256": "733be2054b8f7f71fc5fdd503b0561abfd0c99e5205950043a2514d29efe8f3c"
+  },
+  "124": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/India_1072277_JRCWaterHand.tif",
+    "bytes": 847,
+    "sha256": "86d46d5c0043e636a2c5718bdf3ea56dcd96519bc6fc14878c4315327ff9d3ca"
+  },
+  "125": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/India_324254_JRCWaterHand.tif",
+    "bytes": 835,
+    "sha256": "c4816beb6b6b2f38feca24fd61deca00a57969d1c32c31886afff13fd211e05a"
+  },
+  "126": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/India_177319_JRCWaterHand.tif",
+    "bytes": 835,
+    "sha256": "b8e50d287fda7cf22422054bedd73f989f3dbc3a35b2ec55fb6279db863fb2de"
+  },
+  "127": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/India_391908_JRCWaterHand.tif",
+    "bytes": 1676,
+    "sha256": "155ed50b53adedb5dee2468b75dd3a790aced44d5b096916dd0771855277b2ce"
+  },
+  "128": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/India_166709_JRCWaterHand.tif",
+    "bytes": 835,
+    "sha256": "f609501367c7c2339e965571a5db868341a670ee4227b2b528bcfcb6fcd566fa"
+  },
+  "129": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Sri-Lanka_152185_JRCWaterHand.tif",
+    "bytes": 835,
+    "sha256": "e53f9496a85f8ba2edbdceb3faf2677a687f4da4960080305906524451b54978"
+  },
+  "130": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Sri-Lanka_55568_JRCWaterHand.tif",
+    "bytes": 1306,
+    "sha256": "74b86093caee8e38ec6250099ab6797b15f1b9bcb8b7931a555efb866aad1f44"
+  },
+  "131": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Sri-Lanka_92824_JRCWaterHand.tif",
+    "bytes": 1071,
+    "sha256": "e63746413bfc8e9504ad630f88c2954f95de5d7a90ad1d32a0456cad13a178d6"
+  },
+  "132": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Sri-Lanka_847275_JRCWaterHand.tif",
+    "bytes": 2192,
+    "sha256": "2d2f9d9618a8bfc667b302f12a45366010f56de8381a64bf0378b4d0bc88ca6e"
+  },
+  "133": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Sri-Lanka_845821_JRCWaterHand.tif",
+    "bytes": 1108,
+    "sha256": "652ddf2be5104fffc6c1854db47a8b365925ce8308b02b30b689e27277566bd7"
+  },
+  "134": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Sri-Lanka_14484_JRCWaterHand.tif",
+    "bytes": 886,
+    "sha256": "21f5127b0cffc65ece19336a063e5bc74d265a2d3db2f234fc5ada93892cf1af"
+  },
+  "135": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Pakistan_909806_JRCWaterHand.tif",
+    "bytes": 835,
+    "sha256": "77f9c6d5b5e07b5557522b822cf2534828e9807081edfce9d42fb49796b3145a"
+  },
+  "136": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Pakistan_132143_JRCWaterHand.tif",
+    "bytes": 835,
+    "sha256": "8f5ae509c87a267efbf8b007031ef516c284f7544fd9ce299b610ce313560b66"
+  },
+  "137": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Pakistan_712873_JRCWaterHand.tif",
+    "bytes": 835,
+    "sha256": "3b0f54869110ba0389cc435b75eabdb8b7667d9f875699add6b41c49eb20d11d"
+  },
+  "138": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Pakistan_35915_JRCWaterHand.tif",
+    "bytes": 1854,
+    "sha256": "bed43beec73bc2c96c7b6a58e2a0a606df65c4c9ad7d85fadf3946e2ac138357"
+  },
+  "139": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Pakistan_246510_JRCWaterHand.tif",
+    "bytes": 1067,
+    "sha256": "28685d03641438ff833ac44e3adc1d86a00661831d6bb300d283bb84c51ba731"
+  },
+  "140": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Pakistan_667363_JRCWaterHand.tif",
+    "bytes": 835,
+    "sha256": "dcdbc1902d9f2a868009a77a78f4804b117f9584b1202ba571f5968bdb583f79"
+  },
+  "141": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Paraguay_721886_JRCWaterHand.tif",
+    "bytes": 835,
+    "sha256": "f76f8b8be44e42ed1cac7e1f95858ebf6292c65ee49c60fab6ff266439202677"
+  },
+  "142": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Paraguay_62897_JRCWaterHand.tif",
+    "bytes": 835,
+    "sha256": "1a9bcb1213156ad9e6ac32ddf51beedad299c3c401716e16853b9a691a35fe9e"
+  },
+  "143": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Paraguay_36015_JRCWaterHand.tif",
+    "bytes": 835,
+    "sha256": "0063945bf26e84ece107253a56e7f6194bc22d8ffbef86a6629e7368e5a5fecc"
+  },
+  "144": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Paraguay_12870_JRCWaterHand.tif",
+    "bytes": 835,
+    "sha256": "738b2c864ab7f05f2f40eeeafbd8001887829f655628188aea0edc69d6274e81"
+  },
+  "145": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Paraguay_126224_JRCWaterHand.tif",
+    "bytes": 986,
+    "sha256": "7d99e1bfcab73bd4d0a56091f2173e6c676be9bb1e10b5f55058083fbb97fc09"
+  },
+  "146": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/Paraguay_215904_JRCWaterHand.tif",
+    "bytes": 835,
+    "sha256": "3d661fbc5e27a68941c48727ab82fdaaa2d54179e77730c06060a76398a339a1"
+  },
+  "147": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/USA_994009_JRCWaterHand.tif",
+    "bytes": 936,
+    "sha256": "6d2db1a78e8cf51fa7842c5052b86c41f84264023c3624500df459cdb61d69d6"
+  },
+  "148": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/USA_66026_JRCWaterHand.tif",
+    "bytes": 904,
+    "sha256": "0f891ea579564d4e1de4344318e80ca2459f266e13b24668f42ffc3468e45de2"
+  },
+  "149": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/USA_11422_JRCWaterHand.tif",
+    "bytes": 2004,
+    "sha256": "d283efafbf8281fca4ad013320263a0c318d456c3cbe53435b80050c01e201c3"
+  },
+  "150": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/USA_955053_JRCWaterHand.tif",
+    "bytes": 937,
+    "sha256": "57705e06d66edc806ec9c26826956c2143bb8bfe86eb1a63b9be908ab4336e99"
+  },
+  "151": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/USA_114964_JRCWaterHand.tif",
+    "bytes": 848,
+    "sha256": "e7843c5ff09cda0a2cde05ef4a7df40ee2a7f4e2ed90d3c614c3457a01a46d63"
+  },
+  "152": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/data/flood_events/HandLabeled/JRCWaterHand/USA_693819_JRCWaterHand.tif",
+    "bytes": 904,
+    "sha256": "5f3f331e7ad81b232e2dc7668eeccf0bb4f23ca66c6cfcb041e4f781608c7cc1"
+  },
+  "153": {
+    "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-1-rtc&bbox=73.779,20.002,73.802,20.016&datetime=2025-06-01T00:00:00Z/2025-09-30T23:59:59Z&limit=10",
+    "bytes": 61882,
+    "sha256": "feeac28c384be3ae0f38ab0753ea4f07572ec83cf3569112f61bcbc69d279a0b"
+  },
+  "154": {
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/73.779,20.002,73.802,20.016.tif?collection=sentinel-1-rtc&item=S1A_IW_GRDH_1SDV_20250928T010255_20250928T010320_061181_07A0EC_rtc&assets=vv&assets=vh",
+    "bytes": 438900,
+    "sha256": "250d416381e2b566cc0f6bcf60f8f5fce303716040950bf99f8fc21549d16649"
+  },
+  "155": {
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/73.779,20.002,73.802,20.016.tif?collection=sentinel-1-rtc&item=S1A_IW_GRDH_1SDV_20250923T005453_20250923T005518_061108_079DF5_rtc&assets=vv&assets=vh",
+    "bytes": 443640,
+    "sha256": "0f6e39772707e5f3033d7def2f39c7da0c1d0b38d22b3503dd616c5613995379"
+  },
+  "156": {
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/73.779,20.002,73.802,20.016.tif?collection=sentinel-1-rtc&item=S1A_IW_GRDH_1SDV_20250916T010255_20250916T010320_061006_0799E4_rtc&assets=vv&assets=vh",
+    "bytes": 438900,
+    "sha256": "e67cabe5e9be24628ddd8341b81e2e5a4c527330bed9a39f3600ac27bd7c5633"
+  },
+  "157": {
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/73.779,20.002,73.802,20.016.tif?collection=sentinel-1-rtc&item=S1A_IW_GRDH_1SDV_20250911T005453_20250911T005518_060933_0796F5_rtc&assets=vv&assets=vh",
+    "bytes": 443640,
+    "sha256": "cd1cc233c741a9f0ce4d4cc6e6ab821f1805ba97d8820087a658ca7fb21fe68b"
+  },
+  "158": {
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/73.779,20.002,73.802,20.016.tif?collection=sentinel-1-rtc&item=S1A_IW_GRDH_1SDV_20250904T010255_20250904T010320_060831_0792E0_rtc&assets=vv&assets=vh",
+    "bytes": 438900,
+    "sha256": "7ce14f00cd3532443a8295f3ff62631e6c44f5ece0a4b495a1e66941b03d4559"
+  },
+  "159": {
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/73.779,20.002,73.802,20.016.tif?collection=sentinel-1-rtc&item=S1A_IW_GRDH_1SDV_20250830T005453_20250830T005518_060758_078FF8_rtc&assets=vv&assets=vh",
+    "bytes": 443640,
+    "sha256": "a67c287aa7b2e1f4ee502bd93022b4e292e1d0dbed18ac24da567aa915351305"
+  },
+  "160": {
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/73.779,20.002,73.802,20.016.tif?collection=sentinel-1-rtc&item=S1A_IW_GRDH_1SDV_20250823T010255_20250823T010320_060656_078BF5_rtc&assets=vv&assets=vh",
+    "bytes": 438900,
+    "sha256": "2f49961a5e2383c329954a49044d86f4c223a6a5baba99bd28c1a600ef491e97"
+  },
+  "161": {
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/73.779,20.002,73.802,20.016.tif?collection=sentinel-1-rtc&item=S1A_IW_GRDH_1SDV_20250818T005452_20250818T005517_060583_078917_rtc&assets=vv&assets=vh",
+    "bytes": 443640,
+    "sha256": "5e61043a479b8ab1ffe3683ce1f478c1613a77c4c2dbbe4ca8194eb5efed2c37"
+  },
+  "162": {
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/73.779,20.002,73.802,20.016.tif?collection=sentinel-1-rtc&item=S1A_IW_GRDH_1SDV_20250806T005452_20250806T005517_060408_rtc&assets=vv&assets=vh",
+    "bytes": 443640,
+    "sha256": "0c09e431ff1b0c44c349a464fd866fae0ed0dc895b316db11901a8151209302b"
+  },
+  "163": {
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/73.779,20.002,73.802,20.016.tif?collection=sentinel-1-rtc&item=S1A_IW_GRDH_1SDV_20250730T010254_20250730T010319_060306_rtc&assets=vv&assets=vh",
+    "bytes": 438900,
+    "sha256": "3fd48c945db679e560c752f290861b19c7fde9bc41dd8615682b7064282e2da8"
+  },
+  "2022.nc": {
+    "url": "https://imdpune.gov.in/cmpg/Griddata/RF25.php POST RF25=2022",
+    "bytes": 25431832,
+    "sha256": "83ae0d4e48f3a408eec3b54844476d406faf70928dc13c79f0bd085e3b0224b8"
+  },
+  "2023.nc": {
+    "url": "https://imdpune.gov.in/cmpg/Griddata/RF25.php POST RF25=2023",
+    "bytes": 25431832,
+    "sha256": "1fa0cbcb56769fd3cd2702e36dc3ee1b81b74755b77c7f058c70dfc3afb82831"
+  },
+  "2024.nc": {
+    "url": "https://imdpune.gov.in/cmpg/Griddata/RF25.php POST RF25=2024",
+    "bytes": 25501532,
+    "sha256": "1ef02aeba5694dbb57a6cca23a3c2cc11740affb185137c1eacbeab59893228a"
+  },
+  "2025.nc": {
+    "url": "https://imdpune.gov.in/cmpg/Griddata/RF25.php POST RF25=2025",
+    "bytes": 25431832,
+    "sha256": "7d03cd397ebb1d7209ffae947d3965113643e1f30023cca657f0aa2c800af035"
+  }
+}

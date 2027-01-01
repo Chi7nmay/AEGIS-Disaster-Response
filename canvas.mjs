@@ -1,3 +1,4 @@
+import { overlay } from "./src/intelligence.mjs";
 import { points, sites, layers, fleet } from "./engine.mjs";
 const c = document.querySelector("canvas"),
   g = c.getContext("2d");
@@ -58,6 +59,7 @@ function render() {
     ["h", "#66778d", 3],
   ])
     stroke(shapes[k], color, size);
+  overlay(g);
   g.restore();
   function text(txt, x, y, color = "#99acc0", font = "600 11px Inter") {
     g.textAlign = "center";

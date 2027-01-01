@@ -1,5 +1,7 @@
 # AEGIS · Nashik flood response training
 
+Open **Flood intelligence** on the Nashik desk for the 2025 archive, candidate water layers, exposure, constrained allocation and model comparisons. See the [engineering report](docs/engineering_report.md), [training and demo guide](docs/training.md), [data register](docs/data_sources.md) and [paired relay setup](docs/security.md).
+
 A school shelter needs medical supplies for five people. The mobile network is down, and a crossing over the Godavari has just closed. How can a volunteer carry the request to a coordinator, learn which unit was assigned and bring an answer back?
 
 **AEGIS lets shelter volunteers and dispatch coordinators rehearse that sequence on charged phones during a simulated monsoon outage in Nashik, India.** After the first load, the core exercise needs no backend, mobile service, Bluetooth pairing or internet connection. A person carries the QR message between devices.
@@ -81,4 +83,4 @@ Street and river geometry © [OpenStreetMap contributors](https://www.openstreet
 
 ## Future roadmap
 
-Run supervised camera-to-camera trials on physical phones and compare handoff errors and completion times with paper. Validate crossing assumptions with local experts. Explore device enrollment with independent keys for authenticated replies. Real flooding, traffic, road safety and emergency service integration remain outside the simulation.
+Run supervised camera-to-camera trials on physical phones and compare handoff errors and completion times with paper. Validate crossing assumptions with local experts. Independently validate the optional signed handoff mode. Real flooding, traffic, road safety and emergency service integration remain outside the simulation.
